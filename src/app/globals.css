@@ -15,8 +15,8 @@
   --color-hairline: #e4e1da;
   --color-profit: #059669;
   --color-danger: #dc2626;
-  --font-sans: var(--font-jakarta), var(--font-telugu), var(--font-devanagari), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -46,7 +46,7 @@ body {
   overflow-x: hidden;
   background: #faf8f4;
   color: #141715;
-  font-family: var(--font-jakarta), var(--font-telugu), var(--font-devanagari), system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
   text-rendering: optimizeLegibility;
 }
 
@@ -77,7 +77,7 @@ a {
 }
 
 .numeric {
-  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }

@@ -1,40 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import {
-  JetBrains_Mono,
-  Noto_Sans_Devanagari,
-  Noto_Sans_Telugu,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
 
 import "./globals.css";
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const telugu = Noto_Sans_Telugu({
-  subsets: ["telugu"],
-  variable: "--font-telugu",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
-
-const devanagari = Noto_Sans_Devanagari({
-  subsets: ["devanagari"],
-  variable: "--font-devanagari",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-  weight: ["500", "600", "700"],
-});
 
 const siteUrl = "https://mandimitra-opal.vercel.app";
 
@@ -140,15 +106,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const fontVariables = [
-    jakarta.variable,
-    telugu.variable,
-    devanagari.variable,
-    jetbrains.variable,
-  ].join(" ");
-
   return (
-    <html lang="en-IN" className={fontVariables}>
+    <html lang="en-IN">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        />
+      </head>
       <body>
         {children}
         <script

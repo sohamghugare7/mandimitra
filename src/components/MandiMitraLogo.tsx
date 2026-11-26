@@ -39,7 +39,7 @@ export default function MandiMitraLogo({
       </svg>
 
       {showWordmark ? (
-        <span className="font-[var(--font-jakarta)] text-[1.35em] font-extrabold tracking-[-0.03em] text-forest">
+        <span className="font-sans text-[1.35em] font-extrabold tracking-[-0.03em] text-forest">
           MandiMitra
         </span>
       ) : null}
