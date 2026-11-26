@@ -1,5 +1,5 @@
-import MandiEngine from "@/components/MandiEngine";
+import RedesignApp from "@/components/redesign/RedesignApp";
 
 export default function HomePage() {
-  return <MandiEngine mode="desktop" />;
+  return <RedesignApp />;
 }

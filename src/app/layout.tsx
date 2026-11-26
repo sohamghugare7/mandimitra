@@ -7,8 +7,8 @@ const siteUrl = "https://mandimitra-opal.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "MandiMitra | Smart mandi decisions for Nizamabad farmers",
-    template: "%s | MandiMitra",
+    default: "Mandi Mitra - Next Era of Sustainable Agriculture",
+    template: "%s | Mandi Mitra",
   },
   description:
     "MandiMitra helps Nizamabad farmers check arrival risk, audit moisture deductions, compare net earnings, and choose a selling channel before loading the tractor.",
@@ -113,7 +113,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         />
       </head>
       <body>
