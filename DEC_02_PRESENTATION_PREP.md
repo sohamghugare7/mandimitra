@@ -3,7 +3,7 @@
 **Student:** Soham Ghugare (Class 9, PMSHRI ZPHS Pallikonda, Nizamabad, UDISE `36052601804`)  
 **Competition:** Telangana Future Innovators Challenge (TFIC 1.0) — District Top 30 (`Row #6`, ID `TL8326`)  
 **Updated Presentation Date:** Wednesday, 2 December 2026 (School Laptop Arrangement Confirmed)  
-**Live Working URL:** `https://mandimitra-tfic.vercel.app` (Alias of `https://mandimitra-opal.vercel.app` · Private GitHub Repo: `sohamghugare7/mandimitra`)
+**Live Working URL:** `https://mandimitra-opal.vercel.app` (Private GitHub Repo: `sohamghugare7/mandimitra`)
 
 ---
 
@@ -27,9 +27,9 @@ If the computer teacher asks why you aren't coaching or calling Vignan (`PalleYa
 
 ---
 
-## 3. Today's 2-Hour School Demo Flow (Open `https://mandimitra-tfic.vercel.app`)
+## 3. Today's 2-Hour School Demo Flow (Open `https://mandimitra-opal.vercel.app`)
 
-When you open `https://mandimitra-tfic.vercel.app` on the school system, walk your teacher through these 4 clicks in 3 minutes:
+When you open `https://mandimitra-opal.vercel.app` on the school system, walk your teacher through these 4 clicks in 3 minutes:
 
 1. **Hook & Bilingual Header:** Point out `TFIC 1.0 • PMSHRI ZPHS PALLIKONDA, NIZAMABAD` and tap the **Telugu / English** toggle + **Listen** voice button. Explain: *"Farmers in Pallikonda and Armoor read Telugu easily; zero typing is needed."*
 2. **Tab 1 — Market Advisory (Live Stress Test):** Click **`Normal Day (4,600 bags)`** → **`Moderate Rush (7,450 bags)`** → **`Monday Glut (12,800 bags)`**. Show how the traffic light shifts from Green to Red and advises holding departure or using CWC pledge storage when 12,800 bags flood NAMY.
