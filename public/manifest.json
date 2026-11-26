@@ -1,0 +1,34 @@
+{
+  "name": "MandiMitra",
+  "short_name": "MandiMitra",
+  "description": "Pre-departure mandi decisions for Nizamabad farmers.",
+  "id": "/mobile",
+  "start_url": "/mobile",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF8F4",
+  "theme_color": "#0E3B25",
+  "lang": "en-IN",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Moisture audit",
+      "short_name": "Moisture",
+      "url": "/mobile#moisture"
+    },
+    {
+      "name": "Compare mandi",
+      "short_name": "Compare",
+      "url": "/mobile#compare"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 **Student:** Soham Ghugare (Class 9, PMSHRI ZPHS Pallikonda, Nizamabad, UDISE `36052601804`)  
 **Competition:** Telangana Future Innovators Challenge (TFIC 1.0) — District Top 30 (`Row #6`, ID `TL8326`)  
 **Updated Presentation Date:** Wednesday, 2 December 2026 (School Laptop Arrangement Confirmed)  
-**Live Working URL:** `https://mandimitra-opal.vercel.app` (Private GitHub Repo: `sohamghugare7/mandimitra`)
+**Live Working URL:** `https://mandimitra-opal.vercel.app` (Web Workspace & Landing) · `https://mandimitra-opal.vercel.app/mobile` (Native Mobile Shell) · Private GitHub Repo: `sohamghugare7/mandimitra`
 
 ---
 
