@@ -14,6 +14,10 @@ import { decimal, inr, num } from "@/lib/format";
 import { LANGUAGES, LANGUAGE_LABELS, type Lang } from "@/lib/lang";
 
 const GITHUB_REPO_URL = "https://github.com/sohamghugare7/mandimitra";
+const ANDROID_APK_URL =
+  "https://github.com/sohamghugare7/mandimitra/releases/download/v2.0.0/MandiMitra-Android.apk";
+const RELEASE_NOTES_URL =
+  "https://github.com/sohamghugare7/mandimitra/releases/tag/v2.0.0";
 
 export default function MandiApp() {
   const [lang, setLang] = useState<Lang>("en");
@@ -98,6 +102,9 @@ export default function MandiApp() {
             </a>
             <a href="#settings" className="hover:text-emerald-600 dark:hover:text-amber-400">
               Settings
+            </a>
+            <a href="#download" className="hover:text-emerald-600 dark:hover:text-amber-400">
+              Download
             </a>
             <a href="#about" className="hover:text-emerald-600 dark:hover:text-amber-400">
               About
@@ -312,6 +319,134 @@ export default function MandiApp() {
             historyCount={historyCount}
             onHistoryMutated={() => setHistoryRefreshKey((k) => k + 1)}
           />
+        </Reveal>
+
+        {/* Approved Exhibition Posters (2 Selected Visuals) */}
+        <Reveal>
+          <section className="space-y-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-300">
+                Visual Overview
+              </p>
+              <h2 className="mt-1 font-heading text-2xl font-extrabold tracking-tight text-forest sm:text-3xl dark:text-white">
+                How MandiMitra protects farmer earnings
+              </h2>
+            </div>
+            <div className="grid gap-5 md:grid-cols-2">
+              <figure className="overflow-hidden rounded-2xl border border-hairline bg-white shadow-sm dark:border-emerald-900 dark:bg-forest-deep">
+                <img
+                  src="/posters/poster-02-solution.jpg"
+                  alt="MandiMitra 4-step workflow poster showing Market Advisory, 12% Moisture Audit, Net Profit Compare, and Offline Directory"
+                  className="h-auto w-full object-cover"
+                />
+                <figcaption className="px-4 py-3 text-xs font-semibold text-body dark:text-emerald-200/80">
+                  4-Step Offline Workflow — Zero-typing advisory before loading the tractor.
+                </figcaption>
+              </figure>
+              <figure className="overflow-hidden rounded-2xl border border-hairline bg-white shadow-sm dark:border-emerald-900 dark:bg-forest-deep">
+                <img
+                  src="/posters/poster-03-evidence.jpg"
+                  alt="MandiMitra verified rupee math comparison showing ₹1,14,480 net cash vs ₹1,05,000 typical trader cut"
+                  className="h-auto w-full object-cover"
+                />
+                <figcaption className="px-4 py-3 text-xs font-semibold text-body dark:text-emerald-200/80">
+                  Verified Deterministic Math — Statutory 12% moisture baseline vs arbitrary cuts.
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+        </Reveal>
+
+        {/* Mobile Apps & Offline PWA Download Section */}
+        <Reveal>
+          <section
+            id="download"
+            className="workspace-card p-6 sm:p-8 dark:border-emerald-900 dark:bg-forest-deep"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-emerald-700 dark:text-emerald-300">
+                  Native Mobile &amp; PWA Releases
+                </p>
+                <h2 className="mt-1 font-heading text-2xl font-extrabold text-forest dark:text-white">
+                  Download MandiMitra v2.0.0
+                </h2>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-body dark:text-emerald-200/85">
+                  Install the standalone Android app for offline first launch, or install the
+                  Progressive Web App on iOS Safari and desktop browsers.
+                </p>
+              </div>
+              <a
+                href={RELEASE_NOTES_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center rounded-xl border border-hairline bg-canvas px-4 text-xs font-extrabold text-forest hover:border-emerald-500 dark:border-emerald-700 dark:bg-forest dark:text-emerald-100"
+              >
+                Release Notes (v2.0.0)
+              </a>
+            </div>
+
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <div className="flex flex-col justify-between rounded-2xl border border-emerald-500/40 bg-emerald-50/40 p-5 dark:border-emerald-700 dark:bg-forest/50">
+                <div>
+                  <span className="inline-block rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-extrabold text-white">
+                    ANDROID APK · SIGNED RELEASE
+                  </span>
+                  <h3 className="mt-3 font-heading text-lg font-extrabold text-forest dark:text-white">
+                    Download for Android
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-6 text-body dark:text-emerald-200/85">
+                    Self-contained Capacitor APK with all datasets, icons, and IndexedDB storage
+                    bundled inside. Works offline from first launch.
+                  </p>
+                  <p className="numeric mt-2 text-xs text-muted dark:text-emerald-300/75">
+                    Compatibility: Android 8.0+ · Artifact: MandiMitra-Android.apk
+                  </p>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <a
+                    href={ANDROID_APK_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-emerald-600 px-5 text-xs font-extrabold text-white shadow-sm hover:bg-emerald-700"
+                  >
+                    Download MandiMitra-Android.apk
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between rounded-2xl border border-hairline bg-canvas p-5 dark:border-emerald-800 dark:bg-forest/40">
+                <div>
+                  <span className="inline-block rounded-full bg-amber-500/20 px-3 py-1 text-[11px] font-extrabold text-turmeric-hover dark:text-amber-300">
+                    iOS · PWA INSTALLABLE (NATIVE IPA BLOCKED)
+                  </span>
+                  <h3 className="mt-3 font-heading text-lg font-extrabold text-forest dark:text-white">
+                    Install on iPhone &amp; iPad
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-6 text-body dark:text-emerald-200/85">
+                    Signed native iOS <code>.ipa</code> distribution requires Apple Developer
+                    signing and TestFlight/App Store provisioning, which is not yet configured.
+                    Install the full offline PWA directly in Safari:
+                  </p>
+                  <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs leading-5 text-body dark:text-emerald-200/80">
+                    <li>Open <strong>mandimitra-opal.vercel.app</strong> in iOS Safari.</li>
+                    <li>Tap the <strong>Share</strong> icon and choose <strong>Add to Home Screen</strong>.</li>
+                    <li>Launch from your Home Screen — works offline after first load.</li>
+                  </ol>
+                </div>
+                <div className="mt-4">
+                  <a
+                    href={GITHUB_REPO_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-hairline bg-white px-4 text-xs font-extrabold text-forest hover:border-emerald-500 dark:border-emerald-700 dark:bg-forest dark:text-emerald-100"
+                  >
+                    View iOS Source &amp; GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
         </Reveal>
 
         {/* About & Founder Section (Public Professional Info Only) */}

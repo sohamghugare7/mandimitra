@@ -210,11 +210,19 @@ export default function SettingsPanel({
 
       <div className="mt-4 rounded-xl border border-hairline bg-canvas p-4 text-xs leading-5 text-body dark:border-emerald-800 dark:bg-forest/40 dark:text-emerald-200">
         <p className="font-bold text-forest dark:text-emerald-100">
-          Mobile Install Guide (Android &amp; iOS PWA)
+          Mobile App Downloads &amp; PWA Install
         </p>
         <p className="mt-1">
-          <strong>Android (Chrome):</strong> Tap the browser menu (⋮) and choose{" "}
-          <em>Install app</em> / <em>Add to Home screen</em> for offline launch.
+          <strong>Android APK:</strong>{" "}
+          <a
+            href="https://github.com/sohamghugare7/mandimitra/releases/download/v2.0.0/MandiMitra-Android.apk"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-emerald-700 underline dark:text-amber-300"
+          >
+            Download MandiMitra-Android.apk (v2.0.0)
+          </a>{" "}
+          or use Chrome Menu (⋮) → <em>Install app</em>.
         </p>
         <p className="mt-1">
           <strong>iPhone / iPad (Safari):</strong> Open in Safari, tap the <em>Share</em> icon, and select{" "}
