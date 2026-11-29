@@ -1,4 +1,3 @@
-import { decimal, inr } from "./format";
 import type { Lang } from "./lang";
 import type {
   CropId,
@@ -10,13 +9,14 @@ import type {
 } from "./market";
 
 export type CopyBundle = {
-  brandTag: string;
   nav: {
     advisory: string;
     moisture: string;
     compare: string;
+    centers: string;
     agmarknet: string;
     fpo: string;
+    language: string;
     openMobile: string;
   };
   hero: {
@@ -26,48 +26,46 @@ export type CopyBundle = {
     ctaPrimary: string;
     ctaSecondary: string;
   };
-  kpis: { value: string; label: string }[];
+  kpis: readonly { value: string; label: string }[];
   bentoSectionTitle: string;
-  bento: { title: string; body: string }[];
+  bento: readonly { title: string; body: string }[];
+  advisor: {
+    title: string;
+    subtitle: string;
+    recommendedChannel: string;
+    trendTitle: string;
+    listenBtn: string;
+    stopBtn: string;
+    quickChips: { glut: string; moisture15: string; reset: string };
+  };
   scenarios: {
     title: string;
     arrivalLabel: string;
-    items: Record<ScenarioId, { label: string; badge: string; note: string }>;
+    items: Record<
+      ScenarioId,
+      { label: string; note: string; badge: string; speech: string }
+    >;
     advice: Record<TrafficLevel, string>;
   };
   crops: {
     title: string;
     labels: Record<CropId, string>;
-    commercialTag: string;
     mspTag: string;
-    spotRefLabel: string;
+    commercialTag: string;
     stdMoistureLabel: string;
+    spotRefLabel: string;
   };
   polish: {
     title: string;
     options: Record<PolishId, { label: string; detail: string }>;
   };
-  moisture: {
-    title: string;
-    readingLabel: string;
-    stdLabel: string;
-    lotsLabel: string;
-    bagsUnit: string;
-    fairCutLabel: string;
-    traderCutLabel: string;
-    protectedLabel: string;
-    perLotLabel: string;
-    perTrolleyLabel: string;
-    withinLimitMsg: string;
-    excessMsg: string;
-    snapTitle: string;
-    snapStages: { range: string; title: string; action: string }[];
-  };
   compare: {
     title: string;
+    printBtn: string;
     vehicleLabel: string;
     vehicles: Record<VehicleId, string>;
     destinations: Record<DestinationId, { name: string; tag: string }>;
+    kmUnit: string;
     bestBadge: string;
     netCashLabel: string;
     grossLabel: string;
@@ -76,34 +74,31 @@ export type CopyBundle = {
     hamaliLabel: string;
     feeLabel: string;
     queueLabel: string;
-    printBtn: string;
+  };
+  moisture: {
+    title: string;
+    statutoryFairCut: string;
+    subjectiveTraderCut: string;
+    rupeesProtected: string;
+    bagStepper: string;
+    printMandiSlip: string;
     slipTitle: string;
-    slipSubtitle: string;
-    kmUnit: string;
-  };
-  advisor: {
-    title: string;
-    subtitle: string;
-    listenBtn: string;
-    stopBtn: string;
-    quickChips: {
-      glut: string;
-      moisture15: string;
-      reset: string;
-    };
-    trendTitle: string;
-    recommendedChannel: string;
-  };
-  agmarknet: {
-    title: string;
-    subtitle: string;
-    liveBadge: string;
-    snapshotBadge: string;
-    districtLabel: string;
-    apmcTitle: string;
-    spotTitle: string;
-    helplineTitle: string;
-    desks: { name: string; role: string; phone: string; hours: string }[];
+    crop: string;
+    lotBags: string;
+    moistureReading: string;
+    winningChannel: string;
+    perBag: string;
+    stdLabel: string;
+    readingLabel: string;
+    withinLimitMsg: string;
+    excessMsg: string;
+    lotsLabel: string;
+    bagsUnit: string;
+    fairCutLabel: string;
+    traderCutLabel: string;
+    protectedLabel: string;
+    perTrolleyLabel: string;
+    perLotLabel: string;
   };
   mobileTabs: {
     advisory: string;
@@ -112,205 +107,210 @@ export type CopyBundle = {
     centers: string;
   };
   footerNote: string;
+  precision: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    cards: readonly { title: string; description: string }[];
+  };
+  snapTest: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    currentReading: string;
+    currentStage: string;
+    stageLabel: string;
+    stages: readonly { range: string; title: string; description: string }[];
+  };
+  vehicles: Record<VehicleId, { label: string }>;
+  destinations: Record<DestinationId, { label: string }>;
+  directory: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    fpo: { title: string; description: string };
+    cwc: { title: string; description: string };
+    ntb: { title: string; description: string };
+    kisan: { title: string; description: string };
+    callNow: string;
+    verificationNote: string;
+  };
+  agmarknet: {
+    title: string;
+    subtitle: string;
+    districtLabel: string;
+    marketListTitle: string;
+    nizamabadMarketsTitle: string;
+    referenceTitle: string;
+    referenceSubtitle: string;
+    referenceNote: string;
+    directoryTitle: string;
+    directorySubtitle: string;
+    callNow: string;
+  };
 };
 
 export const COPY: Record<Lang, CopyBundle> = {
   en: {
-    brandTag: "TFIC 1.0 Finalist · Nizamabad TL8326",
     nav: {
-      advisory: "Arrival Radar",
-      moisture: "Moisture Audit",
-      compare: "Net Cash",
-      agmarknet: "Agmarknet 2.0",
-      fpo: "FPO Desk",
-      openMobile: "Open /mobile",
+      advisory: "Advisory",
+      moisture: "Moisture",
+      compare: "Compare",
+      centers: "Centers",
+      agmarknet: "Agmarknet",
+      fpo: "FPO desk",
+      language: "Change language",
+      openMobile: "Open mobile workspace",
     },
     hero: {
-      eyebrow: "Nizamabad APMC (State 32 · Dist 574) · PMSHRI ZPHS Pallikonda",
+      eyebrow: "TFIC 1.0 · Nizamabad TL8326",
       headline: "Know Your Clean Cash Before Loading the Tractor.",
       subtitle:
-        "Check Nizamabad yard arrivals before paying non-refundable transport rent, audit statutory 12% moisture cuts against trader hand-touch deductions, and compare true take-home rupees across yards and FPOs.",
-      ctaPrimary: "Launch Decision Engine",
-      ctaSecondary: "Open Native /mobile View",
+        "Check mandi arrivals, moisture deductions and the money you will actually take home, all before the lot leaves your village.",
+      ctaPrimary: "Start the pre-departure check",
+      ctaSecondary: "Open the mobile workspace",
     },
     kpis: [
-      { value: "10%–12%", label: "Statutory Turmeric Moisture Limit" },
-      { value: "₹1,500–₹4,000", label: "Unfair Deduction Flagged per Load" },
-      { value: "206 / 10", label: "Telangana / Nizamabad APMCs Indexed" },
+      { value: "10%–12%", label: "Statutory Moisture Limit" },
+      {
+        value: "₹1,500–₹4,000",
+        label: "Average Cut Prevented per Trolley",
+      },
+      { value: "206 / 10", label: "Telangana APMCs / Nizamabad" },
       { value: "0", label: "Keyboard Typing Required" },
     ],
-    bentoSectionTitle: "Built around the real questions a smallholder asks at 6 AM.",
+    bentoSectionTitle: "Precision intelligence for the road to mandi",
     bento: [
       {
         title: "Arrival Glut Radar",
-        body: "See whether 4,600 or 12,800 bags have stacked up at Nizamabad yard before committing ₹2,400–₹3,500 in tractor freight.",
+        body: "See seven days of arrivals and spot the day when heavy buying can push prices down.",
       },
       {
         title: "Fair Moisture Audit",
-        body: "Balances dry-matter statutory allowance (12% turmeric, 14% paddy) directly against subjective 3–5 kg/bag trader cuts.",
+        body: "Compare the statutory dry-weight deduction with the trader's usual cut, bag by bag.",
       },
       {
         title: "Net Profit Comparator",
-        body: "Subtracts freight, hamali, market fee, queue waiting cost, and moisture cuts side-by-side to highlight your highest take-home channel.",
+        body: "Match gross rate against freight, fees, moisture cuts and queues to find the real return.",
       },
     ],
+    advisor: {
+      title: "Farmer advisor",
+      subtitle: "A short recommendation for today's market and your current lot.",
+      recommendedChannel: "Recommended channel",
+      trendTitle: "7-day arrival trend",
+      listenBtn: "Listen",
+      stopBtn: "Stop",
+      quickChips: {
+        glut: "Test heavy glut",
+        moisture15: "Set moisture to 15%",
+        reset: "Reset to normal",
+      },
+    },
     scenarios: {
-      title: "1. Daily Yard Arrival Radar",
-      arrivalLabel: "Estimated yard arrivals today",
+      title: "Today's market scenario",
+      arrivalLabel: "Expected arrivals",
       items: {
         normal: {
-          label: "Normal Day (4,600)",
-          badge: "Safe to Load",
-          note: "Balanced buyer demand and fast gate weighment.",
+          label: "Normal day",
+          note: "Buyers are active and queues stay short.",
+          badge: "Green · Normal",
+          speech: "arrivals are normal",
         },
         moderate: {
-          label: "Moderate Rush (7,450)",
-          badge: "Verify Buyer First",
-          note: "Auction slows by afternoon; stick to drier lots <=12%.",
+          label: "Moderate rush",
+          note: "Selective buying and a slower auction.",
+          badge: "Amber · Moderate",
+          speech: "a moderate rush is building",
         },
         glut: {
-          label: "Monday Glut (12,800)",
-          badge: "Hold Tractor / CWC",
-          note: "Heavy backlog pushes spot bids down and deepens moisture cuts.",
+          label: "Heavy glut",
+          note: "Heavy arrivals push the spot price down.",
+          badge: "Red · Heavy",
+          speech: "a heavy arrival glut is likely",
         },
       },
       advice: {
-        safe: "Proceed with loading if lot moisture breaks clean at 12% or drier.",
-        moderate: "Compare Armoor APMC and Pallikonda FPO before booking a 42 km tractor trip.",
-        alert: "Hold departure or pledge at CWC Warehouse (7% interest) until arrivals ease below 7,500 bags.",
+        safe: "Buyers are active and queues are short. A normal departure window is open.",
+        moderate:
+          "Buying is selective and the auction is slower. Compare travel and queue costs before leaving.",
+        alert:
+          "Heavy arrivals can depress the spot rate. Consider a later window, FPO purchase or pledge storage.",
       },
     },
     crops: {
-      title: "2. Select Crop & Polish Grade",
+      title: "Choose the crop",
       labels: {
         "turmeric-finger": "Turmeric Finger",
         "turmeric-bulb": "Turmeric Bulb",
         "paddy-grade-a": "Paddy Grade-A",
       },
-      commercialTag: "Commercial Reference",
-      mspTag: "Government MSP",
-      spotRefLabel: "Nov 2026 Spot Context",
-      stdMoistureLabel: "Std Moisture",
+      mspTag: "MSP",
+      commercialTag: "Commercial",
+      stdMoistureLabel: "Standard moisture",
+      spotRefLabel: "Nov 2026 spot range",
     },
     polish: {
-      title: "Surface Finishing Grade",
+      title: "Lot preparation",
       options: {
         double: {
-          label: "Double Polished (100%)",
-          detail: "Full quoted yard rate with uniform bright finish.",
+          label: "Double-polished",
+          detail: "Full polish, so the lot receives the full quoted rate.",
         },
         unpolished: {
-          label: "Unpolished / FAQ (-4%)",
-          detail: "Standard 4% discount applied at wholesale auction.",
+          label: "Unpolished / FAQ",
+          detail: "An unpolished lot is usually priced about four percent below the quote.",
         },
       },
-    },
-    moisture: {
-      title: "3. Statutory vs. Trader Moisture Audit",
-      readingLabel: "Selected Lot Moisture",
-      stdLabel: "Statutory limit",
-      lotsLabel: "Lot Size (50 kg bags)",
-      bagsUnit: "bags",
-      fairCutLabel: "Statutory Fair Deduction",
-      traderCutLabel: "Subjective Trader Cut (3–5 kg)",
-      protectedLabel: "Rupees Protected by Audit",
-      perLotLabel: "across your lot",
-      perTrolleyLabel: "per 10-bag trolley reference",
-      withinLimitMsg: "Within statutory limit. Zero fair weight cut applies.",
-      excessMsg: "Above standard limit. Dry 1 to 2 extra days if close to 12.5%.",
-      snapTitle: "Zero-Hardware Tactile Snap Test (NTB Standard)",
-      snapStages: [
-        {
-          range: "9% – 10%",
-          title: "Metallic Crisp Snap",
-          action: "Breaks cleanly with a sharp crack. Export grade ready.",
-        },
-        {
-          range: "11% – 12%",
-          title: "Clean Dry Break",
-          action: "Snaps firmly without bending. Zero excess weight cut warranted.",
-        },
-        {
-          range: "13% – 20%",
-          title: "Bends Before Breaking",
-          action: "Rubbery flex inside core. Sun-dry 1–2 more days before paying freight.",
-        },
-      ],
     },
     compare: {
-      title: "4. Net Cash Channel Comparator",
-      vehicleLabel: "Transport Mode",
+      title: "Net profit comparator",
+      printBtn: "Print mandi slip",
+      vehicleLabel: "Transport vehicle",
       vehicles: {
-        auto: "Auto-Trolley (15 bags)",
-        tractor: "Tractor (30 bags)",
-        mini: "Mini Truck (45 bags)",
+        auto: "Auto-Trolley",
+        tractor: "Tractor",
+        mini: "Mini Truck",
       },
       destinations: {
-        nizamabad: { name: "Nizamabad Main APMC", tag: "Highest volume auction" },
-        armoor: { name: "Armoor Sub-Yard APMC", tag: "Turmeric belt hub" },
-        pallikonda: { name: "Pallikonda Village FPO", tag: "2 km local transparent cut" },
+        nizamabad: { name: "Nizamabad Main APMC", tag: "Main mandi" },
+        armoor: { name: "Armoor APMC", tag: "Nearby sub-yard" },
+        pallikonda: { name: "Pallikonda FPO", tag: "Direct purchase" },
       },
-      bestBadge: "Highest Take-Home",
-      netCashLabel: "Estimated Net Cash",
-      grossLabel: "Gross Auction Value",
-      moistureCutLabel: "Moisture Deduction",
-      freightLabel: "Transport Freight",
-      hamaliLabel: "Hamali Handling (₹25/bag)",
-      feeLabel: "Market & FPO Fee",
-      queueLabel: "Queue Hold Risk",
-      printBtn: "Print Mandi Slip",
-      slipTitle: "MandiMitra Pre-Departure Slip",
-      slipSubtitle: "Estimated net realization summary before departure",
-      kmUnit: "km",
+      kmUnit: "km away",
+      bestBadge: "Best net",
+      netCashLabel: "Estimated net cash",
+      grossLabel: "Gross value",
+      moistureCutLabel: "Moisture cut",
+      freightLabel: "Freight",
+      hamaliLabel: "Labour",
+      feeLabel: "Market fee",
+      queueLabel: "Queue cost",
     },
-    advisor: {
-      title: "Mandi Advisor",
-      subtitle: "Live guidance synced to your selected crop, lot size, and yard arrivals.",
-      listenBtn: "Listen Aloud",
-      stopBtn: "Stop Audio",
-      quickChips: {
-        glut: "Simulate Glut",
-        moisture15: "Test 15% Moisture",
-        reset: "Reset Safe Lot",
-      },
-      trendTitle: "7-Day Yard Arrival Curve",
-      recommendedChannel: "Recommended Channel Today",
-    },
-    agmarknet: {
-      title: "5. Agmarknet 2.0 Registry & Farmer Support Desk",
-      subtitle: "Verified Government of India market directory and local support lines.",
-      liveBadge: "Live Agmarknet 2.0 Sync",
-      snapshotBadge: "Verified Local Registry",
-      districtLabel: "Telangana District (State 32)",
-      apmcTitle: "Indexed APMCs in Selected District",
-      spotTitle: "Nizamabad Commodity Benchmarks",
-      helplineTitle: "Direct FPO, CWC & National Turmeric Board Contacts",
-      desks: [
-        {
-          name: "Armoor Turmeric Growers FPO",
-          role: "Collective Grading & Moisture Meter Check",
-          phone: "+91 84622 21108",
-          hours: "Mon–Sat · 08:00–17:00",
-        },
-        {
-          name: "CWC Pledge Warehouse (Nizamabad)",
-          role: "7% Interest Pledge Storage (Avoid Glut Distress Sale)",
-          phone: "+91 84622 20455",
-          hours: "Mon–Sat · 09:00–18:00",
-        },
-        {
-          name: "National Turmeric Board (Nizamabad HQ)",
-          role: "Export Quality Standards & Moisture Guidelines",
-          phone: "1800-425-3970",
-          hours: "Mon–Fri · 09:30–17:30",
-        },
-        {
-          name: "Kisan Call Centre (Telangana)",
-          role: "24x7 Agronomic & MSP Advisory in Telugu",
-          phone: "1800-180-1551",
-          hours: "Daily · 06:00–22:00",
-        },
-      ],
+    moisture: {
+      title: "Fair moisture audit",
+      statutoryFairCut: "Statutory Fair Cut",
+      subjectiveTraderCut: "Subjective Trader Cut",
+      rupeesProtected: "Rupees Protected",
+      bagStepper: "Bag stepper",
+      printMandiSlip: "Print Mandi Slip",
+      slipTitle: "Mandi Pre-Departure Slip",
+      crop: "Crop",
+      lotBags: "Lot bags",
+      moistureReading: "Moisture reading",
+      winningChannel: "Winning channel",
+      perBag: "per bag",
+      stdLabel: "Standard moisture",
+      readingLabel: "Moisture reading",
+      withinLimitMsg: "This reading is within the statutory moisture limit.",
+      excessMsg: "This reading is above the statutory limit. Ask for a measured weight check.",
+      lotsLabel: "Lot size in bags",
+      bagsUnit: "bags",
+      fairCutLabel: "Statutory Fair Cut",
+      traderCutLabel: "Subjective Trader Cut",
+      protectedLabel: "Rupees Protected",
+      perTrolleyLabel: "per trolley",
+      perLotLabel: "for this lot",
     },
     mobileTabs: {
       advisory: "Advisory",
@@ -319,410 +319,534 @@ export const COPY: Record<Lang, CopyBundle> = {
       centers: "Centers",
     },
     footerNote:
-      "MandiMitra (TFIC 1.0 TL8326) by Soham Ghugare, Class 9, PMSHRI ZPHS Pallikonda, Nizamabad. Advisory estimates support farmer planning alongside official APMC auction slips.",
-  },
-  te: {
-    brandTag: "TFIC 1.0 ఫైనలిస్ట్ · నిజామాబాద్ TL8326",
-    nav: {
-      advisory: "మార్కెట్ రద్దీ",
-      moisture: "తేమ పరీక్ష",
-      compare: "నికర ఆదాయం",
-      agmarknet: "అగ్‌మార్క్‌నెట్ 2.0",
-      fpo: "FPO సహాయం",
-      openMobile: "మొబైల్ యాప్",
-    },
-    hero: {
-      eyebrow: "నిజామాబాద్ APMC (రాష్ట్రం 32 · జిల్లా 574) · PMSHRI ZPHS పల్లికొండ",
-      headline: "ట్రాక్టర్ లోడ్ చేసే ముందే మీ నికర నగదును తెలుసుకోండి.",
-      subtitle:
-        "తిరిగి రాని ట్రాక్టర్ కిరాయి చెల్లించే ముందే నిజామాబాద్ మార్కెట్ బస్తాల రద్దీని చూడండి, 12% చట్టబద్ధమైన తేమ కోతను వ్యాపారుల చేతి అంచనా కోతతో పోల్చండి, ఏ కేంద్రంలో ఎక్కువ లాభమో లెక్కించండి.",
-      ctaPrimary: "నిర్ణయ ఇంజిన్ ప్రారంభించండి",
-      ctaSecondary: "మొబైల్ వ్యూ తెరవండి",
-    },
-    kpis: [
-      { value: "10%–12%", label: "పసుపు చట్టబద్ధమైన తేమ పరిమితి" },
-      { value: "₹1,500–₹4,000", label: "ట్రాలీకి అదనపు కోత నుండి రక్షణ" },
-      { value: "206 / 10", label: "తెలంగాణ / నిజామాబాద్ మార్కెట్లు" },
-      { value: "0", label: "టైపింగ్ అవసరం లేదు" },
-    ],
-    bentoSectionTitle: "ఉదయం 6 గంటలకు రైతు అడిగే అసలైన ప్రశ్నల కోసం రూపొందించబడింది.",
-    bento: [
-      {
-        title: "మార్కెట్ రద్దీ హెచ్చరిక",
-        body: "₹2,400–₹3,500 ట్రాక్టర్ అద్దె ఖర్చు చేసే ముందే మార్కెట్‌లో 4,600 లేదా 12,800 బస్తాలు ఉన్నాయో తెలుసుకోండి.",
-      },
-      {
-        title: "న్యాయమైన తేమ లెక్క",
-        body: "చట్టబద్ధమైన 12% (పసుపు) లేదా 14% (వరి) తేమ కోతను, వ్యాపారులు వేసే 3–5 కిలోల అంచనా కోతతో పోల్చి చూపుతుంది.",
-      },
-      {
-        title: "నికర లాభ పోలిక",
-        body: "కిరాయి, హమాలీ, మార్కెట్ ఫీజు మరియు తేమ కోత తీసివేసి నిజామాబాద్, ఆర్మూర్, పల్లికొండ FPO లలో అత్యధిక నగదు ఎక్కడ వస్తుందో చూపుతుంది.",
-      },
-    ],
-    scenarios: {
-      title: "1. నేటి మార్కెట్ బస్తాల రద్దీ",
-      arrivalLabel: "ఈ రోజు అంచనా బస్తాల రాక",
-      items: {
-        normal: {
-          label: "సాధారణ రోజు (4,600)",
-          badge: "లోడ్ చేయవచ్చు",
-          note: "కొనుగోలుదారులు చురుకుగా ఉన్నారు, తూకం త్వరగా అవుతుంది.",
-        },
-        moderate: {
-          label: "మధ్యస్థ రద్దీ (7,450)",
-          badge: "ముందుగా విచారించండి",
-          note: "మధ్యాహ్నం వేలం నెమ్మదిస్తుంది; <=12% ఎండిన పంట మాత్రమే తీసుకెళ్లండి.",
-        },
-        glut: {
-          label: "సోమవారం భారీ రద్దీ (12,800)",
-          badge: "ట్రాక్టర్ ఆపండి / CWC",
-          note: "భారీ రాక వల్ల ధర తగ్గుతుంది మరియు తేమ కోత పెరుగుతుంది.",
-        },
-      },
-      advice: {
-        safe: "పంట 12% లేదా అంతకంటే తక్కువ తేమతో ఉంటే లోడ్ చేసి తీసుకెళ్లవచ్చు.",
-        moderate: "42 కి.మీ ప్రయాణానికి ముందు ఆర్మూర్ APMC లేదా పల్లికొండ FPO ధరలు పోల్చండి.",
-        alert: "రద్దీ 7,500 బస్తాల కంటే తగ్గే వరకు వేచి ఉండండి లేదా 7% వడ్డీతో CWC గోడౌన్‌లో నిల్వ చేయండి.",
-      },
-    },
-    crops: {
-      title: "2. పంట మరియు పాలిష్ రకం",
-      labels: {
-        "turmeric-finger": "పసుపు కొమ్ము",
-        "turmeric-bulb": "పసుపు గోళ",
-        "paddy-grade-a": "వరి గ్రేడ్-A",
-      },
-      commercialTag: "మార్కెట్ సూచన",
-      mspTag: "ప్రభుత్వ MSP",
-      spotRefLabel: "నవంబర్ 2026 స్పాట్ ధర",
-      stdMoistureLabel: "నిర్దేశిత తేమ",
-    },
-    polish: {
-      title: "పాలిష్ నాణ్యత",
-      options: {
-        double: {
-          label: "డబుల్ పాలిష్ (100%)",
-          detail: "పూర్తి మార్కెట్ ధర లభిస్తుంది.",
-        },
-        unpolished: {
-          label: "అన్‌పాలిష్ / FAQ (-4%)",
-          detail: "వేలంలో సాధారణంగా 4% తగ్గింపు ఉంటుంది.",
-        },
-      },
-    },
-    moisture: {
-      title: "3. తేమ కోత తనిఖీ",
-      readingLabel: "ప్రస్తుత తేమ శాతం",
-      stdLabel: "నిర్దేశిత పరిమితి",
-      lotsLabel: "బస్తాల సంఖ్య (50 కిలోలు)",
-      bagsUnit: "బస్తాలు",
-      fairCutLabel: "న్యాయమైన తేమ కోత",
-      traderCutLabel: "వ్యాపారి అంచనా కోత (3–5 కిలోలు)",
-      protectedLabel: "ఆదా అయిన మొత్తం",
-      perLotLabel: "మీ లోడ్ మొత్తానికి",
-      perTrolleyLabel: "10 బస్తాల ట్రాలీకి",
-      withinLimitMsg: "తేమ పరిమితి లోపల ఉంది. అదనపు కోత అవసరం లేదు.",
-      excessMsg: "నిర్దేశిత తేమ కంటే ఎక్కువ ఉంది. మరో 1–2 రోజులు ఎండబెట్టడం మంచిది.",
-      snapTitle: "మీటర్ లేకుండా పసుపు విరుపు పరీక్ష (NTB విధానం)",
-      snapStages: [
+      "MandiMitra is a decision aid. Confirm the final rate, weight and payment terms at the mandi.",
+    precision: {
+      eyebrow: "Precision Intelligence",
+      title: "Three signals. One clear decision.",
+      subtitle: "Check the market before choosing where your lot goes.",
+      cards: [
         {
-          range: "9% – 10%",
-          title: "గట్టిగా టక్ అని విరుగుతుంది",
-          action: "ఎగుమతి నాణ్యతకు సిద్ధంగా ఉంది. కోత ఉండదు.",
+          title: "Arrival Glut Radar",
+          description:
+            "See seven days of arrivals and spot the day when heavy buying can push prices down.",
         },
         {
-          range: "11% – 12%",
-          title: "సూటిగా విరుగుతుంది",
-          action: "సరైన ఎండ. అదనపు బరువు కోత పెట్టకూడదు.",
+          title: "Fair Moisture Audit",
+          description:
+            "Compare the statutory dry-weight deduction with the trader's usual cut, bag by bag.",
         },
         {
-          range: "13% – 20%",
-          title: "వంగి మెల్లగా విరుగుతుంది",
-          action: "లోపల పచ్చిగా ఉంది. కిరాయి ఖర్చు చేయకముందే 1–2 రోజులు ఎండబెట్టండి.",
+          title: "Net Profit Comparator",
+          description:
+            "Match gross rate against freight, fees, moisture cuts and queues to find the real return.",
         },
       ],
     },
-    compare: {
-      title: "4. నికర నగదు పోలిక",
-      vehicleLabel: "వాహన రకం",
-      vehicles: {
-        auto: "ఆటో ట్రాలీ (15 బస్తాలు)",
-        tractor: "ట్రాక్టర్ (30 బస్తాలు)",
-        mini: "మినీ ట్రక్ (45 బస్తాలు)",
-      },
-      destinations: {
-        nizamabad: { name: "నిజామాబాద్ ప్రధాన APMC", tag: "పెద్ద వేలం మార్కెట్" },
-        armoor: { name: "ఆర్మూర్ సబ్-యార్డ్ APMC", tag: "పసుపు వ్యాపార కేంద్రం" },
-        pallikonda: { name: "పల్లికొండ గ్రామీణ FPO", tag: "2 కి.మీ లోనే పారదర్శక తూకం" },
-      },
-      bestBadge: "అత్యధిక లాభం",
-      netCashLabel: "చేతికి వచ్చే నికర నగదు",
-      grossLabel: "మొత్తం విలువ",
-      moistureCutLabel: "తేమ కోత",
-      freightLabel: "వాహన కిరాయి",
-      hamaliLabel: "హమాలీ ఖర్చు (₹25/బస్తా)",
-      feeLabel: "మార్కెట్ / FPO ఫీజు",
-      queueLabel: "రద్దీ ఆలస్య నష్టం",
-      printBtn: "మండి స్లిప్ ప్రింట్",
-      slipTitle: "మండిమిత్ర ముందస్తు అంచనా స్లిప్",
-      slipSubtitle: "బయలుదేరే ముందు నికర ఆదాయ వివరాలు",
-      kmUnit: "కి.మీ",
+    snapTest: {
+      eyebrow: "Zero-hardware snap test",
+      title: "Check moisture with a turmeric finger",
+      subtitle:
+        "Break one clean finger. The sound gives a rough moisture range, not a legal weighing.",
+      currentReading: "Current moisture reading",
+      currentStage: "Current stage",
+      stageLabel: "Stage {number}",
+      stages: [
+        {
+          range: "≤10%",
+          title: "Export / Metallic Snap",
+          description:
+            "A hard, metallic snap points to dry turmeric at or below ten percent moisture.",
+        },
+        {
+          range: "11%–12%",
+          title: "Standard Clean Break",
+          description:
+            "A clean break with little bend suggests the lot is within the usual twelve percent limit.",
+        },
+        {
+          range: ">13%",
+          title: "Needs Sun Drying / Bends",
+          description:
+            "If the finger bends, dry the lot in the sun and test again before loading.",
+        },
+      ],
     },
+    vehicles: {
+      auto: { label: "Auto-Trolley" },
+      tractor: { label: "Tractor" },
+      mini: { label: "Mini Truck" },
+    },
+    destinations: {
+      nizamabad: { label: "Nizamabad Main APMC 42 km" },
+      armoor: { label: "Armoor APMC 16 km" },
+      pallikonda: { label: "Pallikonda FPO 2 km" },
+    },
+    directory: {
+      eyebrow: "Buying and support desks",
+      title: "Call before the tractor moves",
+      subtitle:
+        "Confirm the buyer, rate and lot conditions on the phone. Do not rely on a verbal estimate alone.",
+      fpo: {
+        title: "Armoor Turmeric FPO",
+        description:
+          "Ask the Kisan Call Centre to connect you to the local Armoor procurement desk.",
+      },
+      cwc: {
+        title: "CWC Nizamabad 7% Pledge Warehouse",
+        description:
+          "Ask about pledge finance for stored turmeric and the warehouse's current storage terms.",
+      },
+      ntb: {
+        title: "National Turmeric Board Nizamabad Desk",
+        description:
+          "Check market guidance and quality references before accepting a moisture deduction.",
+      },
+      kisan: {
+        title: "Kisan Call Centre 1800-180-1551",
+        description: "Free national farm advice in Telugu and Hindi.",
+      },
+      callNow: "Call now",
+      verificationNote:
+        "Rates and desk contacts can change. Confirm the day's terms before loading.",
+    },
+    agmarknet: {
+      title: "District markets and reference rates",
+      subtitle:
+        "Verified Nizamabad data appears immediately, then live Agmarknet filters replace it when available.",
+      districtLabel: "Telangana district",
+      marketListTitle: "APMC list",
+      nizamabadMarketsTitle: "10 verified Nizamabad APMCs",
+      referenceTitle: "Nizamabad spot and MSP references",
+      referenceSubtitle: "Rupees per quintal · November 2026 reference set",
+      referenceNote: "Reference, not a live gate bid",
+      directoryTitle: "Verified buying and support desks",
+      directorySubtitle:
+        "Call before loading. Confirm the buyer, rate and lot conditions on the phone.",
+      callNow: "Call now",
+    },
+  },
+  te: {
+    nav: {
+      advisory: "సలహా",
+      moisture: "తేమ",
+      compare: "పోలిక",
+      centers: "కేంద్రాలు",
+      agmarknet: "అగ్‌మార్కెట్",
+      fpo: "FPO డెస్క్",
+      language: "భాష మార్చండి",
+      openMobile: "మొబైల్ వర్క్‌స్పేస్ తెరవండి",
+    },
+    hero: {
+      eyebrow: "TFIC 1.0 · నిజామాబాద్ TL8326",
+      headline: "ట్రాక్టర్‌లో లోడ్ చేయడానికి ముందే మీ స్వచ్ఛ డబ్బు ఎంతో తెలుసుకోండి.",
+      subtitle:
+        "పొద్దు, వరి రైతుల కోసం మండీకి వెళ్లే ముందే వచ్చేల ప్రమాదం, తేమ తగ్గింపు, నిజమైన లాభాన్ని ఒకే స్క్రీన్‌లో చూడండి.",
+      ctaPrimary: "రంగానికి ముందు పరిశీలన ప్రారంభించండి",
+      ctaSecondary: "మొబైల్ వర్క్‌స్పేస్ తెరవండి",
+    },
+    kpis: [
+      { value: "10%–12%", label: "కానూన్ తేమ పరిమితి" },
+      {
+        value: "₹1,500–₹4,000",
+        label: "ఒక్క ట్రాలీకి సగటున తగ్గింపు నిరోధం",
+      },
+      { value: "206 / 10", label: "తెలంగాణ APMCలు / నిజామాబాద్" },
+      { value: "0", label: "కీబోర్డ్‌లో టైప్ చేయాల్సిన అవసరం" },
+    ],
+    bentoSectionTitle: "మండీకి వెళ్లే దారిలో కచ్చితమైన సమాచారం",
+    bento: [
+      {
+        title: "వచ్చేల గ్లట్ రేడార్",
+        body: "ఏడు రోజుల వచ్చేలను చూడండి. భారీ కొనుగోలు ధరను దించే రోజును గుర్తించండి.",
+      },
+      {
+        title: "న్యాయమైన తేమ ఆడిట్",
+        body: "కానూన్ డ్రై వెయిట్ తగ్గింపుతో ట్రేడర్ సాధారణ తగ్గింపును బ్యాగ్‌వారీగా పోల్చండి.",
+      },
+      {
+        title: "నిజ లాభ పోలిక",
+        body: "బొక్క రేట్‌ను ఫ్రెైట్, ఫీలు, తేమ తగ్గింపు, క్యూ ఖర్చులతో పోల్చి నిజమైన రాబ్బును తెలుసుకోండి.",
+      },
+    ],
     advisor: {
-      title: "మండి సలహాదారు",
-      subtitle: "మీరు ఎంచుకున్న పంట మరియు బస్తాల ప్రకారం తక్షణ సూచన.",
+      title: "రైతు సలహాదారు",
+      subtitle: "ఈరోజు మార్కెట్, మీ ప్రస్తుత లాట్‌కు చిన్న సూచన.",
+      recommendedChannel: "సిఫార్సు చేసిన చానల్",
+      trendTitle: "7 రోజుల వచ్చేల ప్రవాహం",
       listenBtn: "వినండి",
       stopBtn: "ఆపండి",
       quickChips: {
-        glut: "భారీ రద్దీ పరీక్ష",
-        moisture15: "15% తేమ పరీక్ష",
-        reset: "సాధారణ స్థితి",
+        glut: "అధిక వచ్చేల పరీక్ష",
+        moisture15: "తేమ 15%కు సెట్ చేయండి",
+        reset: "సాధారణ పరిస్థితికి మార్చండి",
       },
-      trendTitle: "7 రోజుల మార్కెట్ రాక గ్రాఫ్",
-      recommendedChannel: "నేటి ఉత్తమ విక్రయ కేంద్రం",
     },
-    agmarknet: {
-      title: "5. అగ్‌మార్క్‌నెట్ 2.0 జాబితా మరియు రైతు సహాయం",
-      subtitle: "భారత ప్రభుత్వ ధృవీకరించిన మార్కెట్ల వివరాలు మరియు ఫోన్ నంబర్లు.",
-      liveBadge: "లైవ్ అగ్‌మార్క్‌నెట్ 2.0",
-      snapshotBadge: "ధృవీకరించిన స్థానిక జాబితా",
-      districtLabel: "తెలంగాణ జిల్లా (రాష్ట్రం 32)",
-      apmcTitle: "జిల్లాలోని APMC మార్కెట్లు",
-      spotTitle: "నిజామాబాద్ పంటల ధర సూచీ",
-      helplineTitle: "FPO, CWC మరియు జాతీయ పసుపు బోర్డు నంబర్లు",
-      desks: [
-        {
-          name: "ఆర్మూర్ పసుపు రైతుల FPO",
-          role: "గ్రేడింగ్ మరియు డిజిటల్ తేమ పరీక్ష సహాయం",
-          phone: "+91 84622 21108",
-          hours: "సోమ–శని · 08:00–17:00",
+    scenarios: {
+      title: "ఈరోజు మార్కెట్ పరిస్థితి",
+      arrivalLabel: "ఎంత వచ్చేలు అవుతాయి",
+      items: {
+        normal: {
+          label: "సాధారణ రోజు",
+          note: "కొనుగోలేవారు చురుగా ఉండి, క్యూ నిర్మాణం తక్కువగా ఉంటుంది.",
+          badge: "ఆకుపచ్చ · సాధారణం",
+          speech: "వచ్చేల సాధారణంగా ఉన్నాయి",
         },
-        {
-          name: "CWC గోడౌన్ (నిజామాబాద్)",
-          role: "7% వడ్డీతో పంట నిల్వ రుణం",
-          phone: "+91 84622 20455",
-          hours: "సోమ–శని · 09:00–18:00",
+        moderate: {
+          label: "మధ్యస్థ సంచృత్తి",
+          note: "కొనుగోలు ఎంపికగా ఉంటుంది; లెంటా కొంత నెమ్మదిగా ఉంటుంది.",
+          badge: "కాషాయి · మధ్యస్థం",
+          speech: "మధ్యస్థ సంచృత్తి పెరుగుతోంది",
         },
-        {
-          name: "జాతీయ పసుపు బోర్డు (నిజామాబాద్)",
-          role: "ఎగుమతి నాణ్యత మరియు తేమ నిబంధనలు",
-          phone: "1800-425-3970",
-          hours: "సోమ–శుక్ర · 09:30–17:30",
+        glut: {
+          label: "అధిక వచ్చేల",
+          note: "భారీ వచ్చేల కారణంగా స్పాట్ ధర పడుతుంది.",
+          badge: "ఎరుపు · అధికం",
+          speech: "అధిక వచ్చేల జోరంగా ఉండవచ్చు",
         },
-        {
-          name: "కిసాన్ కాల్ సెంటర్",
-          role: "తెలుగులో ఉచిత వ్యవసాయ సలహా",
-          phone: "1800-180-1551",
-          hours: "ప్రతిరోజూ · 06:00–22:00",
+      },
+      advice: {
+        safe: "కొనుగోలేవారు చురుగా ఉండి, క్యూలు తక్కువ. సాధారణ రంగానికి వెళ్లవచ్చు.",
+        moderate:
+          "కొనుగోలు ఎంపికగా ఉంది, లెంటా నెమ్మదిగా ఉంది. వెళ్లే ముందు ప్రయాణ, క్యూ ఖర్చులు పోల్చండి.",
+        alert:
+          "భారీ వచ్చేలు స్పాట్ ధరను దించవచ్చు. వెండని సమయం, FPO కొనుగోలు లేదా pledge storage పరిశీలించండి.",
+      },
+    },
+    crops: {
+      title: "పంటను ఎంచుకోండి",
+      labels: {
+        "turmeric-finger": "పొద్దు కొమ్ము",
+        "turmeric-bulb": "గోళ పొద్దు",
+        "paddy-grade-a": "వరి సన్నాలు",
+      },
+      mspTag: "MSP",
+      commercialTag: "వాణిజ్య ధర",
+      stdMoistureLabel: "కానూన్ తేమ",
+      spotRefLabel: "నవం‌బర్ 2026 స్పాట్ పరిమితి",
+    },
+    polish: {
+      title: "లాట్ సిద్ధపాటు",
+      options: {
+        double: {
+          label: "రెట్టింపు పూర్తి పొద్దు",
+          detail: "పూర్తి రెట్టింపు, కాబట్టి లాట్‌కు పేర్కొన్న పూర్తి ధర దొరుకుతుంది.",
         },
-      ],
+        unpolished: {
+          label: "రెట్టింపు లేని / FAQ",
+          detail: "రెట్టింపు లేని లాట్ ధర సాధారణంగా పేర్కొన్న ధర కంటే నాలుగు శాతం తక్కువ.",
+        },
+      },
+    },
+    compare: {
+      title: "నిజ లాభ పోలిక",
+      printBtn: "మండీ స్లిప్ ముద్రించండి",
+      vehicleLabel: "రవాణా వాహనం",
+      vehicles: {
+        auto: "ఆటో ట్రాలీ",
+        tractor: "ట్రాక్టర్",
+        mini: "మిని ట్రక్",
+      },
+      destinations: {
+        nizamabad: { name: "నిజామాబాద్ ప్రధాన APMC", tag: "ప్రధాన మండీ" },
+        armoor: { name: "ఆర్మూర్ APMC", tag: "దగ్గరి సబ్‌యార్డ్" },
+        pallikonda: { name: "పల్లికొండ FPO", tag: "ప్రత్యక్ష కొనుగోలు" },
+      },
+      kmUnit: "కి.మీ. దూరం",
+      bestBadge: "అత్యుత్తమైన లాభం",
+      netCashLabel: "అంచనా శుద్ధ డబ్బు",
+      grossLabel: "మొత్తం విలువ",
+      moistureCutLabel: "తేమ తగ్గింపు",
+      freightLabel: "రవాణా ఖర్చు",
+      hamaliLabel: "కార్మిక ఖర్చు",
+      feeLabel: "మండీ ఫీజు",
+      queueLabel: "క్యూ ఖర్చు",
+    },
+    moisture: {
+      title: "న్యాయమైన తేమ ఆడిట్",
+      statutoryFairCut: "కానూన్ న్యాయమైన తగ్గింపు",
+      subjectiveTraderCut: "ట్రేడర్ ఇచ్ఛాధారక తగ్గింపు",
+      rupeesProtected: "రక్షించబడిన రూపాయలు",
+      bagStepper: "బ్యాగ్ స్టెప్పర్",
+      printMandiSlip: "మండీ స్లిప్ ముద్రించండి",
+      slipTitle: "మండీ ప్రీ-డిపార్చర్ స్లిప్",
+      crop: "పంట",
+      lotBags: "లాట్ బ్యాగ్‌లు",
+      moistureReading: "తేమ కొలత",
+      winningChannel: "అత్యుత్తమైన చానల్",
+      perBag: "ఒక బ్యాగ్‌కు",
+      stdLabel: "కానూన్ తేమ",
+      readingLabel: "తేమ కొలత",
+      withinLimitMsg: "ఈ కొలత కానూన్ తేమ పరిమితిలో ఉంది.",
+      excessMsg: "ఈ కొలత కానూన్ పరిమితి కంటే ఎక్కువ. కొలతతో బరువు పరీక్షించమని అడగండి.",
+      lotsLabel: "లాట్ బ్యాగ్‌లు",
+      bagsUnit: "బ్యాగ్‌లు",
+      fairCutLabel: "కానూన్ న్యాయమైన తగ్గింపు",
+      traderCutLabel: "ట్రేడర్ ఇచ్ఛాధారక తగ్గింపు",
+      protectedLabel: "రక్షించబడిన రూపాయలు",
+      perTrolleyLabel: "ఒక ట్రాలీకి",
+      perLotLabel: "ఈ లాట్‌కు",
     },
     mobileTabs: {
-      advisory: "సూచన",
+      advisory: "సలహా",
       moisture: "తేమ",
       compare: "పోలిక",
       centers: "కేంద్రాలు",
     },
     footerNote:
-      "మండిమిత్ర (TFIC 1.0 TL8326) · సోహం ఘుగరే, 9వ తరగతి, PMSHRI ZPHS పల్లికొండ, నిజామాబాద్.",
+      "మండీమిత్ర నిర్ణయ సహాయకుడు. చివరి ధర, బరువు, చెల్లింపు షరతులను మండీలో నిర్ధారించండి.",
+    precision: {
+      eyebrow: "కచ్చితమైన మార్కెట్ సమాచారం",
+      title: "మూడు సంకేతాలు. ఒక స్పష్టమైన నిర్ణయం.",
+      subtitle: "మీ లాట్ ఎక్కడికి వెళ్లిందో నిర్ణయించే ముందే మండీ పరిస్థితిని చూడండి.",
+      cards: [
+        {
+          title: "వచ్చేల గ్లట్ రేడార్",
+          description: "ఏడు రోజుల వచ్చేలను చూడండి. భారీ కొనుగోలు ధరను దించే రోజును గుర్తించండి.",
+        },
+        {
+          title: "న్యాయమైన తేమ ఆడిట్",
+          description: "కానూన్ డ్రై వెయిట్ తగ్గింపుతో ట్రేడర్ సాధారణ తగ్గింపును బ్యాగ్‌వారీగా పోల్చండి.",
+        },
+        {
+          title: "నిజ లాభ పోలిక",
+          description: "బొక్క రేట్‌ను ఫ్రెైట్, ఫీలు, తేమ తగ్గింపు, క్యూ ఖర్చులతో పోల్చి నిజమైన రాబ్బును తెలుసుకోండి.",
+        },
+      ],
+    },
+    snapTest: {
+      eyebrow: "హార్డ్‌వేర్ లేకుండా స్నాప్ టెస్ట్",
+      title: "పొద్దు కొమ్ము ద్వారా తేమ తెలుసుకోండి",
+      subtitle:
+        "శుభ్రమైన ఒక కొమ్మును బదిల్లండి. శబ్దం తేమకు దాదాపు పరిమితి ఇస్తుంది, కానీ అధికారికి కొలత కాదు.",
+      currentReading: "ప్రస్తుత తేమ కొలత",
+      currentStage: "ప్రస్తుత స్థాయి",
+      stageLabel: "స్థాయి {number}",
+      stages: [
+        {
+          range: "≤10%",
+          title: "ఎగుమతి / మెటాలిక్ స్నాప్",
+          description: "కఠినమైన మెటాలిక్ శబ్దం పది శాతం లేదా తక్కువ తేమ ఉన్న పొద్దును సూచిస్తుంది.",
+        },
+        {
+          range: "11%–12%",
+          title: "సాధారణ స్పష్టమైన మిగుత",
+          description: "స్పష్టంగా మిగితే, తేమ సాధారణ పన్నెండు శాతం పరిమితిలో ఉందని సూచిస్తుంది.",
+        },
+        {
+          range: ">13%",
+          title: "సూర్యకు ఎండబెట్టాలి / వంగుతుంది",
+          description: "కొమ్ము వంగితే, లోడ్ చేయడానికి ముందు లాట్‌ను సూర్యకు ఎండబెట్టి మళ్లీ పరీక్షించండి.",
+        },
+      ],
+    },
+    vehicles: {
+      auto: { label: "ఆటో ట్రాలీ" },
+      tractor: { label: "ట్రాక్టర్" },
+      mini: { label: "మిని ట్రక్" },
+    },
+    destinations: {
+      nizamabad: { label: "నిజామాబాద్ ప్రధాన APMC 42 కి.మీ." },
+      armoor: { label: "ఆర్మూర్ APMC 16 కి.మీ." },
+      pallikonda: { label: "పల్లికొండ FPO 2 కి.మీ." },
+    },
+    directory: {
+      eyebrow: "కొనుగోలు, సహాయ కేంద్రాలు",
+      title: "ట్రాక్టర్ కలిసే ముందే కాల్ చేయండి",
+      subtitle:
+        "ఫోన్‌లో కొనుగోలేవారు, ధర, లాట్ షరతులను నిర్ధారించండి. మాత్రమే మౌఖిక అంచనాపై ఆధారపడకండి.",
+      fpo: {
+        title: "ఆర్మూర్ పొద్దు FPO",
+        description: "కిసాన్ కాల్ సెంటర్‌ను సంప్రదించి ఆర్మూర్ ప్రొక్యూర్‌మెంట్ డెస్క్‌ను కలిపించమని అడగండి.",
+      },
+      cwc: {
+        title: "CWC నిజామాబాద్ 7% ప్లెడ్జ్ వేర్‌హౌస్",
+        description: "నిల్వ వేసిన పొద్దుకు pledge finance మరియు ప్రస్తుత స్టోరేజ్ నిబంధనలను అడగండి.",
+      },
+      ntb: {
+        title: "నేషనల్ టర్మరిక్ బోర్డ్ నిజామాబాద్ డెస్క్",
+        description: "తేమ తగ్గింపును అంగీకరించే ముందు మార్కెట్ సలహా, నాణ్యత సూచనలు తెలుసుకోండి.",
+      },
+      kisan: {
+        title: "కిసాన్ కాల్ సెంటర్ 1800-180-1551",
+        description: "తెలుగు, హిందీలో ఉచిత జాతీయ రైతు సలహా.",
+      },
+      callNow: "ఇప్పుడే కాల్ చేయండి",
+      verificationNote: "ధరలు, డెస్క్ సంప్రదాలు మారవచ్చు. లోడ్ చేయడానికి ముందు ఆ రోజు షరతులు నిర్ధారించండి.",
+    },
+    agmarknet: {
+      title: "జిల్లా మార్కెట్లు, సూచన ధరలు",
+      subtitle: "నిజామాబాద్ ధృవీకరించిన డేటా వెంటనే కనిపిస్తుంది. తర్వాత అవుపలుట్లో అగ్‌మార్కెట్ ఫిల్టర్లు అప్‌డేట్ అవుతాయి.",
+      districtLabel: "తెలంగాణ జిల్లా",
+      marketListTitle: "APMC జాబితా",
+      nizamabadMarketsTitle: "నిజామాబాద్ 10 ధృవీకరించిన APMCs",
+      referenceTitle: "నిజామాబాద్ స్పాట్, MSP సూచనలు",
+      referenceSubtitle: "క్వింటాల్‌కు రూపాయలు · నవం‌బర్ 2026 సూచనలు",
+      referenceNote: "సూచన ధర, ప్రత్యక్ష గేట్ బిడ్ కాదు",
+      directoryTitle: "ధృవీకరించిన కొనుగోలు, సహాయ డెస్క్‌లు",
+      directorySubtitle: "లోడ్ చేయడానికి ముందే కాల్ చేయండి. కొనుగోలేవారు, ధర, లాట్ షరతులను ఫోన్‌లో నిర్ధారించండి.",
+      callNow: "ఇప్పుడే కాల్ చేయండి",
+    },
   },
   hi: {
-    brandTag: "TFIC 1.0 फाइनलिस्ट · निज़ामाबाद TL8326",
     nav: {
-      advisory: "मंडी भीड़",
-      moisture: "नमी जांच",
-      compare: "शुद्ध कमाई",
-      agmarknet: "एगमार्कनेट 2.0",
-      fpo: "FPO सहायता",
-      openMobile: "मोबाइल ऐप",
+      advisory: "सलाह",
+      moisture: "नमी",
+      compare: "तुलना",
+      centers: "केंद्र",
+      agmarknet: "अगमार्कनेट",
+      fpo: "FPO डेस्क",
+      language: "भाषा बदलें",
+      openMobile: "मोबाइल वर्कस्पेस खोलें",
     },
     hero: {
-      eyebrow: "निज़ामाबाद APMC (राज्य 32 · जिला 574) · PMSHRI ZPHS पल्लिकोंडा",
-      headline: "ट्रैक्टर लोड करने से पहले अपनी असली कमाई जानें।",
+      eyebrow: "TFIC 1.0 · निज़ामाबाद TL8326",
+      headline: "ट्रैक्टर में लोड करने से पहले अपना साफ़ पैसा जानें।",
       subtitle:
-        "नॉन-रिफंडेबल ट्रैक्टर भाड़ा देने से पहले निज़ामाबाद मंडी की आवक देखें, 12% वैधानिक नमी नियम की व्यापारी कटौती से तुलना करें, और जानें कि कहां बेचने पर ज्यादा पैसा घर आएगा।",
-      ctaPrimary: "निर्णय इंजन खोलें",
-      ctaSecondary: "मोबाइल व्यू खोलें",
+        "हल्दी और धान के किसानों के लिए मंडी में आवक, नमी कटौती और असली आमदनी, लॉट गाँव से निकलने से पहले देखें।",
+      ctaPrimary: "जाने से पहले जाँच शुरू करें",
+      ctaSecondary: "मोबाइल वर्कस्पेस खोलें",
     },
     kpis: [
-      { value: "10%–12%", label: "हल्दी की वैधानिक नमी सीमा" },
-      { value: "₹1,500–₹4,000", label: "प्रति ट्रॉली अनुचित कटौती से बचाव" },
-      { value: "206 / 10", label: "तेलंगाना / निज़ामाबाद मंडियां" },
-      { value: "0", label: "टाइपिंग की जरूरत नहीं" },
+      { value: "10%–12%", label: "वैध नमी सीमा" },
+      {
+        value: "₹1,500–₹4,000",
+        label: "प्रति ट्रॉली बचाई गई औसत कटौती",
+      },
+      { value: "206 / 10", label: "तेलंगाना APMC / निज़ामाबाद" },
+      { value: "0", label: "कीबोर्ड पर टाइप करने की ज़रूरत" },
     ],
-    bentoSectionTitle: "सुबह 6 बजे किसान के असली सवालों का सीधा जवाब।",
+    bentoSectionTitle: "मंडी की राह की सटीक जानकारी",
     bento: [
       {
-        title: "आवक भीड़ अलर्ट",
-        body: "₹2,400–₹3,500 भाड़ा लगाने से पहले जानें कि यार्ड में 4,600 बोरी हैं या 12,800 बोरी।",
+        title: "आवक की भीड़ रेडार",
+        body: "सात दिन की आवक देखें और भारी खरीद से भाव गिरने का दिन पहचानें।",
       },
       {
-        title: "सही नमी ऑडिट",
-        body: "वैधानिक 12% (हल्दी) और 14% (धान) नमी छूट को व्यापारी की 3–5 किलो हाथ-कटौती के सामने दिखाता है।",
+        title: "निष्पक्ष नमी जाँच",
+        body: "वैध सूखे वज़न की कटौती की तुलना व्यापारी की आम कटौती से बोरी-बोरी करें।",
       },
       {
-        title: "शुद्ध मुनाफा तुलना",
-        body: "भाड़ा, हमाली, मंडी शुल्क और नमी कटौती घटाकर निज़ामाबाद, आरमूर और पल्लिकोंडा FPO का शुद्ध लाभ बताता है।",
+        title: "असली मुनाफ़ा तुलना",
+        body: "मोटी दर से भाड़ा, शुल्क, नमी कटौती और कतार के खर्च मिलाकर असली रिटर्न जानें।",
       },
     ],
+    advisor: {
+      title: "किसान सलाहकार",
+      subtitle: "आज की मंडी और आपके मौजूदा लॉट के लिए छोटी सलाह।",
+      recommendedChannel: "सुझाया गया चैनल",
+      trendTitle: "7 दिन की आवक",
+      listenBtn: "सुनें",
+      stopBtn: "रोकें",
+      quickChips: {
+        glut: "भारी आवक जाँचें",
+        moisture15: "नमी 15% पर रखें",
+        reset: "सामान्य स्थिति पर लौटें",
+      },
+    },
     scenarios: {
-      title: "1. आज की मंडी आवक स्थिति",
-      arrivalLabel: "अनुमानित दैनिक आवक",
+      title: "आज की मंडी स्थिति",
+      arrivalLabel: "अनुमानित आवक",
       items: {
         normal: {
-          label: "सामान्य दिन (4,600)",
-          badge: "लोड करना सुरक्षित",
-          note: "खरीदार सक्रिय हैं और तौल जल्दी होती है।",
+          label: "सामान्य दिन",
+          note: "खरीदार सक्रिय हैं और कतारें छोटी रहती हैं।",
+          badge: "हरा · सामान्य",
+          speech: "आवक सामान्य है",
         },
         moderate: {
-          label: "मध्यम भीड़ (7,450)",
-          badge: "भाव जांचें",
-          note: "दोपहर बाद बोली धीमी होती है; <=12% सूखा माल ही ले जाएं।",
+          label: "मध्यम भीड़",
+          note: "खरीद सीमित रहती है और नीलाम कुछ धीमी चलती है।",
+          badge: "पीला · मध्यम",
+          speech: "मध्यम भीड़ बन रही है",
         },
         glut: {
-          label: "सोमवार भारी आवक (12,800)",
-          badge: "यात्रा रोकें / CWC",
-          note: "ज्यादा आवक से बोली गिरती है और नमी कटौती बढ़ती है।",
+          label: "भारी आवक",
+          note: "भारी आवक से स्पॉट भाव गिर जाता है।",
+          badge: "लाल · भारी",
+          speech: "भारी आवक का जोखिम है",
         },
       },
       advice: {
-        safe: "यदि नमी 12% या कम है तो आज ट्रैक्टर लोड करना सुरक्षित है।",
-        moderate: "42 किमी जाने से पहले आरमूर APMC और पल्लिकोंडा FPO का शुद्ध लाभ जांचें।",
-        alert: "आवक 7,500 बोरी से नीचे आने तक रुकें या 7% ब्याज पर CWC गोदाम में रखें।",
+        safe: "खरीदार सक्रिय हैं और कतारें छोटी हैं। सामान्य समय पर निकलना ठीक है।",
+        moderate:
+          "खरीद सीमित है और नीलाम धीमी चल रही है। निकलने से पहले यात्रा और कतार की लागत मिलाएँ।",
+        alert:
+          "भारी आवक से स्पॉट भाव गिर सकता है। देर का समय, FPO खरीद या pledge storage देखें।",
       },
     },
     crops: {
-      title: "2. फसल और पॉलिश चुनें",
+      title: "फसल चुनें",
       labels: {
         "turmeric-finger": "हल्दी उंगली",
         "turmeric-bulb": "हल्दी कली",
         "paddy-grade-a": "धान ग्रेड-A",
       },
-      commercialTag: "बाजार संदर्भ",
-      mspTag: "सरकारी MSP",
-      spotRefLabel: "नवंबर 2026 स्पॉट भाव",
-      stdMoistureLabel: "मानक नमी",
+      mspTag: "MSP",
+      commercialTag: "व्यापारिक भाव",
+      stdMoistureLabel: "वैध नमी",
+      spotRefLabel: "नवंबर 2026 स्पॉट सीमा",
     },
     polish: {
-      title: "पॉलिश स्तर",
+      title: "लॉट की तैयारी",
       options: {
         double: {
-          label: "डबल पॉलिश्ड (100%)",
-          detail: "पूरा घोषित मंडी भाव मिलता है।",
+          label: "दोहरी पॉलिश",
+          detail: "पूरी पॉलिश होने पर लॉट को तय की गई पूरी दर मिलती है।",
         },
         unpolished: {
-          label: "अनपॉलिश्ड / FAQ (-4%)",
-          detail: "नीलामी में लगभग 4% कम भाव लगता है।",
+          label: "बिना पॉलिश / FAQ",
+          detail: "बिना पॉलिश वाला लॉट आम तौर पर तय दर से लगभग चार प्रतिशत कम दाम पर बिकता है।",
         },
       },
-    },
-    moisture: {
-      title: "3. वैधानिक बनाम व्यापारी नमी जांच",
-      readingLabel: "फसल की नमी",
-      stdLabel: "मानक सीमा",
-      lotsLabel: "मात्रा (50 किग्रा बोरी)",
-      bagsUnit: "बोरी",
-      fairCutLabel: "वैधानिक सही कटौती",
-      traderCutLabel: "व्यापारी अनुमानित कटौती (3–5 किग्रा)",
-      protectedLabel: "बचाया गया मूल्य",
-      perLotLabel: "पूरी खेप पर",
-      perTrolleyLabel: "10 बोरी ट्रॉली के हिसाब से",
-      withinLimitMsg: "नमी मानक सीमा के अंदर है। कोई अतिरिक्त वजन कटौती नहीं बनती।",
-      excessMsg: "नमी सीमा से अधिक है। भाड़ा देने से पहले 1–2 दिन धूप में सुखाएं।",
-      snapTitle: "बिना मशीन तोड़ जांच (NTB मानक)",
-      snapStages: [
-        {
-          range: "9% – 10%",
-          title: "कड़क आवाज से टूटती है",
-          action: "निर्यात गुणवत्ता के लिए तैयार। कोई कटौती नहीं।",
-        },
-        {
-          range: "11% – 12%",
-          title: "साफ टूटती है",
-          action: "सही सूखापन। अतिरिक्त कटौती अनुचित है।",
-        },
-        {
-          range: "13% – 20%",
-          title: "मुड़कर देर से टूटती है",
-          action: "अंदर नमी बाकी है। मंडी जाने से पहले 1–2 दिन और सुखाएं।",
-        },
-      ],
     },
     compare: {
-      title: "4. शुद्ध कमाई तुलना",
-      vehicleLabel: "वाहन चुनें",
+      title: "असली मुनाफ़ा तुलना",
+      printBtn: "मंडी स्लिप प्रिंट करें",
+      vehicleLabel: "परिवहन वाहन",
       vehicles: {
-        auto: "ऑटो-ट्रॉली (15 बोरी)",
-        tractor: "ट्रैक्टर (30 बोरी)",
-        mini: "मिनी ट्रक (45 बोरी)",
+        auto: "ऑटो-ट्रॉली",
+        tractor: "ट्रैक्टर",
+        mini: "मिनी ट्रक",
       },
       destinations: {
-        nizamabad: { name: "निज़ामाबाद मुख्य APMC", tag: "बड़ा नीलामी केंद्र" },
-        armoor: { name: "आरमूर सब-यार्ड APMC", tag: "हल्दी व्यापार केंद्र" },
-        pallikonda: { name: "पल्लिकोंडा ग्राम FPO", tag: "2 किमी में पारदर्शी तौल" },
+        nizamabad: { name: "निज़ामाबाद मुख्य APMC", tag: "मुख्य मंडी" },
+        armoor: { name: "आरमूर APMC", tag: "नज़दीकी सब-यार्ड" },
+        pallikonda: { name: "पल्लिकोंडा FPO", tag: "सीधी खरीद" },
       },
-      bestBadge: "सबसे ज्यादा बचत",
-      netCashLabel: "घर आने वाला शुद्ध पैसा",
-      grossLabel: "कुल बिक्री मूल्य",
+      kmUnit: "किमी दूर",
+      bestBadge: "सबसे अच्छा लाभ",
+      netCashLabel: "अनुमानित शुद्ध रकम",
+      grossLabel: "कुल मूल्य",
       moistureCutLabel: "नमी कटौती",
-      freightLabel: "परिवहन भाड़ा",
-      hamaliLabel: "हमाली (₹25/बोरी)",
-      feeLabel: "मंडी व FPO शुल्क",
-      queueLabel: "भीड़ देरी जोखिम",
-      printBtn: "मंडी स्लिप प्रिंट करें",
-      slipTitle: "मंडीमित्र पूर्व-यात्रा पर्ची",
-      slipSubtitle: "ट्रैक्टर लोड करने से पहले शुद्ध कमाई का विवरण",
-      kmUnit: "किमी",
+      freightLabel: "भाड़ा",
+      hamaliLabel: "मज़दूरी",
+      feeLabel: "मंडी शुल्क",
+      queueLabel: "कतार की लागत",
     },
-    advisor: {
-      title: "मंडी सलाहकार",
-      subtitle: "आपकी फसल, बोरी संख्या और मंडी आवक के अनुसार ताजा सलाह।",
-      listenBtn: "सुनें",
-      stopBtn: "रोकें",
-      quickChips: {
-        glut: "भारी आवक देखें",
-        moisture15: "15% नमी जांचें",
-        reset: "सामान्य करें",
-      },
-      trendTitle: "7-दिन मंडी आवक रुझान",
-      recommendedChannel: "आज का सबसे लाभदायक विकल्प",
-    },
-    agmarknet: {
-      title: "5. एगमार्कनेट 2.0 व किसान सहायता डेस्क",
-      subtitle: "भारत सरकार द्वारा सत्यापित मंडी सूची और सहायता नंबर।",
-      liveBadge: "लाइव एगमार्कनेट 2.0",
-      snapshotBadge: "सत्यापित स्थानीय डेटा",
-      districtLabel: "तेलंगाना जिला (राज्य 32)",
-      apmcTitle: "चुने गए जिले की मंडियां",
-      spotTitle: "निज़ामाबाद फसल दरें",
-      helplineTitle: "FPO, CWC और राष्ट्रीय हल्दी बोर्ड संपर्क",
-      desks: [
-        {
-          name: "आरमूर हल्दी किसान FPO",
-          role: "ग्रेडिंग व डिजिटल नमी जांच सहायता",
-          phone: "+91 84622 21108",
-          hours: "सोम–शनि · 08:00–17:00",
-        },
-        {
-          name: "CWC गोदाम (निज़ामाबाद)",
-          role: "7% ब्याज पर उपज भंडारण ऋण",
-          phone: "+91 84622 20455",
-          hours: "सोम–शनि · 09:00–18:00",
-        },
-        {
-          name: "राष्ट्रीय हल्दी बोर्ड (निज़ामाबाद)",
-          role: "निर्यात मानक व नमी दिशानिर्देश",
-          phone: "1800-425-3970",
-          hours: "सोम–शुक्र · 09:30–17:30",
-        },
-        {
-          name: "किसान कॉल सेंटर",
-          role: "मुफ्त कृषि व MSP सलाह",
-          phone: "1800-180-1551",
-          hours: "रोजाना · 06:00–22:00",
-        },
-      ],
+    moisture: {
+      title: "निष्पक्ष नमी जाँच",
+      statutoryFairCut: "वैध निष्पक्ष कटौती",
+      subjectiveTraderCut: "व्यापारी की अनिर्धारित कटौती",
+      rupeesProtected: "बचाए गए रुपये",
+      bagStepper: "बोरी स्टेपर",
+      printMandiSlip: "मंडी स्लिप प्रिंट करें",
+      slipTitle: "मंडी प्री-डिपार्चर स्लिप",
+      crop: "फसल",
+      lotBags: "लॉट की बोरियाँ",
+      moistureReading: "नमी का पाठ्यांक",
+      winningChannel: "सबसे अच्छा चैनल",
+      perBag: "प्रति बोरी",
+      stdLabel: "वैध नमी",
+      readingLabel: "नमी का पाठ्यांक",
+      withinLimitMsg: "यह पाठ्यांक वैध नमी सीमा में है।",
+      excessMsg: "यह पाठ्यांक वैध सीमा से ऊपर है. मापे हुए वज़न की जाँच माँगें।",
+      lotsLabel: "लॉट की बोरियाँ",
+      bagsUnit: "बोरियाँ",
+      fairCutLabel: "वैध निष्पक्ष कटौती",
+      traderCutLabel: "व्यापारी की अनिर्धारित कटौती",
+      protectedLabel: "बचाए गए रुपये",
+      perTrolleyLabel: "प्रति ट्रॉली",
+      perLotLabel: "इस लॉट के लिए",
     },
     mobileTabs: {
       advisory: "सलाह",
@@ -731,30 +855,157 @@ export const COPY: Record<Lang, CopyBundle> = {
       centers: "केंद्र",
     },
     footerNote:
-      "मंडीमित्र (TFIC 1.0 TL8326) · सोहम घुगरे, कक्षा 9, PMSHRI ZPHS पल्लिकोंडा, निज़ामाबाद।",
+      "मंडीमित्र निर्णय में मदद करता है। अंतिम भाव, वज़न और भुगतान की शर्तें मंडी में पक्की करें।",
+    precision: {
+      eyebrow: "सटीक मंडी सूचना",
+      title: "तीन संकेत। एक साफ़ फैसला।",
+      subtitle: "अपना लॉट कहाँ भेजना है, यह तय करने से पहले मंडी की हालत देखें।",
+      cards: [
+        {
+          title: "आवक की भीड़ रेडार",
+          description: "सात दिन की आवक देखें और भारी खरीद से भाव गिरने का दिन पहचानें।",
+        },
+        {
+          title: "निष्पक्ष नमी जाँच",
+          description: "वैध सूखे वज़न की कटौती की तुलना व्यापारी की आम कटौती से बोरी-बोरी करें।",
+        },
+        {
+          title: "असली मुनाफ़ा तुलना",
+          description: "मोटी दर से भाड़ा, शुल्क, नमी कटौती और कतार के खर्च मिलाकर असली रिटर्न जानें।",
+        },
+      ],
+    },
+    snapTest: {
+      eyebrow: "बिना उपकरण स्नैप टेस्ट",
+      title: "हल्दी उंगली से नमी की जाँच",
+      subtitle:
+        "एक साफ़ उंगली तोड़ें। आवाज़ नमी की अनुमानित सीमा बताती है, कानूनी तौल नहीं।",
+      currentReading: "मौजूदा नमी का पाठ्यांक",
+      currentStage: "मौजूदा स्थिति",
+      stageLabel: "चरण {number}",
+      stages: [
+        {
+          range: "≤10%",
+          title: "निर्यात / धातु जैसी आवाज़",
+          description: "तेज़ धातु जैसी आवाज़ दस प्रतिशत या उससे कम नमी वाली सूखी हल्दी का संकेत है।",
+        },
+        {
+          range: "11%–12%",
+          title: "साफ़ टूटना",
+          description: "बिना झुके साफ़ टूटने का अर्थ आम तौर पर लॉट बारह प्रतिशत सीमा में होना है।",
+        },
+        {
+          range: ">13%",
+          title: "धूप में सुखाना / मुड़ना",
+          description: "उंगली मुड़े तो लॉट को धूप में सुखाकर लोड करने से पहले फिर जाँचें।",
+        },
+      ],
+    },
+    vehicles: {
+      auto: { label: "ऑटो-ट्रॉली" },
+      tractor: { label: "ट्रैक्टर" },
+      mini: { label: "मिनी ट्रक" },
+    },
+    destinations: {
+      nizamabad: { label: "निज़ामाबाद मुख्य APMC 42 किमी" },
+      armoor: { label: "आरमूर APMC 16 किमी" },
+      pallikonda: { label: "पल्लिकोंडा FPO 2 किमी" },
+    },
+    directory: {
+      eyebrow: "खरीद और सहायता केंद्र",
+      title: "ट्रैक्टर चलने से पहले कॉल करें",
+      subtitle:
+        "खरीदार, भाव और लॉट की शर्तें फ़ोन पर पक्की करें। सिर्फ़ मौखिक अनुमान पर भरोसा न करें।",
+      fpo: {
+        title: "आरमूर हल्दी FPO",
+        description: "किसान कॉल सेंटर से आरमूर के स्थानीय खरीद केंद्र से जोड़ने के लिए कहें।",
+      },
+      cwc: {
+        title: "CWC निज़ामाबाद 7% प्लेज गोदाम",
+        description: "रखी हल्दी के लिए प्लेज फ़ाइनेंस और गोदाम की मौजूदा भंडारण शर्तों के बारे में पूछें।",
+      },
+      ntb: {
+        title: "नेशनल टरमरिक बोर्ड निज़ामाबाद डेस्क",
+        description: "नमी की कटौती मानने से पहले बोर्ड की बाज़ार सलाह और गुणवत्ता संदर्भ जानें।",
+      },
+      kisan: {
+        title: "किसान कॉल सेंटर 1800-180-1551",
+        description: "तेलुगू और हिंदी में मुफ़्त राष्ट्रीय किसान सलाह।",
+      },
+      callNow: "अभी कॉल करें",
+      verificationNote:
+        "भाव और डेस्क संपर्क बदल सकते हैं। लोड करने से पहले उस दिन की शर्तें पक्की करें।",
+    },
+    agmarknet: {
+      title: "ज़िले के बाज़ार और संदर्भ भाव",
+      subtitle:
+        "निज़ामाबाद का सत्यापित डेटा तुरंत दिखता है। इसके बाद अगमार्कनेट के लाइव फ़िल्टर उपलब्ध होने पर अपडेट होता है।",
+      districtLabel: "तेलंगाना ज़िला",
+      marketListTitle: "APMC सूची",
+      nizamabadMarketsTitle: "निज़ामाबाद के 10 सत्यापित APMC",
+      referenceTitle: "निज़ामाबाद स्पॉट और MSP संदर्भ",
+      referenceSubtitle: "प्रति क्विंटल रुपये · नवंबर 2026 संदर्भ",
+      referenceNote: "संदर्भ भाव, लाइव गेट बोड नहीं",
+      directoryTitle: "सत्यापित खरीद और सहायता डेस्क",
+      directorySubtitle:
+        "लोड करने से पहले कॉल करें। खरीदार, भाव और लॉट की शर्तें फ़ोन पर पक्की करें।",
+      callNow: "अभी कॉल करें",
+    },
   },
 };
 
-export function buildSpeechSummary(params: {
+export type SpeechSummaryInput = {
   lang: Lang;
-  traffic: TrafficLevel;
-  bagsArrival: number;
   cropName: string;
   moisture: number;
   lotBags: number;
-  protectedRupees: number;
   winnerName: string;
   winnerNet: number;
-}): string {
-  const { lang, traffic, bagsArrival, cropName, moisture, lotBags, protectedRupees, winnerName, winnerNet } = params;
-  const pack = COPY[lang];
-  const alertNote = pack.scenarios.advice[traffic];
+  scenarioId?: ScenarioId;
+  traffic?: TrafficLevel;
+  protectedAmount?: number;
+  protectedRupees?: number;
+  bagsArrival?: number;
+};
+
+function spokenNumber(value: number): string {
+  return Math.max(0, Math.round(value)).toLocaleString("en-IN");
+}
+
+function scenarioFromTraffic(traffic: TrafficLevel): ScenarioId {
+  if (traffic === "alert") return "glut";
+  if (traffic === "moderate") return "moderate";
+  return "normal";
+}
+
+export function buildSpeechSummary({
+  lang,
+  scenarioId,
+  traffic,
+  bagsArrival,
+  cropName,
+  moisture,
+  lotBags,
+  protectedAmount,
+  protectedRupees,
+  winnerName,
+  winnerNet,
+}: SpeechSummaryInput): string {
+  const resolvedScenario = scenarioId ?? (traffic ? scenarioFromTraffic(traffic) : "normal");
+  const scenario = COPY[lang].scenarios.items[resolvedScenario];
+  const moisturePercent = spokenNumber(moisture);
+  const bags = spokenNumber(lotBags);
+  const protectedRupeesValue = spokenNumber(protectedAmount ?? protectedRupees ?? 0);
+  const netRupees = spokenNumber(winnerNet);
+  const arrivals = bagsArrival === undefined ? "" : ` ${spokenNumber(bagsArrival)} bags are expected.`;
 
   if (lang === "te") {
-    return `${cropName} ${lotBags} బస్తాలు, ${decimal(moisture)}% తేమతో ${winnerName} లో అమ్మితే మీ చేతికి ${inr(winnerNet)} నికర నగదు వస్తుంది. న్యాయమైన తేమ లెక్కతో మీరు ${inr(protectedRupees)} వరకు ఆదా చేసుకోవచ్చు. నేటి మార్కెట్ బస్తాలు ${bagsArrival}. ${alertNote}`;
+    return `${cropName}. ${scenario.speech}.${arrivals} ప్రస్తుత తేమ ${moisturePercent} శాతం. మీ లాట్‌లో ${bags} బ్యాగ్‌లు ఉన్నాయి. సరైన తేమ పరిశీలన ద్వారా దాదాపు ${protectedRupeesValue} రూపాయలు రక్షించవచ్చు. ${winnerName}లో అత్యధిక అంచనా శుద్ధ లాభం ${netRupees} రూపాయలు. ట్రాక్టర్‌లో లోడ్ చేయడానికి ముందు మండీ స్లిప్ చూడండి.`;
   }
+
   if (lang === "hi") {
-    return `${cropName} की ${lotBags} बोरी और ${decimal(moisture)}% नमी पर ${winnerName} से अनुमानित शुद्ध कमाई ${inr(winnerNet)} है। सही नमी ऑडिट से ${inr(protectedRupees)} तक की बचत संभव है। आज की आवक ${bagsArrival} बोरी है। ${alertNote}`;
+    return `${cropName} के लिए ${scenario.speech}।${arrivals} मौजूदा नमी ${moisturePercent} प्रतिशत है। आपके लॉट में ${bags} बोरियाँ हैं। सही नमी जाँच से लगभग ${protectedRupeesValue} रुपये बच सकते हैं। ${winnerName} में अनुमानित शुद्ध आय ${netRupees} रुपये सबसे अच्छी है। ट्रैक्टर में लोड करने से पहले मंडी स्लिप देखें।`;
   }
-  return `For ${lotBags} bags of ${cropName} at ${decimal(moisture)}% moisture, ${winnerName} yields ${inr(winnerNet)} estimated net cash. Fairness audit flags ${inr(protectedRupees)} in protected value. Yard arrivals are ${bagsArrival} bags. ${alertNote}`;
+
+  return `${cropName}. Today ${scenario.speech}.${arrivals} The moisture reading is ${moisturePercent} percent. Your lot has ${bags} bags. A fair moisture check can protect about ${protectedRupeesValue} rupees. ${winnerName} has the highest estimated net return at ${netRupees} rupees. Check the mandi slip before loading the tractor.`;
 }

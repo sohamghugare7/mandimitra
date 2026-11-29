@@ -1,14 +1,14 @@
 {
   "name": "MandiMitra",
   "short_name": "MandiMitra",
-  "description": "Pre-departure mandi decisions for Nizamabad farmers.",
-  "id": "/mobile",
-  "start_url": "/mobile",
+  "description": "Free, offline-first pre-departure mandi advisory, moisture audit, and net profit comparator.",
+  "id": "/",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#FAF8F4",
-  "theme_color": "#0E3B25",
+  "theme_color": "#10B981",
   "lang": "en-IN",
   "categories": ["business", "finance", "productivity"],
   "icons": [
@@ -17,18 +17,6 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Moisture audit",
-      "short_name": "Moisture",
-      "url": "/mobile#moisture"
-    },
-    {
-      "name": "Compare mandi",
-      "short_name": "Compare",
-      "url": "/mobile#compare"
     }
   ]
 }

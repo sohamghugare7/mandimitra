@@ -1,7 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="172" height="40" viewBox="0 0 172 40" fill="none" role="img" aria-labelledby="title">
-  <title id="title">MandiMitra</title>
-  <path d="M20 4C12.8 4 7 9.8 7 17c0 7.6 5.4 12.9 13 15.2C27.6 29.9 33 24.6 33 17 33 9.8 27.2 4 20 4Z" stroke="#0E3B25" stroke-width="2.4"/>
-  <path d="M20 9.7c-3.2 3.6-5.8 6.7-5.8 10.2a5.8 5.8 0 0 0 11.6 0c0-3.5-2.6-6.6-5.8-10.2Z" fill="#D97706"/>
-  <path d="M15 19.9h10" stroke="#FAF8F4" stroke-width="1.7" stroke-linecap="round"/>
-  <text x="44" y="26" fill="#0E3B25" font-family="'Plus Jakarta Sans',sans-serif" font-size="23" font-weight="800" letter-spacing="-0.7">MandiMitra</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" fill="none" role="img" aria-label="MandiMitra">
+  <rect width="420" height="120" rx="20" fill="#FAF8F4"/>
+  <path d="M58 58V41C58 29 48 16 26 15C26 32 37 44 55 46V74L60 71V46C79 44 90 32 90 15C68 16 58 29 58 41" fill="#0B6B36"/>
+  <path d="M51 39C44 33 38 28 33 24" stroke="#FAF8F4" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M65 39C72 33 78 28 83 24" stroke="#FAF8F4" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M22 106V40L55 64V76L36 62V106H22Z" fill="#0B6B36"/>
+  <path d="M94 106V40L61 64V76L80 62V106H94Z" fill="#0B6B36"/>
+  <path d="M40 106V88L49 85V106H40Z" fill="#F59E0B"/>
+  <path d="M53.5 106V82L62.5 79V106H53.5Z" fill="#F59E0B"/>
+  <path d="M67 106V76L76 73V106H67Z" fill="#F59E0B"/>
+  <text x="122" y="68" fill="#0E3B25" font-family="Poppins, system-ui, sans-serif" font-size="38" font-weight="800" letter-spacing="-1">MandiMitra</text>
+  <text x="124" y="94" fill="#10B981" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">OFFLINE MANDI INTELLIGENCE</text>
 </svg>

@@ -1,5 +1,5 @@
-import RedesignApp from "@/components/redesign/RedesignApp";
+import MandiApp from "@/components/MandiApp";
 
 export default function HomePage() {
-  return <RedesignApp />;
+  return <MandiApp />;
 }

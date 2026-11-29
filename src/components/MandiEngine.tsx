@@ -3,16 +3,21 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { ArrivalSparkline, PrintableSlip } from "@/components/BrandCharts";
-import MandiMitraLogo from "@/components/MandiMitraLogo";
 import {
   CentersSection,
   MoistureAuditPanel,
   NetComparatorPanel,
   ScenarioAndCropPanel,
 } from "@/components/MandiSections";
+import {
+  deleteCalculation,
+  listCalculations,
+  saveCalculation,
+  type SavedCalculation,
+} from "@/lib/db";
 import { decimal, inr, num } from "@/lib/format";
 import { buildSpeechSummary, COPY } from "@/lib/i18n";
-import { LANGUAGES, LANGUAGE_LABELS, SPEECH_LOCALE, type Lang } from "@/lib/lang";
+import { SPEECH_LOCALE, type Lang } from "@/lib/lang";
 import {
   ARRIVAL_TREND,
   auditMoisture,
@@ -27,18 +32,38 @@ import {
   type VehicleId,
 } from "@/lib/market";
 
-type MobileTab = "advisory" | "moisture" | "compare" | "centers";
+export type WorkspaceTab = "advisory" | "moisture" | "compare" | "centers";
 
-export default function MandiEngine({ mode }: { mode: "desktop" | "mobile" }) {
-  const [lang, setLang] = useState<Lang>("en");
+export default function MandiEngine({
+  lang,
+  onHistoryCountChange,
+  historyRefreshKey,
+  onPreviewUpdate,
+}: {
+  lang: Lang;
+  onHistoryCountChange?: (count: number) => void;
+  historyRefreshKey?: number;
+  onPreviewUpdate?: (preview: {
+    cropName: string;
+    bags: number;
+    moisture: number;
+    winnerName: string;
+    winnerNet: number;
+    protectedRupees: number;
+    traffic: string;
+  }) => void;
+}) {
   const [scenarioId, setScenarioId] = useState<ScenarioId>("normal");
   const [cropId, setCropId] = useState<CropId>("turmeric-finger");
   const [polishId, setPolishId] = useState<PolishId>("double");
   const [moisture, setMoisture] = useState<number>(13.5);
   const [lotBags, setLotBags] = useState<number>(15);
   const [vehicleId, setVehicleId] = useState<VehicleId>("tractor");
-  const [activeTab, setActiveTab] = useState<MobileTab>("advisory");
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>("advisory");
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
+  const [history, setHistory] = useState<SavedCalculation[]>([]);
+  const [historyLoading, setHistoryLoading] = useState<boolean>(true);
+  const [saveNotice, setSaveNotice] = useState<string | null>(null);
 
   const pack = COPY[lang];
   const scenario = getScenario(scenarioId);
@@ -50,6 +75,7 @@ export default function MandiEngine({ mode }: { mode: "desktop" | "mobile" }) {
     () => auditMoisture(moisture, crop, lotBags),
     [moisture, crop, lotBags],
   );
+
   const comparison = useMemo(
     () =>
       compareChannels({
@@ -63,16 +89,52 @@ export default function MandiEngine({ mode }: { mode: "desktop" | "mobile" }) {
     [lotBags, crop, polish, vehicle, scenario, moisture],
   );
 
+  const winnerName = pack.compare.destinations[comparison.winner.destination.id].name;
+
   useEffect(() => {
-    if (typeof window !== "undefined" && "serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+    onPreviewUpdate?.({
+      cropName: pack.crops.labels[crop.id],
+      bags: lotBags,
+      moisture,
+      winnerName,
+      winnerNet: comparison.winner.net,
+      protectedRupees: audit.protectedPerLot,
+      traffic: scenario.traffic,
+    });
+  }, [
+    pack.crops.labels,
+    crop.id,
+    lotBags,
+    moisture,
+    winnerName,
+    comparison.winner.net,
+    audit.protectedPerLot,
+    scenario.traffic,
+    onPreviewUpdate,
+  ]);
+
+  const reloadHistory = async () => {
+    setHistoryLoading(true);
+    try {
+      const rows = await listCalculations();
+      setHistory(rows);
+      onHistoryCountChange?.(rows.length);
+    } catch {
+      setHistory([]);
+    } finally {
+      setHistoryLoading(false);
     }
+  };
+
+  useEffect(() => {
+    void reloadHistory();
     return () => {
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
     };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [historyRefreshKey]);
 
   const toggleSpeech = () => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -82,7 +144,6 @@ export default function MandiEngine({ mode }: { mode: "desktop" | "mobile" }) {
       return;
     }
 
-    const winnerDest = pack.compare.destinations[comparison.winner.destination.id].name;
     const text = buildSpeechSummary({
       lang,
       traffic: scenario.traffic,
@@ -91,7 +152,7 @@ export default function MandiEngine({ mode }: { mode: "desktop" | "mobile" }) {
       moisture,
       lotBags,
       protectedRupees: audit.protectedPerLot,
-      winnerName: winnerDest,
+      winnerName,
       winnerNet: comparison.winner.net,
     });
 
@@ -105,368 +166,301 @@ export default function MandiEngine({ mode }: { mode: "desktop" | "mobile" }) {
     window.speechSynthesis.speak(utterance);
   };
 
-  const advisorPanel = (
-    <aside
-      aria-label={pack.advisor.title}
-      className="flex flex-col justify-between rounded-2xl bg-forest-deep p-5 text-white shadow-sm"
-    >
-      <div>
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-amber-300">
-              ● {pack.advisor.title}
-            </span>
-            <p className="mt-2 text-xs leading-5 text-emerald-100/85">
-              {pack.advisor.subtitle}
-            </p>
-          </div>
+  const handleSaveCalculation = async () => {
+    try {
+      await saveCalculation({
+        cropId: crop.id,
+        cropName: pack.crops.labels[crop.id],
+        scenarioId,
+        bags: lotBags,
+        moisture,
+        vehicleId,
+        winnerId: comparison.winner.destination.id,
+        winnerName,
+        winnerNet: comparison.winner.net,
+        protectedRupees: audit.protectedPerLot,
+      });
+      await reloadHistory();
+      setSaveNotice("Saved to local device history (IndexedDB).");
+      window.setTimeout(() => setSaveNotice(null), 3000);
+    } catch {
+      setSaveNotice("Could not save to IndexedDB in this browser.");
+    }
+  };
+
+  const handleLoadHistory = (row: SavedCalculation) => {
+    if (row.cropId === "turmeric-finger" || row.cropId === "turmeric-bulb" || row.cropId === "paddy-grade-a") {
+      setCropId(row.cropId);
+    }
+    if (row.scenarioId === "normal" || row.scenarioId === "moderate" || row.scenarioId === "glut") {
+      setScenarioId(row.scenarioId);
+    }
+    if (row.vehicleId === "auto" || row.vehicleId === "tractor" || row.vehicleId === "mini") {
+      setVehicleId(row.vehicleId);
+    }
+    setLotBags(row.bags);
+    setMoisture(row.moisture);
+    setSaveNotice(`Loaded record from ${row.createdAt.slice(0, 10)}.`);
+    window.setTimeout(() => setSaveNotice(null), 2500);
+  };
+
+  const handleDeleteHistory = async (id: string) => {
+    await deleteCalculation(id);
+    await reloadHistory();
+  };
+
+  return (
+    <div id="workspace" className="screen-only space-y-8">
+      {/* Mobile-first compact tab switcher + Desktop unified view */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-hairline bg-white p-3 dark:border-emerald-900 dark:bg-forest-deep">
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="4-step mandi workflow">
+          {(
+            [
+              ["advisory", `1. ${pack.mobileTabs.advisory}`],
+              ["moisture", `2. ${pack.mobileTabs.moisture}`],
+              ["compare", `3. ${pack.mobileTabs.compare}`],
+              ["centers", `4. ${pack.mobileTabs.centers}`],
+            ] as [WorkspaceTab, string][]
+          ).map(([tabId, label]) => (
+            <button
+              key={tabId}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tabId}
+              onClick={() => setActiveTab(tabId)}
+              className={`min-h-[44px] rounded-xl px-4 text-xs font-extrabold transition ${
+                activeTab === tabId
+                  ? "bg-emerald-600 text-white shadow-sm"
+                  : "bg-canvas text-body hover:text-forest dark:bg-forest/50 dark:text-emerald-200"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleSaveCalculation}
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-amber-500 px-4 text-xs font-extrabold text-forest-deep transition hover:bg-amber-400"
+          >
+            Save to Local History
+          </button>
           <button
             type="button"
             onClick={toggleSpeech}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-turmeric px-3.5 text-xs font-extrabold text-forest-deep transition-transform active:scale-95"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-hairline bg-canvas px-4 text-xs font-extrabold text-forest transition hover:border-emerald-500 dark:border-emerald-700 dark:bg-forest dark:text-emerald-100"
           >
             {isSpeaking ? pack.advisor.stopBtn : pack.advisor.listenBtn}
           </button>
         </div>
-
-        <div className="mt-5 rounded-xl border border-white/10 bg-white/5 p-4">
-          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-emerald-200/80">
-            {pack.advisor.recommendedChannel}
-          </p>
-          <p className="mt-1 text-base font-extrabold text-white">
-            {pack.compare.destinations[comparison.winner.destination.id].name}
-          </p>
-          <p className="numeric mt-1 text-2xl font-extrabold text-amber-300">
-            {inr(comparison.winner.net)}
-          </p>
-          <p className="mt-2 text-xs leading-5 text-emerald-100">
-            {pack.scenarios.advice[scenario.traffic]}
-          </p>
-        </div>
-
-        <div className="mt-4 rounded-xl border border-white/10 bg-white/5 p-4">
-          <div className="flex items-baseline justify-between">
-            <span className="text-xs font-bold text-emerald-100">
-              {pack.advisor.trendTitle}
-            </span>
-            <span className="numeric text-xs font-bold text-amber-300">
-              {num(scenario.bags)} bags
-            </span>
-          </div>
-          <div className="mt-2">
-            <ArrivalSparkline points={ARRIVAL_TREND[scenarioId]} traffic={scenario.traffic} />
-          </div>
-        </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => setScenarioId("glut")}
-          className="min-h-[44px] rounded-xl border border-white/15 bg-white/10 px-3 text-xs font-bold text-white hover:bg-white/15"
-        >
-          {pack.advisor.quickChips.glut}
-        </button>
-        <button
-          type="button"
-          onClick={() => setMoisture(15.5)}
-          className="min-h-[44px] rounded-xl border border-white/15 bg-white/10 px-3 text-xs font-bold text-white hover:bg-white/15"
-        >
-          {pack.advisor.quickChips.moisture15}
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setScenarioId("normal");
-            setMoisture(12);
-          }}
-          className="min-h-[44px] rounded-xl border border-white/15 bg-white/10 px-3 text-xs font-bold text-white hover:bg-white/15"
-        >
-          {pack.advisor.quickChips.reset}
-        </button>
-      </div>
-    </aside>
-  );
+      {saveNotice ? (
+        <p role="status" className="rounded-xl border border-emerald-500/40 bg-emerald-50 px-4 py-2.5 text-xs font-bold text-profit dark:bg-emerald-950 dark:text-emerald-300">
+          {saveNotice}
+        </p>
+      ) : null}
 
-  if (mode === "mobile") {
-    return (
-      <div className="min-h-dvh bg-canvas text-ink">
-        <div className="screen-only mx-auto flex min-h-dvh w-full max-w-md flex-col">
-          <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-hairline bg-white/95 px-3 backdrop-blur">
-            <MandiMitraLogo size={30} showWordmark />
-            <div className="flex items-center gap-1.5">
-              <div className="inline-flex rounded-xl border border-hairline bg-canvas p-0.5">
-                {LANGUAGES.map((code) => (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => setLang(code)}
-                    className={`min-h-[36px] min-w-[36px] rounded-lg px-2 text-[11px] font-extrabold ${
-                      lang === code ? "bg-forest text-white" : "text-body"
-                    }`}
-                  >
-                    {code === "en" ? "EN" : code === "te" ? "తె" : "हि"}
-                  </button>
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={toggleSpeech}
-                aria-label={pack.advisor.listenBtn}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-turmeric px-3 text-xs font-extrabold text-forest-deep"
-              >
-                {isSpeaking ? pack.advisor.stopBtn : pack.advisor.listenBtn}
-              </button>
-            </div>
-          </header>
+      <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+        <div className="space-y-6">
+          {activeTab === "advisory" ? (
+            <ScenarioAndCropPanel
+              lang={lang}
+              scenarioId={scenarioId}
+              onScenarioChange={setScenarioId}
+              cropId={cropId}
+              onCropChange={setCropId}
+              polishId={polishId}
+              onPolishChange={setPolishId}
+              scenario={scenario}
+            />
+          ) : null}
 
-          <main className="flex-1 space-y-4 px-3 pb-24 pt-4">
-            <div className="rounded-2xl bg-forest-deep p-4 text-white">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
-                  {pack.advisor.recommendedChannel}
+          {activeTab === "moisture" ? (
+            <MoistureAuditPanel
+              lang={lang}
+              crop={crop}
+              moisture={moisture}
+              onMoistureChange={setMoisture}
+              lotBags={lotBags}
+              onLotChange={setLotBags}
+              audit={audit}
+            />
+          ) : null}
+
+          {activeTab === "compare" ? (
+            <NetComparatorPanel
+              lang={lang}
+              vehicleId={vehicleId}
+              onVehicleChange={setVehicleId}
+              comparison={comparison}
+              onPrint={() => window.print()}
+            />
+          ) : null}
+
+          {activeTab === "centers" ? <CentersSection lang={lang} /> : null}
+        </div>
+
+        {/* Sticky Advisory Summary Sidebar */}
+        <aside
+          aria-label="Decision Summary"
+          className="flex flex-col justify-between rounded-2xl bg-forest-deep p-5 text-white shadow-sm lg:sticky lg:top-20 lg:self-start"
+        >
+          <div>
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-amber-300">
+                  ● Offline Advisory Summary
                 </span>
-                <span className="numeric text-xs text-emerald-200">
-                  {num(lotBags)} {pack.moisture.bagsUnit} · {decimal(moisture)}%
-                </span>
-              </div>
-              <div className="mt-1 flex items-baseline justify-between gap-2">
-                <p className="text-base font-extrabold">
-                  {pack.compare.destinations[comparison.winner.destination.id].name}
-                </p>
-                <p className="numeric text-xl font-extrabold text-amber-300">
-                  {inr(comparison.winner.net)}
+                <p className="mt-2 text-xs leading-5 text-emerald-100/85">
+                  Deterministic pre-departure estimate from bundled reference benchmarks.
                 </p>
               </div>
             </div>
 
-            {activeTab === "advisory" ? (
-              <ScenarioAndCropPanel
-                lang={lang}
-                scenarioId={scenarioId}
-                onScenarioChange={setScenarioId}
-                cropId={cropId}
-                onCropChange={setCropId}
-                polishId={polishId}
-                onPolishChange={setPolishId}
-                scenario={scenario}
-              />
-            ) : null}
+            <div className="mt-4 rounded-xl border border-white/10 bg-white/5 p-4">
+              <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-emerald-200/80">
+                {pack.advisor.recommendedChannel}
+              </p>
+              <p className="mt-1 text-base font-extrabold text-white">{winnerName}</p>
+              <p className="numeric mt-1 text-2xl font-extrabold text-amber-300">
+                {inr(comparison.winner.net)}
+              </p>
+              <p className="mt-1 text-xs text-emerald-200">
+                {num(lotBags)} bags · {decimal(moisture)}% moisture · Protected:{" "}
+                <strong className="numeric text-amber-300">{inr(audit.protectedPerLot)}</strong>
+              </p>
+              <p className="mt-2 text-xs leading-5 text-emerald-100">
+                {pack.scenarios.advice[scenario.traffic]}
+              </p>
+            </div>
 
-            {activeTab === "moisture" ? (
-              <MoistureAuditPanel
-                lang={lang}
-                crop={crop}
-                moisture={moisture}
-                onMoistureChange={setMoisture}
-                lotBags={lotBags}
-                onLotChange={setLotBags}
-                audit={audit}
-              />
-            ) : null}
-
-            {activeTab === "compare" ? (
-              <NetComparatorPanel
-                lang={lang}
-                vehicleId={vehicleId}
-                onVehicleChange={setVehicleId}
-                comparison={comparison}
-                onPrint={() => window.print()}
-              />
-            ) : null}
-
-            {activeTab === "centers" ? <CentersSection lang={lang} compact /> : null}
-          </main>
-
-          <nav
-            aria-label="Mobile sections"
-            className="safe-bottom fixed inset-x-0 bottom-0 z-40 mx-auto flex h-[68px] w-full max-w-md items-center border-t border-hairline bg-white/95 backdrop-blur"
-          >
-            {(
-              [
-                ["advisory", pack.mobileTabs.advisory],
-                ["moisture", pack.mobileTabs.moisture],
-                ["compare", pack.mobileTabs.compare],
-                ["centers", pack.mobileTabs.centers],
-              ] as [MobileTab, string][]
-            ).map(([tabId, label]) => (
-              <button
-                key={tabId}
-                type="button"
-                aria-selected={activeTab === tabId}
-                onClick={() => setActiveTab(tabId)}
-                className="mobile-tab"
-              >
-                <span
-                  className={`h-1.5 w-6 rounded-full ${
-                    activeTab === tabId ? "bg-turmeric" : "bg-transparent"
-                  }`}
-                />
-                <span>{label}</span>
-              </button>
-            ))}
-          </nav>
-        </div>
-
-        <PrintableSlip
-          lang={lang}
-          cropName={pack.crops.labels[crop.id]}
-          lotBags={lotBags}
-          moisture={moisture}
-          audit={audit}
-          winner={comparison.winner}
-          bagsArrival={scenario.bags}
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div className="min-h-dvh bg-canvas text-ink">
-      <div className="screen-only">
-        <header className="site-nav sticky top-0 z-30 border-b border-hairline bg-white/92 backdrop-blur">
-          <div className="shell flex h-16 items-center justify-between gap-4">
-            <MandiMitraLogo size={34} showWordmark />
-
-            <nav className="hidden items-center gap-6 text-sm font-bold text-body lg:flex">
-              <a href="#advisory" className="hover:text-forest">
-                {pack.nav.advisory}
-              </a>
-              <a href="#moisture" className="hover:text-forest">
-                {pack.nav.moisture}
-              </a>
-              <a href="#compare" className="hover:text-forest">
-                {pack.nav.compare}
-              </a>
-              <a href="#agmarknet" className="hover:text-forest">
-                {pack.nav.agmarknet}
-              </a>
-              <a href="#fpo-desk" className="hover:text-forest">
-                {pack.nav.fpo}
-              </a>
-            </nav>
-
-            <div className="flex items-center gap-2">
-              <div className="inline-flex rounded-xl border border-hairline bg-canvas p-1">
-                {LANGUAGES.map((code) => (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => setLang(code)}
-                    className={`min-h-[36px] rounded-lg px-2.5 text-xs font-extrabold transition-colors ${
-                      lang === code ? "bg-forest text-white" : "text-body hover:text-forest"
-                    }`}
-                  >
-                    {LANGUAGE_LABELS[code]}
-                  </button>
-                ))}
+            <div className="mt-4 rounded-xl border border-white/10 bg-white/5 p-4">
+              <div className="flex items-baseline justify-between">
+                <span className="text-xs font-bold text-emerald-100">
+                  7-Day Reference Inflow Pattern
+                </span>
+                <span className="numeric text-xs font-bold text-amber-300">
+                  {num(scenario.bags)} bags
+                </span>
               </div>
-              <a href="/mobile" className="button-primary hidden text-xs sm:inline-flex">
-                {pack.nav.openMobile}
-              </a>
+              <div className="mt-2">
+                <ArrivalSparkline points={ARRIVAL_TREND[scenarioId]} traffic={scenario.traffic} />
+              </div>
             </div>
           </div>
-        </header>
 
-        <section className="hero-field relative bg-gradient-to-br from-forest to-forest-deep pb-24 pt-14 text-white sm:pb-28 sm:pt-20">
-          <div className="shell">
-            <span className="eyebrow border-white/25 bg-white/10 text-amber-200">
-              {pack.hero.eyebrow}
-            </span>
-            <h1 className="mt-5 max-w-4xl text-[clamp(2.25rem,5vw,4.25rem)] font-extrabold leading-[1.04] tracking-[-0.03em]">
-              {pack.hero.headline}
-            </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-emerald-100/90 sm:text-lg">
-              {pack.hero.subtitle}
+          <div className="mt-5 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setScenarioId("glut")}
+              className="min-h-[44px] flex-1 rounded-xl border border-white/15 bg-white/10 px-3 text-xs font-bold text-white hover:bg-white/15"
+            >
+              {pack.advisor.quickChips.glut}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMoisture(15.5)}
+              className="min-h-[44px] flex-1 rounded-xl border border-white/15 bg-white/10 px-3 text-xs font-bold text-white hover:bg-white/15"
+            >
+              {pack.advisor.quickChips.moisture15}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setScenarioId("normal");
+                setMoisture(12);
+              }}
+              className="min-h-[44px] rounded-xl border border-white/15 bg-white/10 px-3 text-xs font-bold text-white hover:bg-white/15"
+            >
+              {pack.advisor.quickChips.reset}
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      {/* IndexedDB Saved History Section */}
+      <section
+        id="history"
+        className="workspace-card p-5 sm:p-6 dark:border-emerald-900 dark:bg-forest-deep"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-emerald-700 dark:text-emerald-300">
+              IndexedDB Local History
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#engine"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-white px-6 text-sm font-extrabold text-forest transition-transform hover:-translate-y-0.5"
-              >
-                {pack.hero.ctaPrimary}
-              </a>
-              <a
-                href="/mobile"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/35 bg-white/10 px-6 text-sm font-extrabold text-white transition-transform hover:-translate-y-0.5"
-              >
-                {pack.hero.ctaSecondary}
-              </a>
-            </div>
+            <h3 className="mt-1 card-heading text-forest dark:text-white">
+              Saved Pre-Departure Checks ({history.length})
+            </h3>
           </div>
-        </section>
+          <button
+            type="button"
+            onClick={handleSaveCalculation}
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-emerald-600 px-4 text-xs font-extrabold text-white hover:bg-emerald-700"
+          >
+            + Save Current Check
+          </button>
+        </div>
 
-        <section className="shell -mt-12 relative z-10">
-          <div className="grid gap-4 rounded-2xl border border-hairline bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
-            {pack.kpis.map((item) => (
-              <div key={item.label} className="rounded-xl bg-canvas p-4">
-                <p className="numeric text-2xl font-extrabold text-forest">{item.value}</p>
-                <p className="mt-1 text-xs font-semibold leading-5 text-muted">{item.label}</p>
+        {historyLoading ? (
+          <p className="mt-4 text-sm text-muted dark:text-emerald-200/70">
+            Loading local IndexedDB records...
+          </p>
+        ) : history.length === 0 ? (
+          <p className="mt-4 rounded-xl border border-dashed border-hairline p-4 text-sm text-muted dark:border-emerald-800 dark:text-emerald-200/70">
+            No saved calculations yet. Adjust your crop, moisture, or bags above and click{" "}
+            <strong>Save to Local History</strong> to store a record on this device.
+          </p>
+        ) : (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {history.map((row) => (
+              <div
+                key={row.id}
+                className="flex flex-col justify-between rounded-xl border border-hairline bg-canvas p-4 dark:border-emerald-800 dark:bg-forest/40"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
+                      {row.cropName}
+                    </span>
+                    <span className="numeric text-[11px] text-muted dark:text-emerald-200/70">
+                      {row.createdAt.slice(0, 10)}
+                    </span>
+                  </div>
+                  <p className="numeric mt-1 text-lg font-extrabold text-ink dark:text-white">
+                    {inr(row.winnerNet)}
+                  </p>
+                  <p className="text-xs text-body dark:text-emerald-200/85">
+                    {row.winnerName} · {num(row.bags)} bags · {decimal(row.moisture)}%
+                  </p>
+                  <p className="mt-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
+                    Protected vs trader cut: {inr(row.protectedRupees)}
+                  </p>
+                </div>
+                <div className="mt-3 flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleLoadHistory(row)}
+                    className="min-h-[44px] flex-1 rounded-lg border border-hairline bg-white px-3 text-xs font-bold text-forest hover:border-emerald-500 dark:border-emerald-700 dark:bg-forest dark:text-emerald-100"
+                  >
+                    Load
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteHistory(row.id)}
+                    aria-label="Delete saved record"
+                    className="min-h-[44px] rounded-lg border border-danger/30 px-3 text-xs font-bold text-danger hover:bg-red-50 dark:hover:bg-red-950/40"
+                  >
+                    Delete
+                  </button>
+                </div>
               </div>
             ))}
           </div>
-        </section>
-
-        <section className="shell mt-12">
-          <h2 className="max-w-2xl text-2xl font-extrabold tracking-tight text-forest sm:text-3xl">
-            {pack.bentoSectionTitle}
-          </h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {pack.bento.map((card, idx) => (
-              <div key={card.title} className="workspace-card p-5">
-                <span className="numeric text-xs font-extrabold text-turmeric-hover">
-                  0{idx + 1}
-                </span>
-                <h3 className="mt-2 text-lg font-extrabold text-forest">{card.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{card.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section id="engine" className="shell mt-12 pb-16">
-          <div className="grid items-start gap-6 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-8">
-              <ScenarioAndCropPanel
-                lang={lang}
-                scenarioId={scenarioId}
-                onScenarioChange={setScenarioId}
-                cropId={cropId}
-                onCropChange={setCropId}
-                polishId={polishId}
-                onPolishChange={setPolishId}
-                scenario={scenario}
-              />
-              <MoistureAuditPanel
-                lang={lang}
-                crop={crop}
-                moisture={moisture}
-                onMoistureChange={setMoisture}
-                lotBags={lotBags}
-                onLotChange={setLotBags}
-                audit={audit}
-              />
-              <NetComparatorPanel
-                lang={lang}
-                vehicleId={vehicleId}
-                onVehicleChange={setVehicleId}
-                comparison={comparison}
-                onPrint={() => window.print()}
-              />
-              <CentersSection lang={lang} />
-            </div>
-
-            <div className="lg:sticky lg:top-20 lg:col-span-4">{advisorPanel}</div>
-          </div>
-        </section>
-
-        <footer className="site-footer border-t border-hairline bg-white py-8">
-          <div className="shell flex flex-wrap items-center justify-between gap-4 text-xs text-muted">
-            <MandiMitraLogo size={26} showWordmark />
-            <p>{pack.footerNote}</p>
-          </div>
-        </footer>
-      </div>
+        )}
+      </section>
 
       <PrintableSlip
         lang={lang}

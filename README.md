@@ -1,30 +1,32 @@
 # MandiMitra (మండి మిత్ర)
 
-**Student Lead:** Soham Ghugare (Class 9, ZPHS Pallikonda, Nizamabad)  
-**Challenge:** Telangana Future Innovators Challenge (TFIC 1.0) 2026–2027  
-**Track:** Agriculture, Market Intelligence & Fair Trade  
+Free, open-source, **offline-first** pre-departure market advisory, 12% statutory moisture audit, and net take-home cash comparator for smallholder turmeric and paddy farmers in Telangana and India.
+
+- **Live Web / PWA:** [https://mandimitra-opal.vercel.app](https://mandimitra-opal.vercel.app)
+- **Repository:** [https://github.com/sohamghugare7/mandimitra](https://github.com/sohamghugare7/mandimitra)
+- **Contact:** `auralexstudio.ai@gmail.com`
 
 ---
 
-## Overview
-MandiMitra is a bilingual (Telugu & English) pre-departure decision engine for smallholder turmeric and crop farmers in Nizamabad, Telangana. It helps farmers:
-1. Check daily market arrival volume risks before renting a tractor.
-2. Audit fair moisture deductions against standard statutory guidelines.
-3. Compare net take-home earnings across Nizamabad Market Yard, Armoor Sub-Market, and local FPOs.
+## Key Principles
 
----
+- **Offline-First & Local-Only:** Works without internet after the first load via Service Worker caching. Zero remote APIs, zero cloud databases, zero login/pricing, and zero AI.
+- **IndexedDB Persistence:** Saved pre-departure calculations and user preferences (`theme`, `lang`) are stored locally in `mandimitra-db` with JSON backup export, validated import, and reset controls.
+- **Deterministic Math:** Transparent weight, moisture (`12%` turmeric / `14%` paddy statutory baseline), hamali (`₹25/bag`), and freight calculations.
+- **Trilingual UI & Voice Summary:** English, Telugu (`తెలుగు`), and Hindi (`हिन्दी`) with Web Speech API read-aloud support.
 
-## How to Run Locally
+## 4-Step Workflow
+
+1. **Market Advisory:** Evaluate arrival inflow risk (`4,600` normal / `7,450` moderate / `12,800` glut bags) across Turmeric Finger, Turmeric Bulb, and Paddy Grade-A.
+2. **Moisture Audit:** Compare statutory moisture limits and physical Snap Test cues against arbitrary trader deductions.
+3. **Net Profit Compare:** Subtract vehicle freight and handling costs across Nizamabad APMC, Armoor Sub-Market, and Pallikonda FPO.
+4. **Offline Telangana Market Directory & History:** Browse 206 bundled Telangana APMCs across 33 districts and manage saved checks in IndexedDB.
+
+## Run Locally
 
 ```bash
-# 1. Navigate to the project directory
-cd D:\SOHAM-AIOS\projects\tfic-1.0-2026-2027-challenge\our-group-from-my-school\soham
-
-# 2. Start the local Vite development server
-npm run dev
-
-# 3. Build for production
+npm install
+npm run typecheck
 npm run build
+npm run dev
 ```
-
-Production build artifact will be in `dist/`.

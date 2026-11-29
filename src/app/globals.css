@@ -1,10 +1,11 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --color-forest: #0e3b25;
   --color-forest-deep: #092819;
-  --color-turmeric: #d97706;
-  --color-turmeric-hover: #b45309;
+  --color-turmeric: #f59e0b;
+  --color-turmeric-hover: #d97706;
   --color-turmeric-soft: #fffbeb;
   --color-canvas: #faf8f4;
   --color-surface: #ffffff;
@@ -13,22 +14,61 @@
   --color-body: #36403a;
   --color-muted: #5e6861;
   --color-hairline: #e4e1da;
-  --color-profit: #059669;
+  --color-profit: #10b981;
   --color-danger: #dc2626;
-  --color-brand-50: #f0fdf4;
-  --color-brand-100: #dcfce7;
-  --color-brand-500: #22c55e;
-  --color-brand-600: #16a34a;
-  --color-brand-700: #15803d;
-  --color-brand-800: #166534;
-  --color-brand-900: #14532d;
-  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-heading: "Poppins", "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+@keyframes splashBarRise {
+  from {
+    transform: scaleY(0.15);
+    opacity: 0.25;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.splash-bar {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: splashBarRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-bar-1 { animation-delay: 0.05s; }
+.splash-bar-2 { animation-delay: 0.18s; }
+.splash-bar-3 { animation-delay: 0.32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-bar {
+    animation: none;
+  }
+}
+
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f3f1eb;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #10b981;
+    border-radius: 9999px;
+    border: 2px solid #f3f1eb;
+  }
 }
 
 :root {
@@ -58,13 +98,11 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-@layer base {
-  button,
-  input,
-  select,
-  textarea {
-    font: inherit;
-  }
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 button,
@@ -419,118 +457,5 @@ a {
   .workspace-card {
     break-inside: avoid;
     border-color: #0e3b25;
-  }
-}
-
-.redesign-root {
-  font-family: "Inter", sans-serif;
-  background-color: #fafafa;
-  color: #111827;
-  overflow-x: hidden;
-  /* The source design shipped on Tailwind v3. Tailwind v4 shifted a few default
-     palette entries, so these variables pin the redesign scope to v3 values. */
-  --color-gray-50: #f9fafb;
-  --color-gray-100: #f3f4f6;
-  --color-gray-200: #e5e7eb;
-  --color-gray-300: #d1d5db;
-  --color-gray-400: #9ca3af;
-  --color-gray-500: #6b7280;
-  --color-gray-600: #4b5563;
-  --color-gray-700: #374151;
-  --color-gray-800: #1f2937;
-  --color-gray-900: #111827;
-  --color-blue-500: #3b82f6;
-  --color-blue-600: #2563eb;
-  --color-blue-700: #1d4ed8;
-  --color-blue-900: #1e3a8a;
-  --color-orange-500: #f97316;
-  --color-purple-600: #9333ea;
-}
-
-.reveal-up {
-  opacity: 0;
-  transform: translateY(30px);
-  transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal-up.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.delay-100 {
-  transition-delay: 100ms;
-}
-
-.delay-200 {
-  transition-delay: 200ms;
-}
-
-.delay-300 {
-  transition-delay: 300ms;
-}
-
-.nav-scrolled {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  color: #111827 !important;
-}
-
-.nav-scrolled .nav-link {
-  color: #4b5563;
-}
-
-.nav-scrolled .nav-link:hover {
-  color: #111827;
-}
-
-.nav-scrolled .logo-text {
-  color: #111827;
-}
-
-.nav-scrolled .btn-primary {
-  background: #14532d;
-  color: white;
-}
-
-.text-gradient {
-  background: linear-gradient(135deg, #16a34a, #14532d);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* The source design was built on Tailwind v3, where responsive font-size
-   utilities were emitted after leading utilities, so responsive text sizes
-   supplied the final line height. Tailwind v4 reverses that order, so these
-   scoped rules restore the line heights the source design actually renders. */
-@media (min-width: 768px) {
-  .redesign-root .md\:text-4xl {
-    line-height: 2.5rem;
-  }
-
-  .redesign-root .md\:text-5xl {
-    line-height: 1;
-  }
-
-  .redesign-root .md\:text-7xl {
-    line-height: 1;
-  }
-}
-
-@media (min-width: 1024px) {
-  .redesign-root .lg\:text-6xl {
-    line-height: 1;
   }
 }
