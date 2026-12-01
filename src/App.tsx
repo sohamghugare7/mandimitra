@@ -1676,7 +1676,7 @@ function About({ t, onOpenApp, onOpenDownload }) {
           </Reveal>
           <Reveal className="about-links" delay={260}>
             <Btn href={REPO} external>{a.links.repo}</Btn>
-            <button type="button" className="btn btn-outline" onClick={onOpenDownload}>
+            <button type="button" className="btn mm-dl-btn" onClick={onOpenDownload}>
               <span className="btn-t">Download App (v1)</span>
               <span className="btn-i"><ArrowIcon /></span>
             </button>
@@ -2844,5 +2844,8 @@ html[lang="te"] .foot-tag,html[lang="hi"] .foot-tag{font-size:clamp(1.3rem,1rem 
 .mm-live-badge.snap i{background:#e8a817}
 [data-theme="dark"] .mm-live-badge.live{color:#6ee7b7}
 [data-theme="dark"] .mm-live-badge.snap{color:#fcd34d}
+.mm-dl-btn{background:var(--surface) !important;color:var(--ink) !important;border:1.5px solid var(--accent) !important}
+.mm-dl-btn:hover{background:var(--accent) !important;color:#F6F5EF !important}
+[data-theme="dark"] .mm-dl-btn:hover{color:#0B1612 !important}
 `;
 
