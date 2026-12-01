@@ -12,8 +12,8 @@ MandiMitra is built as a single-codebase Next.js 15 static-exported application 
 - `src/components/` — `MandiApp`, `MandiEngine`, `MandiSections`, `AgmarknetPanel`, `BrandCharts`, `SettingsPanel`, `ShaderArt`, `SplashScreen`, `ScrollEffects`, `MandiMitraLogo`.
 - `src/lib/` — `market.ts` (deterministic math), `db.ts` (IndexedDB `mandimitra-db` v1 + JSON validation), `i18n.ts` (EN/TE/HI), `format.ts`, `lang.ts`.
 - `src/data/` — Bundled Telangana APMC snapshot (`206` markets, `33` districts).
-- `public/` — Local hero image, SVG logos/icons, `manifest.json`, `sw.js`, and 2 website posters.
-- `posters/` — All 4 final approved exhibition posters.
+- `public/` — Local hero image, SVG logos/icons, `manifest.json`, and `sw.js`.
+- `posters/` — Final print-ready exhibition posters (`poster-image-1.png`, `poster-image-2.png`, kept offline for teacher printing, not embedded in the web app).
 - `android/` & `ios/` — Capacitor native projects.
 - `.github/workflows/` — `android-release.yml` (signed APK/AAB + GitHub Release) & `ios-release.yml`.
 

@@ -1,6 +1,10 @@
-node_modules
-.next
+/node_modules
+/.next
+/out
+/android
+/ios
 .env*
 npm-debug.log*
-posters
-screenshots
+/posters
+/screenshots
+/teacher-references

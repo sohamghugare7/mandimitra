@@ -8,8 +8,6 @@ const APP_SHELL = [
   "/brand/logo-mark.svg",
   "/brand/logo-full.svg",
   "/brand/hero-turmeric.jpg",
-  "/posters/poster-02-solution.jpg",
-  "/posters/poster-03-evidence.jpg",
 ];
 
 self.addEventListener("install", (event) => {

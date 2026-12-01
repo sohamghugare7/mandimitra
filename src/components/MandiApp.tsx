@@ -321,42 +321,6 @@ export default function MandiApp() {
           />
         </Reveal>
 
-        {/* Approved Exhibition Posters (2 Selected Visuals) */}
-        <Reveal>
-          <section className="space-y-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-300">
-                Visual Overview
-              </p>
-              <h2 className="mt-1 font-heading text-2xl font-extrabold tracking-tight text-forest sm:text-3xl dark:text-white">
-                How MandiMitra protects farmer earnings
-              </h2>
-            </div>
-            <div className="grid gap-5 md:grid-cols-2">
-              <figure className="overflow-hidden rounded-2xl border border-hairline bg-white shadow-sm dark:border-emerald-900 dark:bg-forest-deep">
-                <img
-                  src="/posters/poster-02-solution.jpg"
-                  alt="MandiMitra 4-step workflow poster showing Market Advisory, 12% Moisture Audit, Net Profit Compare, and Offline Directory"
-                  className="h-auto w-full object-cover"
-                />
-                <figcaption className="px-4 py-3 text-xs font-semibold text-body dark:text-emerald-200/80">
-                  4-Step Offline Workflow — Zero-typing advisory before loading the tractor.
-                </figcaption>
-              </figure>
-              <figure className="overflow-hidden rounded-2xl border border-hairline bg-white shadow-sm dark:border-emerald-900 dark:bg-forest-deep">
-                <img
-                  src="/posters/poster-03-evidence.jpg"
-                  alt="MandiMitra verified rupee math comparison showing ₹1,14,480 net cash vs ₹1,05,000 typical trader cut"
-                  className="h-auto w-full object-cover"
-                />
-                <figcaption className="px-4 py-3 text-xs font-semibold text-body dark:text-emerald-200/80">
-                  Verified Deterministic Math — Statutory 12% moisture baseline vs arbitrary cuts.
-                </figcaption>
-              </figure>
-            </div>
-          </section>
-        </Reveal>
-
         {/* Mobile Apps & Offline PWA Download Section */}
         <Reveal>
           <section
