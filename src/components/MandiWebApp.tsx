@@ -430,12 +430,14 @@ export function MandiWebApp({
   lang,
   setLang,
   onBackToLanding,
+  isNative = false,
 }: {
   theme: "light" | "dark";
   onToggleTheme: () => void;
   lang: LangCode;
   setLang: (l: LangCode) => void;
   onBackToLanding: () => void;
+  isNative?: boolean;
 }) {
   const L = APP_I18N[lang] || APP_I18N.en;
   const [setup, setSetup] = useState<SetupState>(loadSetup);
@@ -702,7 +704,7 @@ export function MandiWebApp({
   return (
     <div className="mm-app-shell">
       <header className="mm-app-top">
-        <button type="button" className="mm-brand-btn" onClick={onBackToLanding} title="MandiMitra">
+        <button type="button" className="mm-brand-btn" onClick={isNative ? () => switchTab("rates") : onBackToLanding} title="MandiMitra">
           <BrandMark />
           <span>MandiMitra</span>
         </button>
@@ -807,7 +809,13 @@ export function MandiWebApp({
 
             <div className="mm-table-card">
               <div className="mm-table-banner">
-                <span>{districtFilter} · {stateFilter}</span>
+                <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+                  <span>{districtFilter} · {stateFilter}</span>
+                  <span className={`mm-live-badge ${isLive ? "live" : "snap"}`}>
+                    <i />
+                    {isLive ? "LIVE · AGMARKNET" : "OFFLINE SNAPSHOT"}
+                  </span>
+                </div>
                 <span className="mm-unit">{L.rates.unit}</span>
               </div>
 

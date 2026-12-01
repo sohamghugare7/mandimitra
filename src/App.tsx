@@ -37,6 +37,8 @@ import imgMist from "./assets/misty-field.jpg";
 /* ── 1. Constants ─────────────────────────────────────────────────────────── */
 const REPO = "https://github.com/sohamghugare7/mandimitra";
 const RELEASE = "https://github.com/sohamghugare7/mandimitra/releases";
+const APK_URL = "https://github.com/sohamghugare7/mandimitra/releases/download/v1/MandiMitra-v1.apk";
+const IPA_URL = "https://github.com/sohamghugare7/mandimitra/releases/download/v1/MandiMitra-v1.ipa";
 const APP_URL = "https://mandimitra-opal.vercel.app";
 const EMAIL = "auralexstudio.ai@gmail.com";
 
@@ -1651,7 +1653,7 @@ function Vision({ t }) {
   );
 }
 
-function About({ t }) {
+function About({ t, onOpenApp, onOpenDownload }) {
   const a = t.about;
   return (
     <section id="about" className="sec sec-about" aria-labelledby="about-title">
@@ -1674,8 +1676,11 @@ function About({ t }) {
           </Reveal>
           <Reveal className="about-links" delay={260}>
             <Btn href={REPO} external>{a.links.repo}</Btn>
-            <a className="tlink" href={RELEASE} target="_blank" rel="noopener noreferrer">{a.links.release}<ExtIcon /></a>
-            <a className="tlink" href={APP_URL} target="_blank" rel="noopener noreferrer">{a.links.app}<ExtIcon /></a>
+            <button type="button" className="btn btn-outline" onClick={onOpenDownload}>
+              <span className="btn-t">Download App (v1)</span>
+              <span className="btn-i"><ArrowIcon /></span>
+            </button>
+            <a className="tlink" href="/app" onClick={(e) => { e.preventDefault(); onOpenApp(); }}>{a.links.app}<ExtIcon /></a>
             <a className="tlink" href={`mailto:${EMAIL}`}>{a.links.email}: {EMAIL}</a>
           </Reveal>
         </div>
@@ -1709,7 +1714,7 @@ function Faq({ t }) {
   );
 }
 
-function FinalCta({ t, onOpenApp }) {
+function FinalCta({ t, onOpenApp, onOpenDownload }) {
   const c = t.cta;
   return (
     <section id="start" className="cta" aria-labelledby="cta-title">
@@ -1721,11 +1726,52 @@ function FinalCta({ t, onOpenApp }) {
         <Reveal as="p" className="cta-p" delay={120}>{c.p}</Reveal>
         <Reveal className="cta-actions" delay={220}>
           <Btn href="/app" variant="light" size="lg" onClick={(e) => { e.preventDefault(); onOpenApp(); }}>{c.app}</Btn>
+          <button type="button" className="tlink tlink-light" onClick={onOpenDownload} style={{ background: "none", borderLeft: 0, borderRight: 0, borderTop: 0, cursor: "pointer" }}>
+            Download App (Android &amp; iOS)
+          </button>
           <a className="tlink tlink-light" href={REPO} target="_blank" rel="noopener noreferrer">{c.btn}<ExtIcon /></a>
-          <a className="tlink tlink-light" href={RELEASE} target="_blank" rel="noopener noreferrer">{c.apk}<ExtIcon /></a>
         </Reveal>
       </div>
     </section>
+  );
+}
+
+function DownloadSheet({ open, onClose }) {
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+  return (
+    <div className="legal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dl-title" onClick={onClose}>
+      <article className="legal-sheet" data-lenis-prevent onClick={(e) => e.stopPropagation()}>
+        <div className="legal-top">
+          <span className="pill pill-solid">MandiMitra v1</span>
+          <button type="button" className="icon-btn" onClick={onClose} aria-label="Close">✕</button>
+        </div>
+        <h2 id="dl-title" className="display legal-h">Download MandiMitra App</h2>
+        <p className="legal-date">Offline-first mobile app · Direct binary download (v1)</p>
+        <div className="legal-body">
+          <p>Install MandiMitra directly on your phone. Opens straight into the 3-question setup and works offline with IndexedDB storage.</p>
+          <div style={{ display: "grid", gap: "12px", marginTop: "6px" }}>
+            <a className="btn" href={APK_URL} download="MandiMitra-v1.apk" style={{ justifyContent: "space-between", width: "100%" }}>
+              <span className="btn-t">Download for Android (.apk · v1)</span>
+              <span className="btn-i"><ArrowIcon /></span>
+            </a>
+            <a className="btn btn-outline" href={IPA_URL} download="MandiMitra-v1.ipa" style={{ justifyContent: "space-between", width: "100%" }}>
+              <span className="btn-t">Download for iOS (.ipa · v1)</span>
+              <span className="btn-i"><ArrowIcon /></span>
+            </a>
+          </div>
+          <p style={{ fontSize: "0.84rem", color: "var(--muted)", marginTop: "6px" }}>
+            Android: open the downloaded <code>MandiMitra-v1.apk</code> and tap Install. iOS: sideload <code>MandiMitra-v1.ipa</code> via AltStore/Sideloadly, or open <code>/app</code> in Safari and tap <strong>Add to Home Screen</strong>.
+          </p>
+        </div>
+      </article>
+    </div>
   );
 }
 
@@ -1914,13 +1960,14 @@ export default function App() {
     return () => clearTimeout(id);
   }, [splash]);
 
-  /* mobile menu & legal sheet */
+  /* mobile menu, legal sheet & download sheet */
   const [menuOpen, setMenuOpen] = useState(false);
   const [legalDoc, setLegalDoc] = useState(null);
+  const [downloadOpen, setDownloadOpen] = useState(false);
   useEffect(() => {
-    document.body.style.overflow = splash === "show" || menuOpen || legalDoc ? "hidden" : "";
+    document.body.style.overflow = splash === "show" || menuOpen || legalDoc || downloadOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
-  }, [splash, menuOpen, legalDoc]);
+  }, [splash, menuOpen, legalDoc, downloadOpen]);
   useEffect(() => {
     if (!menuOpen) return undefined;
     const onKey = (e) => { if (e.key === "Escape") setMenuOpen(false); };
@@ -1990,8 +2037,9 @@ export default function App() {
     };
   }, []);
 
+  const isNative = typeof window !== "undefined" && !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   const [route, setRoute] = useState(() =>
-    typeof window !== "undefined" && window.location.pathname.startsWith("/app") ? "app" : "landing"
+    isNative || (typeof window !== "undefined" && window.location.pathname.startsWith("/app")) ? "app" : "landing"
   );
 
   const openWebApp = useCallback(() => {
@@ -2051,6 +2099,7 @@ export default function App() {
           lang={lang}
           setLang={setLang}
           onBackToLanding={backToLanding}
+          isNative={isNative}
         />
       ) : (
         <>
@@ -2066,12 +2115,13 @@ export default function App() {
             <Needs t={t} />
             <Offline t={t} />
             <Vision t={t} />
-            <About t={t} />
+            <About t={t} onOpenApp={openWebApp} onOpenDownload={() => setDownloadOpen(true)} />
             <Faq t={t} />
-            <FinalCta t={t} onOpenApp={openWebApp} />
+            <FinalCta t={t} onOpenApp={openWebApp} onOpenDownload={() => setDownloadOpen(true)} />
           </main>
           <Footer t={t} lang={lang} setLang={setLang} onOpenLegal={setLegalDoc} />
           <LegalSheet doc={legalDoc} onClose={() => setLegalDoc(null)} t={t} />
+          <DownloadSheet open={downloadOpen} onClose={() => setDownloadOpen(false)} />
           <Cursor />
         </>
       )}
@@ -2786,5 +2836,13 @@ html[lang="te"] .foot-tag,html[lang="hi"] .foot-tag{font-size:clamp(1.3rem,1rem 
   .mm-bottom-tabs button.active{background:#173F2F;color:#F6F5EF}
   [data-theme="dark"] .mm-bottom-tabs button.active{background:#8CCBA8;color:#0B1612}
 }
+.mm-live-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.mm-live-badge i{width:7px;height:7px;border-radius:999px;display:inline-block}
+.mm-live-badge.live{background:rgba(22,163,74,.14);color:#15803d}
+.mm-live-badge.live i{background:#16a34a}
+.mm-live-badge.snap{background:rgba(232,168,23,.18);color:#925800}
+.mm-live-badge.snap i{background:#e8a817}
+[data-theme="dark"] .mm-live-badge.live{color:#6ee7b7}
+[data-theme="dark"] .mm-live-badge.snap{color:#fcd34d}
 `;
 

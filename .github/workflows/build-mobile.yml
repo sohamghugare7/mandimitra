@@ -1,0 +1,84 @@
+name: Build MandiMitra v1 Mobile Binaries
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "android/**"
+      - "ios/**"
+      - "capacitor.config.json"
+      - ".github/workflows/build-mobile.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+      - name: Build web & sync Capacitor
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+      - name: Build Android APK v1
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../MandiMitra-v1.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MandiMitra-v1-apk
+          path: MandiMitra-v1.apk
+
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build web & sync Capacitor iOS
+        run: |
+          npm ci
+          npm run build
+          npx cap sync ios
+      - name: Build unsigned iOS IPA v1
+        run: |
+          cd ios/App
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build -derivedDataPath build
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/App.app
+          zip -r ../../MandiMitra-v1.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MandiMitra-v1-ipa
+          path: MandiMitra-v1.ipa
+
+  publish-release:
+    needs: [build-android, build-ios]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Publish GitHub Release v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete v1 --repo ${{ github.repository }} --yes || true
+          gh release create v1 artifacts/MandiMitra-v1-apk/MandiMitra-v1.apk artifacts/MandiMitra-v1-ipa/MandiMitra-v1.ipa \
+            --repo ${{ github.repository }} \
+            --title "MandiMitra v1 (Android & iOS)" \
+            --notes "Direct installable Android APK (MandiMitra-v1.apk) and iOS IPA (MandiMitra-v1.ipa) for MandiMitra v1."
