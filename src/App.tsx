@@ -1952,9 +1952,9 @@ export default function App() {
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    if (menuOpen || legal) lenis.stop();
+    if (menuOpen || legalDoc) lenis.stop();
     else lenis.start();
-  }, [menuOpen, legal]);
+  }, [menuOpen, legalDoc]);
 
   /* scroll engine — active section & top progress bar */
   const [active, setActive] = useState("home");
