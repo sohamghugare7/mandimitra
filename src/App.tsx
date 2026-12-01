@@ -34,7 +34,7 @@ import imgMist from "./assets/misty-field.jpg";
 
 /* ── 1. Constants ─────────────────────────────────────────────────────────── */
 const REPO = "https://github.com/sohamghugare7/mandimitra";
-const RELEASE = "https://github.com/sohamghugare7/mandimitra/releases/tag/v2.0.0";
+const RELEASE = "https://github.com/sohamghugare7/mandimitra/releases";
 const APP_URL = "https://mandimitra-opal.vercel.app";
 const EMAIL = "auralexstudio.ai@gmail.com";
 
@@ -55,19 +55,18 @@ const COPY = {
       title: "MandiMitra — Offline Mandi Intelligence for Telangana Farmers",
       desc: "Free, open-source, offline-first mandi guidance for Telangana turmeric and paddy farmers. Understand market arrivals, moisture benchmarks and net take-home comparisons before transporting your harvest.",
     },
-    splash: { sub: "Offline Mandi Intelligence", skip: "Skip intro" },
+    splash: { sub: "Offline Mandi Intelligence" },
     nav: {
       home: "Home", problem: "The Problem", solution: "Our Solution", how: "How It Works", vision: "Our Vision", about: "About",
-      cta: "Open source", menu: "Menu", close: "Close", skip: "Skip to content", lang: "Language",
+      cta: "Get Started", github: "GitHub repository", menu: "Menu", close: "Close", skip: "Skip to content", lang: "Language",
       themeLight: "Switch to light mode", themeDark: "Switch to dark mode",
-      primary: "Primary navigation", mobile: "Mobile navigation", rail: "Page sections",
+      primary: "Primary navigation", mobile: "Mobile navigation",
     },
-    rail: { needs: "Real needs", offline: "Offline", faq: "Questions", start: "Start" },
     hero: {
       eyebrow: "Free · Open source · Offline-first · No AI guesswork",
       title: "Know your clean cash *before loading the tractor.*",
       sub: "MandiMitra helps Telangana's turmeric and paddy farmers understand market arrivals, moisture deductions and net take-home comparisons before their harvest leaves the farm.",
-      cta1: "Discover how it works", cta2: "Explore open source", scroll: "Scroll",
+      cta1: "Get Started", cta2: "Discover how it works", scroll: "Scroll",
       meta1: "Telangana", meta2: "Turmeric · Paddy",
       caption: "Illustrative image of a Telangana turmeric farm",
     },
@@ -208,7 +207,7 @@ const COPY = {
       p2: "The motivation is simple: make agricultural decisions easier to understand through transparent information and practical technology — transparent math, stored on the user's own device.",
       p3: "The code is public. Anyone can read it, run it and suggest improvements.",
       name: "Soham Ghugare", role: "Independent open-source builder",
-      links: { repo: "View the repository", release: "Android release v2.0.0", app: "Open the web app", email: "Email" },
+      links: { repo: "View the repository", release: "Android release v1", app: "Open the web app", email: "Email" },
     },
     faq: {
       label: "Questions",
@@ -261,19 +260,18 @@ const COPY = {
       title: "మండి మిత్ర — తెలంగాణ రైతులకు ఆఫ్‌లైన్ మండి సమాచారం",
       desc: "తెలంగాణ పసుపు, వరి రైతుల కోసం ఉచిత, ఓపెన్ సోర్స్, ఆఫ్‌లైన్ మండి మార్గదర్శనం. పంటను తరలించే ముందు మండిలో సరుకు రాక, తేమ ప్రమాణాలు, నికరంగా చేతికి వచ్చే మొత్తం పోలికలను తెలుసుకోండి.",
     },
-    splash: { sub: "ఆఫ్‌లైన్ మండి సమాచారం", skip: "ఇంట్రో దాటవేయి" },
+    splash: { sub: "ఆఫ్‌లైన్ మండి సమాచారం" },
     nav: {
       home: "హోమ్", problem: "సమస్య", solution: "మా పరిష్కారం", how: "ఎలా పనిచేస్తుంది", vision: "మా లక్ష్యం", about: "మా గురించి",
-      cta: "ఓపెన్ సోర్స్", menu: "మెనూ", close: "మూసివేయి", skip: "విషయానికి వెళ్ళండి", lang: "భాష",
+      cta: "ప్రారంభించండి", github: "GitHub రిపోజిటరీ", menu: "మెనూ", close: "మూసివేయి", skip: "విషయానికి వెళ్ళండి", lang: "భాష",
       themeLight: "లైట్ మోడ్‌కు మార్చండి", themeDark: "డార్క్ మోడ్‌కు మార్చండి",
-      primary: "ప్రధాన నావిగేషన్", mobile: "మొబైల్ నావిగేషన్", rail: "పేజీ విభాగాలు",
+      primary: "ప్రధాన నావిగేషన్", mobile: "మొబైల్ నావిగేషన్",
     },
-    rail: { needs: "అవసరాలు", offline: "ఆఫ్‌లైన్", faq: "ప్రశ్నలు", start: "ప్రారంభం" },
     hero: {
       eyebrow: "ఉచితం · ఓపెన్ సోర్స్ · ఆఫ్‌లైన్ · AI ఊహలు లేవు",
       title: "ట్రాక్టర్ లోడ్ చేసే ముందే *మీ చేతికొచ్చే సొమ్ము తెలుసుకోండి.*",
       sub: "తెలంగాణ పసుపు, వరి రైతులు పంట పొలం దాటకముందే మండిలో సరుకు రాక, తేమ కోతలు, నికరంగా చేతికి వచ్చే మొత్తం పోలికలను అర్థం చేసుకోవడానికి మండి మిత్ర సహాయపడుతుంది.",
-      cta1: "ఎలా పనిచేస్తుందో చూడండి", cta2: "ఓపెన్ సోర్స్ చూడండి", scroll: "కిందికి",
+      cta1: "ప్రారంభించండి", cta2: "ఎలా పనిచేస్తుందో చూడండి", scroll: "కిందికి",
       meta1: "తెలంగాణ", meta2: "పసుపు · వరి",
       caption: "తెలంగాణ పసుపు పొలానికి ఉదాహరణ చిత్రం",
     },
@@ -414,7 +412,7 @@ const COPY = {
       p2: "ఉద్దేశం సరళం: పారదర్శక సమాచారం, ఆచరణాత్మక సాంకేతికతతో వ్యవసాయ నిర్ణయాలను సులభంగా అర్థమయ్యేలా చేయడం — పారదర్శకమైన లెక్క, వినియోగదారుని సొంత పరికరంలోనే నిల్వ.",
       p3: "కోడ్ బహిరంగంగా ఉంది. ఎవరైనా చదవవచ్చు, నడపవచ్చు, మెరుగుదలలు సూచించవచ్చు.",
       name: "సోహమ్ ఘుగారే", role: "స్వతంత్ర ఓపెన్ సోర్స్ డెవలపర్",
-      links: { repo: "రిపోజిటరీ చూడండి", release: "ఆండ్రాయిడ్ విడుదల v2.0.0", app: "వెబ్ యాప్ తెరవండి", email: "ఇమెయిల్" },
+      links: { repo: "రిపోజిటరీ చూడండి", release: "ఆండ్రాయిడ్ విడుదల v1", app: "వెబ్ యాప్ తెరవండి", email: "ఇమెయిల్" },
     },
     faq: {
       label: "ప్రశ్నలు",
@@ -467,19 +465,18 @@ const COPY = {
       title: "मंडीमित्र — तेलंगाना के किसानों के लिए ऑफ़लाइन मंडी जानकारी",
       desc: "तेलंगाना के हल्दी और धान किसानों के लिए मुफ़्त, ओपन-सोर्स, ऑफ़लाइन-फ़र्स्ट मंडी मार्गदर्शन। फसल ले जाने से पहले मंडी की आवक, नमी के मानक और हाथ में आने वाली शुद्ध रकम की तुलना समझें।",
     },
-    splash: { sub: "ऑफ़लाइन मंडी जानकारी", skip: "इंट्रो छोड़ें" },
+    splash: { sub: "ऑफ़लाइन मंडी जानकारी" },
     nav: {
       home: "होम", problem: "समस्या", solution: "हमारा समाधान", how: "कैसे काम करता है", vision: "हमारा विज़न", about: "परिचय",
-      cta: "ओपन सोर्स", menu: "मेनू", close: "बंद करें", skip: "मुख्य सामग्री पर जाएँ", lang: "भाषा",
+      cta: "शुरू करें", github: "GitHub रिपॉज़िटरी", menu: "मेनू", close: "बंद करें", skip: "मुख्य सामग्री पर जाएँ", lang: "भाषा",
       themeLight: "लाइट मोड चालू करें", themeDark: "डार्क मोड चालू करें",
-      primary: "मुख्य नेविगेशन", mobile: "मोबाइल नेविगेशन", rail: "पेज के अनुभाग",
+      primary: "मुख्य नेविगेशन", mobile: "मोबाइल नेविगेशन",
     },
-    rail: { needs: "ज़रूरतें", offline: "ऑफ़लाइन", faq: "सवाल", start: "शुरुआत" },
     hero: {
       eyebrow: "मुफ़्त · ओपन सोर्स · ऑफ़लाइन-फ़र्स्ट · AI अंदाज़ा नहीं",
       title: "ट्रैक्टर लादने से पहले *जानिए हाथ में कितनी साफ़ रकम आएगी।*",
       sub: "मंडीमित्र तेलंगाना के हल्दी और धान किसानों को फसल खेत से निकलने से पहले मंडी की आवक, नमी की कटौती और हाथ में आने वाली शुद्ध रकम की तुलना समझने में मदद करता है।",
-      cta1: "जानिए कैसे काम करता है", cta2: "ओपन सोर्स देखें", scroll: "नीचे",
+      cta1: "शुरू करें", cta2: "जानिए कैसे काम करता है", scroll: "नीचे",
       meta1: "तेलंगाना", meta2: "हल्दी · धान",
       caption: "तेलंगाना के हल्दी खेत का उदाहरण चित्र",
     },
@@ -620,7 +617,7 @@ const COPY = {
       p2: "मक़सद सीधा है: पारदर्शी जानकारी और व्यावहारिक तकनीक से खेती के फ़ैसले समझना आसान बनाना — पारदर्शी हिसाब, उपयोगकर्ता के अपने डिवाइस पर सहेजा हुआ।",
       p3: "कोड सार्वजनिक है। कोई भी इसे पढ़ सकता है, चला सकता है और सुधार सुझा सकता है।",
       name: "सोहम घुगारे", role: "स्वतंत्र ओपन-सोर्स डेवलपर",
-      links: { repo: "रिपॉज़िटरी देखें", release: "Android रिलीज़ v2.0.0", app: "वेब ऐप खोलें", email: "ईमेल" },
+      links: { repo: "रिपॉज़िटरी देखें", release: "Android रिलीज़ v1", app: "वेब ऐप खोलें", email: "ईमेल" },
     },
     faq: {
       label: "सवाल",
@@ -824,6 +821,11 @@ const SunIcon = () => (
 const MoonIcon = () => (
   <svg className="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z" />
+  </svg>
+);
+const GitHubIcon = () => (
+  <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
   </svg>
 );
 
@@ -1106,7 +1108,7 @@ function OfflineGraphic({ g }) {
 
 /* ── 6. Page sections ─────────────────────────────────────────────────────── */
 
-function Splash({ phase, onSkip, t }) {
+function Splash({ phase, t }) {
   if (phase === "gone") return null;
   return (
     <div className={`splash ${phase}`} role="status" aria-label="Loading MandiMitra">
@@ -1116,7 +1118,6 @@ function Splash({ phase, onSkip, t }) {
         <p className="splash-sub">{t.splash.sub}</p>
         <div className="splash-bar" aria-hidden="true"><i /></div>
       </div>
-      <button type="button" className="splash-skip" onClick={onSkip}>{t.splash.skip}</button>
     </div>
   );
 }
@@ -1182,28 +1183,6 @@ function Cursor() {
   );
 }
 
-/** Fixed right-hand section rail: progress line + markers + tooltips (desktop only via CSS). */
-function Rail({ railRef, active, t }) {
-  const label = (id) => t.nav[id] || t.rail[id] || id;
-  return (
-    <nav className="rail" ref={railRef} aria-label={t.nav.rail}>
-      <div className="rail-glass">
-        <span className="rail-track" aria-hidden="true"><i /></span>
-        <ul>
-          {SECTIONS.map((id) => (
-            <li key={id}>
-              <a href={`#${id}`} className={`rail-dot ${active === id ? "on" : ""}`} aria-label={label(id)} aria-current={active === id ? "true" : undefined}>
-                <span className="pip" aria-hidden="true" />
-                <span className="rail-tip">{label(id)}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </nav>
-  );
-}
-
 const NAV_ACTIVE = { needs: "how", offline: "how", faq: "about", start: "about" };
 
 function Nav({ t, lang, setLang, theme, onTheme, active, scrolled, menuOpen, setMenuOpen }) {
@@ -1231,9 +1210,12 @@ function Nav({ t, lang, setLang, theme, onTheme, active, scrolled, menuOpen, set
           <div className="nav-tools">
             <LangSwitch lang={lang} setLang={setLang} label={t.nav.lang} className="nav-lang" />
             <ThemeToggle theme={theme} onToggle={onTheme} t={t} />
-            <a className="btn btn-nav nav-cta" href={REPO} target="_blank" rel="noopener noreferrer">
+            <a className="icon-btn" href={REPO} target="_blank" rel="noopener noreferrer" aria-label={t.nav.github} title={t.nav.github}>
+              <GitHubIcon />
+            </a>
+            <a className="btn btn-nav nav-cta" href="#start">
               <span className="btn-t">{t.nav.cta}</span>
-              <span className="btn-i"><ExtIcon /></span>
+              <span className="btn-i"><ArrowIcon /></span>
             </a>
             <button type="button" className={`burger ${menuOpen ? "on" : ""}`} aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label={menuOpen ? t.nav.close : t.nav.menu} onClick={() => setMenuOpen(!menuOpen)}>
               <span /><span />
@@ -1259,7 +1241,10 @@ function Nav({ t, lang, setLang, theme, onTheme, active, scrolled, menuOpen, set
           <LangSwitch lang={lang} setLang={setLang} label={t.nav.lang} className="lang-lg" />
           <div className="mm-row">
             <ThemeToggle theme={theme} onToggle={onTheme} t={t} />
-            <Btn href={REPO} external variant="light">{t.nav.cta}</Btn>
+            <a className="icon-btn" href={REPO} target="_blank" rel="noopener noreferrer" aria-label={t.nav.github} title={t.nav.github}>
+              <GitHubIcon />
+            </a>
+            <Btn href="#start" variant="light" onClick={close}>{t.nav.cta}</Btn>
           </div>
         </div>
       </div>
@@ -1284,8 +1269,8 @@ function Hero({ t, ready }) {
         <Headline as="h1" id="hero-title" text={t.hero.title} className="hero-title" play={ready} delay={450} />
         <p className="hero-sub hrv" style={{ "--d": "900ms" }}>{t.hero.sub}</p>
         <div className="hero-cta hrv" style={{ "--d": "1050ms" }}>
-          <Btn href="#how" variant="light">{t.hero.cta1}</Btn>
-          <Btn href={REPO} variant="outline" external>{t.hero.cta2}</Btn>
+          <Btn href="#start" variant="light">{t.hero.cta1}</Btn>
+          <Btn href="#how" variant="outline">{t.hero.cta2}</Btn>
         </div>
       </div>
       <div className="wrap hero-foot hrv" style={{ "--d": "1300ms" }}>
@@ -1742,7 +1727,51 @@ function FinalCta({ t }) {
   );
 }
 
-function Footer({ t, lang, setLang }) {
+function LegalSheet({ doc, onClose, t }) {
+  useEffect(() => {
+    if (!doc) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [doc, onClose]);
+
+  if (!doc) return null;
+  const isPrivacy = doc === "privacy";
+
+  return (
+    <div className="legal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-title" onClick={onClose}>
+      <article className="legal-sheet" onClick={(e) => e.stopPropagation()}>
+        <div className="legal-top">
+          <span className="eyebrow">{isPrivacy ? "Field Data Charter · Privacy" : "Open Source Terms · Usage"}</span>
+          <button type="button" className="icon-btn" onClick={onClose} aria-label={t.nav.close}>✕</button>
+        </div>
+        <h2 id="legal-title" className="display legal-h">
+          {isPrivacy ? "Field Data Charter (Privacy Policy)" : "Open Source & Reference Terms"}
+        </h2>
+        <p className="legal-date">Last updated: 1 December 2026 · MandiMitra</p>
+        <div className="legal-body">
+          {isPrivacy ? (
+            <>
+              <p><strong>1. Zero Cloud Collection:</strong> MandiMitra runs locally in your browser or installed app. We do not operate user accounts, login systems, analytics trackers, or remote databases.</p>
+              <p><strong>2. Device-Only Storage:</strong> Language and theme preferences, plus any saved pre-departure checks in the calculator, stay strictly on your own device.</p>
+              <p><strong>3. Regulatory Context:</strong> No personal data leaves your device. This notice aligns with the principles of India&apos;s Digital Personal Data Protection (DPDP) Act, 2023 as general operational guidance.</p>
+              <p><strong>4. Contact:</strong> Privacy questions may be sent to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+            </>
+          ) : (
+            <>
+              <p><strong>1. Free &amp; Open Source:</strong> MandiMitra is free to use and inspect on GitHub with no subscriptions, ads, or payment flows.</p>
+              <p><strong>2. Curated Reference Data:</strong> All arrival scenarios (4,600 / 7,450 / 12,800 bags), moisture baselines (12%–14%), and 206 Telangana APMC records are offline reference snapshots, not live auction feeds.</p>
+              <p><strong>3. Local Responsibility:</strong> Clearing browser or app storage removes locally saved records on your device.</p>
+              <p><strong>4. Contact:</strong> Support inquiries: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+            </>
+          )}
+        </div>
+      </article>
+    </div>
+  );
+}
+
+function Footer({ t, lang, setLang, onOpenLegal }) {
   const f = t.footer;
   return (
     <footer className="foot">
@@ -1768,8 +1797,10 @@ function Footer({ t, lang, setLang }) {
             <p className="fh">{f.project}</p>
             <ul>
               <li><a href={REPO} target="_blank" rel="noopener noreferrer">GitHub</a></li>
-              <li><a href={RELEASE} target="_blank" rel="noopener noreferrer">{t.cta.apk} v2.0.0</a></li>
+              <li><a href={RELEASE} target="_blank" rel="noopener noreferrer">{t.cta.apk} v1</a></li>
               <li><a href={APP_URL} target="_blank" rel="noopener noreferrer">{t.cta.app}</a></li>
+              <li><button type="button" className="foot-link-btn" onClick={() => onOpenLegal("privacy")}>Field Data Charter</button></li>
+              <li><button type="button" className="foot-link-btn" onClick={() => onOpenLegal("terms")}>Open Source Terms</button></li>
             </ul>
           </div>
           <div>
@@ -1881,12 +1912,13 @@ export default function App() {
     return () => clearTimeout(id);
   }, [splash]);
 
-  /* mobile menu */
+  /* mobile menu & legal sheet */
   const [menuOpen, setMenuOpen] = useState(false);
+  const [legalDoc, setLegalDoc] = useState(null);
   useEffect(() => {
-    document.body.style.overflow = splash === "show" || menuOpen ? "hidden" : "";
+    document.body.style.overflow = splash === "show" || menuOpen || legalDoc ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
-  }, [splash, menuOpen]);
+  }, [splash, menuOpen, legalDoc]);
   useEffect(() => {
     if (!menuOpen) return undefined;
     const onKey = (e) => { if (e.key === "Escape") setMenuOpen(false); };
@@ -1899,10 +1931,56 @@ export default function App() {
     };
   }, [menuOpen]);
 
-  /* scroll engine — active section, rail progress, top progress bar */
+  /* smooth wheel scroll-driven glide (desktop fine-pointer, reduced-motion safe) */
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia("(pointer: fine)").matches || prefersReduced()) return undefined;
+    let target = window.scrollY;
+    let current = window.scrollY;
+    let raf = 0;
+    let activeGlide = false;
+    const step = () => {
+      current += (target - current) * 0.11;
+      if (Math.abs(target - current) < 0.5) {
+        window.scrollTo(0, target);
+        activeGlide = false;
+        raf = 0;
+        return;
+      }
+      window.scrollTo(0, current);
+      raf = requestAnimationFrame(step);
+    };
+    const onWheel = (e) => {
+      if (e.ctrlKey || document.body.style.overflow === "hidden") return;
+      const inScrollBox = e.target && e.target.closest && e.target.closest("textarea,select,[data-native-scroll]");
+      if (inScrollBox) return;
+      e.preventDefault();
+      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (!activeGlide) {
+        current = window.scrollY;
+        target = window.scrollY;
+        activeGlide = true;
+      }
+      target = Math.max(0, Math.min(max, target + e.deltaY));
+      if (!raf) raf = requestAnimationFrame(step);
+    };
+    const syncNative = () => {
+      if (!activeGlide) {
+        current = window.scrollY;
+        target = window.scrollY;
+      }
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("scroll", syncNative, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("scroll", syncNative);
+    };
+  }, []);
+
+  /* scroll engine — active section & top progress bar */
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
-  const railRef = useRef(null);
   const topRef = useRef(null);
   useEffect(() => {
     let raf = 0;
@@ -1914,18 +1992,13 @@ export default function App() {
       if (topRef.current) topRef.current.style.setProperty("--p", (max > 0 ? clamp(y / max) : 0).toFixed(4));
       setScrolled(y > 24);
       let idx = 0;
-      let frac = 0;
       for (let i = 0; i < SECTIONS.length; i++) {
         const el = document.getElementById(SECTIONS[i]);
         if (!el) continue;
         const r = el.getBoundingClientRect();
-        if (r.top <= vh * 0.45) {
-          idx = i;
-          frac = clamp((vh * 0.45 - r.top) / Math.max(r.height, 1));
-        }
+        if (r.top <= vh * 0.45) idx = i;
       }
       setActive(SECTIONS[idx]);
-      if (railRef.current) railRef.current.style.setProperty("--rp", clamp((idx + frac) / (SECTIONS.length - 1)).toFixed(4));
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(run); };
     window.addEventListener("scroll", on, { passive: true });
@@ -1942,10 +2015,9 @@ export default function App() {
     <div className={`app ${ready ? "ready" : ""}`}>
       <style>{CSS}</style>
       <a className="skip" href="#main">{t.nav.skip}</a>
-      <Splash phase={splash} onSkip={leave} t={t} />
+      <Splash phase={splash} t={t} />
       <div className="topbar" ref={topRef} aria-hidden="true"><i /></div>
       <Nav t={t} lang={lang} setLang={setLang} theme={theme} onTheme={toggleTheme} active={active} scrolled={scrolled} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
-      <Rail railRef={railRef} active={active} t={t} />
       <main id="main">
         <Hero t={t} ready={ready} />
         <Trust t={t} />
@@ -1959,7 +2031,8 @@ export default function App() {
         <Faq t={t} />
         <FinalCta t={t} />
       </main>
-      <Footer t={t} lang={lang} setLang={setLang} />
+      <Footer t={t} lang={lang} setLang={setLang} onOpenLegal={setLegalDoc} />
+      <LegalSheet doc={legalDoc} onClose={() => setLegalDoc(null)} t={t} />
       <Cursor />
     </div>
   );
@@ -1967,6 +2040,26 @@ export default function App() {
 
 /* ── 8. Embedded CSS ──────────────────────────────────────────────────────── */
 const CSS = `
+/* ===== Custom minimal premium scrollbar & legal modal ===== */
+*{scrollbar-width:thin;scrollbar-color:rgba(23,63,47,.32) transparent}
+[data-theme="dark"] *{scrollbar-color:rgba(140,203,168,.34) transparent}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(23,63,47,.28);border-radius:999px;transition:background-color .2s}
+::-webkit-scrollbar-thumb:hover{background:rgba(23,63,47,.58)}
+[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(140,203,168,.3)}
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:rgba(140,203,168,.62)}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+.foot-link-btn{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left;text-decoration:none}
+.foot-link-btn:hover{text-decoration:underline;text-underline-offset:3px}
+.legal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(9,25,18,.68);backdrop-filter:blur(8px);display:grid;place-items:center;padding:1.25rem;animation:fadeUp .3s var(--ease) both}
+.legal-sheet{width:100%;max-width:640px;max-height:85vh;overflow-y:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.4rem,3.5vw,2.2rem);box-shadow:var(--shadow)}
+.legal-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.legal-h{margin-top:1rem;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.1}
+.legal-date{margin-top:.5rem;font-size:.82rem;color:var(--muted)}
+.legal-body{margin-top:1.25rem;display:grid;gap:.9rem;font-size:.96rem;line-height:1.68;color:var(--ink-2)}
+.legal-body a{color:var(--accent);font-weight:700}
+
 /* ===== Design tokens ===== */
 :root{
   --forest:#173F2F; --forest-2:#1F5240; --forest-deep:#0F2D21; --ivory:#F6F5EF; --mint:#A9D4B8; --mint-2:#CFE7D8;
@@ -2493,19 +2586,6 @@ html[lang="te"] .foot-tag,html[lang="hi"] .foot-tag{font-size:clamp(1.3rem,1rem 
   .burger{display:none}
   .topbar{display:none}
   .nav-link{padding:.5rem .66rem}
-  .rail{display:block;position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:40}
-  .rail-glass{position:relative;padding:15px 10px;border-radius:var(--r-pill);background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line)}
-  .rail ul{display:flex;flex-direction:column;gap:17px}
-  .rail-track{position:absolute;left:50%;top:20px;bottom:20px;width:2px;margin-left:-1px;border-radius:2px;background:var(--line)}
-  .rail-track i{display:block;height:100%;background:var(--rail-fill);transform-origin:50% 0;transform:scaleY(var(--rp,0));transition:transform .25s linear}
-  .rail-dot{position:relative;z-index:1;display:block;width:10px;height:10px}
-  .rail-dot::before{content:"";position:absolute;inset:-9px;border-radius:50%}
-  .rail-dot .pip{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--muted);background:var(--bg);transition:transform .4s var(--ease),background-color .3s,border-color .3s}
-  .rail-dot:hover .pip{border-color:var(--rail-fill)}
-  .rail-dot.on .pip{background:var(--rail-fill);border-color:var(--rail-fill);transform:scale(1.4)}
-  .rail-tip{position:absolute;right:calc(100% + 18px);top:50%;transform:translate(8px,-50%);white-space:nowrap;padding:.4rem .75rem;border-radius:var(--r-sm);background:var(--forest);color:#F6F5EF;font-size:.78rem;font-weight:700;line-height:1.3;opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--ease)}
-  .rail-dot:hover .rail-tip,.rail-dot:focus-visible .rail-tip{opacity:1;transform:translate(0,-50%)}
-  [data-theme="dark"] .rail-tip{background:#F6F5EF;color:#173F2F}
 }
 @media (min-width:1360px){
   .nav-cta{display:inline-flex}
