@@ -15,6 +15,7 @@ import {
 } from "../lib/mandiData";
 
 export type AppTab = "rates" | "moisture" | "compare" | "history" | "settings";
+export type LangCode = "en" | "te" | "hi";
 
 interface SetupState {
   state: string;
@@ -26,6 +27,333 @@ interface SetupState {
 }
 
 const SETUP_KEY = "mm-app-setup-v1";
+
+const APP_I18N: Record<LangCode, any> = {
+  en: {
+    tabs: {
+      rates: "Market Rates",
+      moisture: "Moisture Check",
+      compare: "Compare Earnings",
+      history: "Mandis & History",
+      settings: "Settings",
+    },
+    onboard: {
+      kicker: "Quick Setup",
+      stepOf: "of 2",
+      h1: "Set your language, mandi & crop",
+      sub: "Three quick choices so today's rates open ready for you.",
+      q1: "1. Choose your language",
+      q2: "2. Where do you sell? (State & District)",
+      q3: "3. What is your main crop?",
+      allCrops: "All crops",
+      proceed: "Proceed",
+      permH1: "Local-only permissions",
+      permSub: "No login or cloud tracking. Everything stays on this device.",
+      perm1Title: "Offline Device Storage (IndexedDB)",
+      perm1Desc: "Saves your mandi checks and rates on this phone with zero internet.",
+      perm2Title: "Voice Read-Aloud (Optional)",
+      perm2Desc: "Reads earnings and moisture advice aloud in EN / తెలుగు / हिन्दी.",
+      back: "Back",
+      openRates: "Open Market Rates",
+    },
+    rates: {
+      title: "Today's Mandi Rates",
+      refresh: "Refresh",
+      refreshing: "Refreshing…",
+      state: "STATE",
+      district: "DISTRICT",
+      mandi: "MANDI (OPTIONAL)",
+      crop: "CROP",
+      allMandis: "All mandis",
+      allCrops: "All crops",
+      unit: "Prices in ₹ / quintal",
+      colCrop: "CROP",
+      colLow: "LOWEST PRICE",
+      colHigh: "HIGHEST PRICE",
+      colTyp: "TYPICAL PRICE",
+      colChg: "CHANGE",
+      sourcePrefix: "Source:",
+      verifyNote: "verify at mandi auction before selling",
+    },
+    moisture: {
+      title: "Moisture Check",
+      sub: "Compare statutory 12%–17% norms & Snap Test against 3–5 kg/bag cuts",
+      crop: "Crop",
+      snap: "Quick Snap Test (no meter needed)",
+      measured: "Measured / Estimated Moisture",
+      bags: "Bags (50 kg each)",
+      rate: "Rate (₹ / quintal)",
+      statutory: "Statutory Baseline",
+      trader: "Typical Unverified Trader Cut (4 kg/bag)",
+      cutLabel: "cut",
+      protectedVal: "Protected Value",
+      save: "Save to History",
+      saved: "Saved to device",
+      readAloud: "Read Aloud",
+    },
+    compare: {
+      title: "Compare Earnings",
+      sub: "Net take-home cash after freight, ₹25/bag hamali & APMC fees",
+      crop: "CROP",
+      bags: "BAGS (50 KG)",
+      dist: "DISTANCE (KM)",
+      rate: "BASE RATE (₹/QTL)",
+      bestNet: "Best Net",
+      gross: "Gross",
+      freight: "Tractor Freight",
+      hamali: "Hamali & Weighing",
+      fees: "Market / Commission Fee",
+      netCash: "Net Take-Home",
+      saveBest: "Save Best Option",
+      print: "Print Slip",
+    },
+    history: {
+      title: "Mandis & History",
+      sub: "Offline Telangana APMC directory & your local IndexedDB checks",
+      savedTitle: "Saved Calculations",
+      empty: "No saved checks yet. Save a Moisture Check or Compare Earnings result.",
+      remove: "Remove",
+      dirTitle: "Telangana APMC Directory",
+      searchPlaceholder: "Search district or mandi (e.g. Nizamabad, Armoor)…",
+    },
+    settings: {
+      title: "Settings & About",
+      sub: "Simple preferences and plain-language guide",
+      prefsTab: "Preferences",
+      aboutTab: "About the 4 Tabs",
+      appearance: "Appearance",
+      toLight: "Switch to Light Mode",
+      toDark: "Switch to Dark Mode",
+      language: "Language",
+      setupLabel: "Default Language, Location & Crop",
+      rerunSetup: "Re-run Quick Setup",
+      localHistory: "Local IndexedDB History",
+      clearHistory: "Clear Saved History",
+      aboutCards: [
+        { title: "1. Market Rates", body: "Shows today's lowest, highest, and typical mandi prices from AGMARKNET (data.gov.in) or our checked offline snapshot when you have no signal." },
+        { title: "2. Moisture Check", body: "Helps you check if your turmeric or paddy is dry enough (12% for turmeric, 17% for paddy) using the simple Snap Test, so traders cannot take unfair extra kg cuts." },
+        { title: "3. Compare Earnings", body: "Subtracts tractor rent, ₹25/bag hamali, and market fees so you see your real cash in hand before loading the tractor." },
+        { title: "4. Mandis & History", body: "Lets you search Telangana market yards offline and keeps a private record of your past checks right inside your phone." },
+      ],
+    },
+  },
+  te: {
+    tabs: {
+      rates: "మార్కెట్ ధరలు",
+      moisture: "తేమ తనిఖీ",
+      compare: "ఆదాయ పోలిక",
+      history: "మండీలు & చరిత్ర",
+      settings: "సెట్టింగులు",
+    },
+    onboard: {
+      kicker: "త్వరిత సెటప్",
+      stepOf: "/ 2",
+      h1: "మీ భాష, మండి & పంటను ఎంచుకోండి",
+      sub: "నేటి ధరలు మీ కోసం సిద్ధంగా తెరుచుకోవడానికి 3 చిన్న ఎంపికలు.",
+      q1: "1. మీ భాషను ఎంచుకోండి",
+      q2: "2. మీరు ఎక్కడ అమ్ముతారు? (రాష్ట్రం & జిల్లా)",
+      q3: "3. మీ ప్రధాన పంట ఏమిటి?",
+      allCrops: "అన్ని పంటలు",
+      proceed: "ముందుకు వెళ్ళండి",
+      permH1: "స్థానిక నిల్వ అనుమతులు",
+      permSub: "లాగిన్ లేదు, క్లౌడ్ ట్రాకింగ్ లేదు. సమాచారం మీ ఫోన్‌లోనే ఉంటుంది.",
+      perm1Title: "ఆఫ్‌లైన్ నిల్వ (IndexedDB)",
+      perm1Desc: "ఇంటర్నెట్ లేకపోయినా మీ లెక్కలు, ధరలను ఫోన్‌లో భద్రపరుస్తుంది.",
+      perm2Title: "వాయిస్ రీడ్-అలౌడ్ (ఐచ్ఛికం)",
+      perm2Desc: "ఫలితాలను తెలుగు / హిందీ / ఇంగ్లీషులో చదివి వినిపిస్తుంది.",
+      back: "వెనక్కి",
+      openRates: "మార్కెట్ ధరలు తెరవండి",
+    },
+    rates: {
+      title: "నేటి మండి ధరలు",
+      refresh: "రిఫ్రెష్",
+      refreshing: "లోడ్ అవుతోంది…",
+      state: "రాష్ట్రం",
+      district: "జిల్లా",
+      mandi: "మండి (ఐచ్ఛికం)",
+      crop: "పంట",
+      allMandis: "అన్ని మండీలు",
+      allCrops: "అన్ని పంటలు",
+      unit: "ధరలు ₹ / క్వింటాల్‌కు",
+      colCrop: "పంట",
+      colLow: "కనిష్ట ధర",
+      colHigh: "గరిష్ట ధర",
+      colTyp: "సాధారణ ధర",
+      colChg: "మార్పు",
+      sourcePrefix: "మూలం:",
+      verifyNote: "అమ్మే ముందు మండి వేలంలో సరిచూసుకోండి",
+    },
+    moisture: {
+      title: "తేమ తనిఖీ",
+      sub: "3–5 కిలోల అన్యాయపు కోతలపై 12%–17% నిబంధన & స్నాప్ టెస్ట్ పోలిక",
+      crop: "పంట",
+      snap: "త్వరిత స్నాప్ టెస్ట్ (మీటర్ అవసరం లేదు)",
+      measured: "కొలిచిన / అంచనా తేమ",
+      bags: "బస్తాలు (ఒక్కోటి 50 కిలోలు)",
+      rate: "ధర (₹ / క్వింటాల్)",
+      statutory: "ప్రభుత్వ నిబంధన",
+      trader: "సాధారణ వ్యాపారి కోత (బస్తాకు 4 కిలోలు)",
+      cutLabel: "కోత",
+      protectedVal: "మీరు ఆదా చేసిన మొత్తం",
+      save: "చరిత్రలో సేవ్ చేయండి",
+      saved: "ఫోన్‌లో సేవ్ అయింది",
+      readAloud: "చదివి వినిపించు",
+    },
+    compare: {
+      title: "ఆదాయ పోలిక",
+      sub: "ట్రాక్టర్ అద్దె, ₹25/బస్తా హమాలీ & ఫీజుల తర్వాత నికర నగదు",
+      crop: "పంట",
+      bags: "బస్తాలు (50 కిలోలు)",
+      dist: "దూరం (కి.మీ.)",
+      rate: "ప్రాథమిక ధర (₹/క్వింటాల్)",
+      bestNet: "ఉత్తమ ఆదాయం",
+      gross: "మొత్తం విలువ",
+      freight: "ట్రాక్టర్ అద్దె",
+      hamali: "హమాలీ & తూకం",
+      fees: "మార్కెట్ / కమిషన్ ఫీజు",
+      netCash: "చేతికి వచ్చే నికర నగదు",
+      saveBest: "ఉత్తమ ఎంపిక సేవ్ చేయండి",
+      print: "స్లిప్ ప్రింట్",
+    },
+    history: {
+      title: "మండీలు & చరిత్ర",
+      sub: "ఆఫ్‌లైన్ తెలంగాణ APMC జాబితా & మీ సేవ్ చేసిన లెక్కలు",
+      savedTitle: "సేవ్ చేసిన లెక్కలు",
+      empty: "ఇంకా ఏ లెక్కలు సేవ్ చేయలేదు. తేమ లేదా ఆదాయ పోలికను సేవ్ చేయండి.",
+      remove: "తొలగించు",
+      dirTitle: "తెలంగాణ APMC మార్కెట్లు",
+      searchPlaceholder: "జిల్లా లేదా మండి పేరు వెతకండి (ఉదా. Nizamabad, Armoor)…",
+    },
+    settings: {
+      title: "సెట్టింగులు & వివరాలు",
+      sub: "సాధారణ సెట్టింగులు మరియు 4 ట్యాబ్‌ల వివరణ",
+      prefsTab: "సెట్టింగులు",
+      aboutTab: "4 ట్యాబ్‌ల గురించి",
+      appearance: "థీమ్",
+      toLight: "లైట్ మోడ్‌కు మార్చండి",
+      toDark: "డార్క్ మోడ్‌కు మార్చండి",
+      language: "భాష",
+      setupLabel: "డిఫాల్ట్ భాష, ప్రాంతం & పంట",
+      rerunSetup: "సెటప్ మళ్ళీ చేయండి",
+      localHistory: "స్థానిక చరిత్ర (IndexedDB)",
+      clearHistory: "సేవ్ చేసిన చరిత్ర క్లియర్ చేయండి",
+      aboutCards: [
+        { title: "1. మార్కెట్ ధరలు", body: "AGMARKNET (data.gov.in) నుండి నేటి కనిష్ట, గరిష్ట మరియు సాధారణ మండి ధరలను చూపిస్తుంది. సిగ్నల్ లేనప్పుడు ఆఫ్‌లైన్ ధరలను చూపిస్తుంది." },
+        { title: "2. తేమ తనిఖీ", body: "పసుపు (12%) లేదా వరి (17%) సరిగ్గా ఆరిందో లేదో స్నాప్ టెస్ట్ ద్వారా చూసి, వ్యాపారులు చేసే అదనపు కోతలను ఆపుతుంది." },
+        { title: "3. ఆదాయ పోలిక", body: "ట్రాక్టర్ కిరాయి, బస్తాకు ₹25 హమాలీ, ఫీజులు తీసేసి ట్రాక్టర్ లోడ్ చేసే ముందే చేతికి వచ్చే నికర డబ్బును చూపిస్తుంది." },
+        { title: "4. మండీలు & చరిత్ర", body: "తెలంగాణలోని మార్కెట్ యార్డులను ఆఫ్‌లైన్‌లో వెతకవచ్చు మరియు మీ పాత లెక్కలను మీ ఫోన్‌లోనే భద్రంగా ఉంచుతుంది." },
+      ],
+    },
+  },
+  hi: {
+    tabs: {
+      rates: "मंडी भाव",
+      moisture: "नमी जाँच",
+      compare: "कमाई तुलना",
+      history: "मंडियाँ व इतिहास",
+      settings: "सेटिंग्स",
+    },
+    onboard: {
+      kicker: "त्वरित सेटअप",
+      stepOf: "/ 2",
+      h1: "अपनी भाषा, मंडी और फसल चुनें",
+      sub: "तीन आसान विकल्प ताकि आज के भाव आपके लिए तैयार खुलें।",
+      q1: "1. अपनी भाषा चुनें",
+      q2: "2. आप कहाँ बेचते हैं? (राज्य और जिला)",
+      q3: "3. आपकी मुख्य फसल क्या है?",
+      allCrops: "सभी फसलें",
+      proceed: "आगे बढ़ें",
+      permH1: "लोकल स्टोरेज अनुमतियाँ",
+      permSub: "कोई लॉगिन या क्लाउड ट्रैकिंग नहीं। सारा डेटा आपके फोन में रहता है।",
+      perm1Title: "ऑफ़लाइन डिवाइस स्टोरेज (IndexedDB)",
+      perm1Desc: "बिना इंटरनेट के भी आपकी गणना और भाव फोन में सुरक्षित रखता है।",
+      perm2Title: "आवाज़ में पढ़ें (वैकल्पिक)",
+      perm2Desc: "परिणाम और सलाह को हिन्दी / तेलुगु / अंग्रेज़ी में पढ़कर सुनाता है।",
+      back: "वापस",
+      openRates: "मंडी भाव खोलें",
+    },
+    rates: {
+      title: "आज के मंडी भाव",
+      refresh: "रिफ्रेश",
+      refreshing: "लोड हो रहा है…",
+      state: "राज्य",
+      district: "जिला",
+      mandi: "मंडी (वैकल्पिक)",
+      crop: "फसल",
+      allMandis: "सभी मंडियाँ",
+      allCrops: "सभी फसलें",
+      unit: "भाव ₹ / क्विंटल में",
+      colCrop: "फसल",
+      colLow: "न्यूनतम भाव",
+      colHigh: "अधिकतम भाव",
+      colTyp: "सामान्य भाव",
+      colChg: "बदलाव",
+      sourcePrefix: "स्रोत:",
+      verifyNote: "बेचने से पहले मंडी नीलामी में जाँच लें",
+    },
+    moisture: {
+      title: "नमी जाँच",
+      sub: "3–5 किलो/बोरी मनमानी कटौती के विरुद्ध 12%–17% नियम व स्नैप टेस्ट",
+      crop: "फसल",
+      snap: "त्वरित स्नैप टेस्ट (मीटर की ज़रूरत नहीं)",
+      measured: "मापी / अनुमानित नमी",
+      bags: "बोरियाँ (50 किलो प्रत्येक)",
+      rate: "भाव (₹ / क्विंटल)",
+      statutory: "सरकारी मानक",
+      trader: "सामान्य व्यापारी कटौती (4 किलो/बोरी)",
+      cutLabel: "कटौती",
+      protectedVal: "बचाई गई राशि",
+      save: "इतिहास में सहेजें",
+      saved: "फोन में सहेजा गया",
+      readAloud: "सुनें",
+    },
+    compare: {
+      title: "कमाई तुलना",
+      sub: "ट्रैक्टर भाड़ा, ₹25/बोरी हमाली और शुल्क के बाद शुद्ध नकद",
+      crop: "फसल",
+      bags: "बोरियाँ (50 किलो)",
+      dist: "दूरी (किमी)",
+      rate: "आधार भाव (₹/क्विंटल)",
+      bestNet: "सर्वोत्तम शुद्ध",
+      gross: "कुल मूल्य",
+      freight: "ट्रैक्टर भाड़ा",
+      hamali: "हमाली और तुलाई",
+      fees: "मंडी / कमीशन शुल्क",
+      netCash: "हाथ में शुद्ध नकद",
+      saveBest: "सर्वोत्तम विकल्प सहेजें",
+      print: "पर्ची प्रिंट",
+    },
+    history: {
+      title: "मंडियाँ व इतिहास",
+      sub: "ऑफ़लाइन तेलंगाना APMC सूची और आपकी सहेजी गई गणनाएँ",
+      savedTitle: "सहेजी गई गणनाएँ",
+      empty: "अभी कोई गणना नहीं। नमी जाँच या कमाई तुलना सहेजें।",
+      remove: "हटाएँ",
+      dirTitle: "तेलंगाना APMC मंडियाँ",
+      searchPlaceholder: "जिला या मंडी खोजें (जैसे Nizamabad, Armoor)…",
+    },
+    settings: {
+      title: "सेटिंग्स और परिचय",
+      sub: "सरल सेटिंग्स और आसान भाषा में जानकारी",
+      prefsTab: "पसंद",
+      aboutTab: "4 टैब्स के बारे में",
+      appearance: "थीम",
+      toLight: "लाइट मोड चालू करें",
+      toDark: "डार्क मोड चालू करें",
+      language: "भाषा",
+      setupLabel: "डिफ़ॉल्ट भाषा, स्थान और फसल",
+      rerunSetup: "त्वरित सेटअप फिर से चलाएँ",
+      localHistory: "लोकल इतिहास (IndexedDB)",
+      clearHistory: "सहेजा गया इतिहास मिटाएँ",
+      aboutCards: [
+        { title: "1. मंडी भाव", body: "AGMARKNET (data.gov.in) से आज के न्यूनतम, अधिकतम और सामान्य मंडी भाव दिखाता है। नेटवर्क न होने पर ऑफ़लाइन स्नैपशॉट दिखाता है।" },
+        { title: "2. नमी जाँच", body: "हल्दी (12%) या धान (17%) ठीक से सूखा है या नहीं, यह आसान स्नैप टेस्ट से बताता है ताकि व्यापारी ज़्यादा वजन न काटें।" },
+        { title: "3. कमाई तुलना", body: "ट्रैक्टर किराया, ₹25/बोरी हमाली और शुल्क घटाकर लोडिंग से पहले ही असली नकद कमाई दिखाता है।" },
+        { title: "4. मंडियाँ व इतिहास", body: "तेलंगाना की मंडियाँ ऑफ़लाइन खोजने देता है और आपकी पिछली जाँचों को आपके फोन में सुरक्षित रखता है।" },
+      ],
+    },
+  },
+};
 
 function loadSetup(): SetupState {
   try {
@@ -49,8 +377,9 @@ function formatINR(n: number): string {
   return "₹" + Math.round(n).toLocaleString("en-IN");
 }
 
-function formatToday(): string {
-  return new Date().toLocaleDateString("en-IN", {
+function formatToday(lang: LangCode): string {
+  const loc = lang === "te" ? "te-IN" : lang === "hi" ? "hi-IN" : "en-IN";
+  return new Date().toLocaleDateString(loc, {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -58,7 +387,6 @@ function formatToday(): string {
   });
 }
 
-/* Crisp SVG Icons */
 const RupeeIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4 4 0 0 0 0-8" />
@@ -105,15 +433,15 @@ export function MandiWebApp({
 }: {
   theme: "light" | "dark";
   onToggleTheme: () => void;
-  lang: "en" | "te" | "hi";
-  setLang: (l: "en" | "te" | "hi") => void;
+  lang: LangCode;
+  setLang: (l: LangCode) => void;
   onBackToLanding: () => void;
 }) {
+  const L = APP_I18N[lang] || APP_I18N.en;
   const [setup, setSetup] = useState<SetupState>(loadSetup);
   const [onboardStep, setOnboardStep] = useState<1 | 2>(1);
   const [tab, setTab] = useState<AppTab>("rates");
 
-  // Market Rates filters
   const [stateFilter, setStateFilter] = useState(setup.state);
   const [districtFilter, setDistrictFilter] = useState(setup.district);
   const [marketFilter, setMarketFilter] = useState("All mandis");
@@ -123,27 +451,22 @@ export function MandiWebApp({
   const [isLive, setIsLive] = useState(false);
   const [loadingRates, setLoadingRates] = useState(false);
 
-  // Moisture Check state
   const [mCropId, setMCropId] = useState("turmeric-finger");
   const [mPct, setMPct] = useState(12.0);
   const [mBags, setMBags] = useState(15);
   const [mPrice, setMPrice] = useState(15850);
 
-  // Compare Earnings state
   const [cCropId, setCCropId] = useState("turmeric-finger");
   const [cBags, setCBags] = useState(15);
   const [cKm, setCKm] = useState(32);
   const [cPrice, setCPrice] = useState(15850);
 
-  // History & Directory state
   const [history, setHistory] = useState<SavedCalculation[]>([]);
   const [mandiQuery, setMandiQuery] = useState("");
   const [savedNotice, setSavedNotice] = useState("");
   const [settingsSub, setSettingsSub] = useState<"prefs" | "about">("prefs");
 
-  const districtsForState = useMemo(() => {
-    return STATE_DISTRICTS[stateFilter] || ["Nizamabad"];
-  }, [stateFilter]);
+  const districtsForState = useMemo(() => STATE_DISTRICTS[stateFilter] || ["Nizamabad"], [stateFilter]);
 
   const marketsForDistrict = useMemo(() => {
     const list = TELANGANA_APMCS.filter(
@@ -220,7 +543,7 @@ export function MandiWebApp({
     await saveCalculation(item);
     const updated = await getCalculations();
     setHistory(updated);
-    setSavedNotice("Saved to device");
+    setSavedNotice(L.moisture.saved);
     setTimeout(() => setSavedNotice(""), 2200);
   };
 
@@ -244,7 +567,7 @@ export function MandiWebApp({
   }, [mandiQuery]);
 
   /* ==========================================================================
-     ONBOARDING (2-Question Setup + Local Permissions)
+     ONBOARDING (Language + Location + Crop + Permissions)
      ========================================================================== */
   if (!setup.completed) {
     const dList = STATE_DISTRICTS[setup.state] || ["Nizamabad"];
@@ -262,15 +585,28 @@ export function MandiWebApp({
 
         <main className="mm-onboard-wrap">
           <div className="mm-onboard-card">
-            <p className="mm-kicker">Quick Setup · Step {onboardStep} of 2</p>
+            <p className="mm-kicker">{L.onboard.kicker} · {onboardStep} {L.onboard.stepOf}</p>
             {onboardStep === 1 ? (
               <>
-                <h1 className="mm-h1">Set your mandi & crop</h1>
-                <p className="mm-sub">Two quick answers so today&apos;s rates open ready for you.</p>
+                <h1 className="mm-h1">{L.onboard.h1}</h1>
+                <p className="mm-sub">{L.onboard.sub}</p>
 
                 <div className="mm-q-group">
                   <label className="mm-field">
-                    <span>1. Where do you sell? (State & District)</span>
+                    <span>{L.onboard.q1}</span>
+                    <select
+                      aria-label="Language"
+                      value={lang}
+                      onChange={(e) => setLang(e.target.value as LangCode)}
+                    >
+                      <option value="en">English</option>
+                      <option value="te">తెలుగు (Telugu)</option>
+                      <option value="hi">हिन्दी (Hindi)</option>
+                    </select>
+                  </label>
+
+                  <label className="mm-field">
+                    <span>{L.onboard.q2}</span>
                     <div className="mm-row-2">
                       <select
                         value={setup.state}
@@ -296,12 +632,12 @@ export function MandiWebApp({
                   </label>
 
                   <label className="mm-field">
-                    <span>2. What is your main crop?</span>
+                    <span>{L.onboard.q3}</span>
                     <select
                       value={setup.crop}
                       onChange={(e) => setSetup((s) => ({ ...s, crop: e.target.value }))}
                     >
-                      <option value="All crops">All crops</option>
+                      <option value="All crops">{L.onboard.allCrops}</option>
                       {CROP_STANDARDS.map((c) => (
                         <option key={c.id} value={c.name}>{c.name}</option>
                       ))}
@@ -310,13 +646,13 @@ export function MandiWebApp({
                 </div>
 
                 <button type="button" className="mm-primary-btn" onClick={() => setOnboardStep(2)}>
-                  Proceed
+                  {L.onboard.proceed}
                 </button>
               </>
             ) : (
               <>
-                <h1 className="mm-h1">Local-only permissions</h1>
-                <p className="mm-sub">No login or cloud tracking. Everything stays on this device.</p>
+                <h1 className="mm-h1">{L.onboard.permH1}</h1>
+                <p className="mm-sub">{L.onboard.permSub}</p>
 
                 <div className="mm-q-group">
                   <label className="mm-check-row">
@@ -326,8 +662,8 @@ export function MandiWebApp({
                       onChange={(e) => setSetup((s) => ({ ...s, offlineStorage: e.target.checked }))}
                     />
                     <div>
-                      <strong>Offline Device Storage (IndexedDB)</strong>
-                      <small>Saves your mandi checks and rates on this phone with zero internet.</small>
+                      <strong>{L.onboard.perm1Title}</strong>
+                      <small>{L.onboard.perm1Desc}</small>
                     </div>
                   </label>
 
@@ -338,18 +674,18 @@ export function MandiWebApp({
                       onChange={(e) => setSetup((s) => ({ ...s, voiceAloud: e.target.checked }))}
                     />
                     <div>
-                      <strong>Voice Read-Aloud (Optional)</strong>
-                      <small>Reads earnings and moisture advice aloud in EN / తెలుగు / हिन्दी.</small>
+                      <strong>{L.onboard.perm2Title}</strong>
+                      <small>{L.onboard.perm2Desc}</small>
                     </div>
                   </label>
                 </div>
 
                 <div className="mm-btn-pair">
                   <button type="button" className="mm-ghost-btn" onClick={() => setOnboardStep(1)}>
-                    Back
+                    {L.onboard.back}
                   </button>
                   <button type="button" className="mm-primary-btn" onClick={finishOnboarding}>
-                    Open Market Rates
+                    {L.onboard.openRates}
                   </button>
                 </div>
               </>
@@ -365,25 +701,24 @@ export function MandiWebApp({
      ========================================================================== */
   return (
     <div className="mm-app-shell">
-      {/* Desktop & Mobile Top Navigation */}
       <header className="mm-app-top">
-        <button type="button" className="mm-brand-btn" onClick={onBackToLanding} title="Back to overview">
+        <button type="button" className="mm-brand-btn" onClick={onBackToLanding} title="MandiMitra">
           <BrandMark />
           <span>MandiMitra</span>
         </button>
 
         <nav className="mm-top-tabs" aria-label="App sections">
           <button type="button" className={tab === "rates" ? "active" : ""} onClick={() => switchTab("rates")}>
-            <RupeeIcon /><span>Market Rates</span>
+            <RupeeIcon /><span>{L.tabs.rates}</span>
           </button>
           <button type="button" className={tab === "moisture" ? "active" : ""} onClick={() => switchTab("moisture")}>
-            <DropletIcon /><span>Moisture Check</span>
+            <DropletIcon /><span>{L.tabs.moisture}</span>
           </button>
           <button type="button" className={tab === "compare" ? "active" : ""} onClick={() => switchTab("compare")}>
-            <CalcIcon /><span>Compare Earnings</span>
+            <CalcIcon /><span>{L.tabs.compare}</span>
           </button>
           <button type="button" className={tab === "history" ? "active" : ""} onClick={() => switchTab("history")}>
-            <PinIcon /><span>Mandis & History</span>
+            <PinIcon /><span>{L.tabs.history}</span>
           </button>
         </nav>
 
@@ -392,10 +727,10 @@ export function MandiWebApp({
             type="button"
             className={`mm-settings-btn ${tab === "settings" ? "active" : ""}`}
             onClick={() => switchTab("settings")}
-            aria-label="Settings"
+            aria-label={L.tabs.settings}
           >
             <GearIcon />
-            <span className="mm-hide-sm">Settings</span>
+            <span className="mm-hide-sm">{L.tabs.settings}</span>
           </button>
           <button type="button" className="mm-icon-btn" onClick={onToggleTheme} aria-label="Toggle dark or light mode">
             {theme === "dark" ? "Light" : "Dark"}
@@ -406,20 +741,20 @@ export function MandiWebApp({
       <main className="mm-app-main">
         {/* TAB 1: MARKET RATES */}
         {tab === "rates" && (
-          <section className="mm-pane" aria-label="Today's Mandi Rates">
+          <section className="mm-pane" aria-label={L.rates.title}>
             <div className="mm-head-row">
               <div>
-                <h1 className="mm-h1">Today&apos;s Mandi Rates</h1>
-                <p className="mm-date-line">{formatToday()}</p>
+                <h1 className="mm-h1">{L.rates.title}</h1>
+                <p className="mm-date-line">{formatToday(lang)}</p>
               </div>
               <button type="button" className="mm-ghost-btn" onClick={loadRates} disabled={loadingRates}>
-                {loadingRates ? "Refreshing…" : "Refresh"}
+                {loadingRates ? L.rates.refreshing : L.rates.refresh}
               </button>
             </div>
 
             <div className="mm-filter-card">
               <label className="mm-filter-col">
-                <span>STATE</span>
+                <span>{L.rates.state}</span>
                 <select
                   value={stateFilter}
                   onChange={(e) => {
@@ -436,7 +771,7 @@ export function MandiWebApp({
               </label>
 
               <label className="mm-filter-col">
-                <span>DISTRICT</span>
+                <span>{L.rates.district}</span>
                 <select
                   value={districtFilter}
                   onChange={(e) => {
@@ -451,18 +786,18 @@ export function MandiWebApp({
               </label>
 
               <label className="mm-filter-col">
-                <span>MANDI (OPTIONAL)</span>
+                <span>{L.rates.mandi}</span>
                 <select value={marketFilter} onChange={(e) => setMarketFilter(e.target.value)}>
                   {marketsForDistrict.map((m) => (
-                    <option key={m} value={m}>{m}</option>
+                    <option key={m} value={m}>{m === "All mandis" ? L.rates.allMandis : m}</option>
                   ))}
                 </select>
               </label>
 
               <label className="mm-filter-col">
-                <span>CROP</span>
+                <span>{L.rates.crop}</span>
                 <select value={cropFilter} onChange={(e) => setCropFilter(e.target.value)}>
-                  <option value="All crops">All crops</option>
+                  <option value="All crops">{L.rates.allCrops}</option>
                   {CROP_STANDARDS.map((c) => (
                     <option key={c.id} value={c.name}>{c.name}</option>
                   ))}
@@ -472,19 +807,19 @@ export function MandiWebApp({
 
             <div className="mm-table-card">
               <div className="mm-table-banner">
-                <span>{districtFilter} district · {stateFilter}</span>
-                <span className="mm-unit">Prices in ₹ / quintal</span>
+                <span>{districtFilter} · {stateFilter}</span>
+                <span className="mm-unit">{L.rates.unit}</span>
               </div>
 
               <div className="mm-table-wrap">
                 <table className="mm-table">
                   <thead>
                     <tr>
-                      <th>CROP</th>
-                      <th className="mm-col-hide-sm">LOWEST PRICE</th>
-                      <th className="mm-col-hide-sm">HIGHEST PRICE</th>
-                      <th>TYPICAL PRICE</th>
-                      <th className="mm-col-hide-sm">CHANGE</th>
+                      <th>{L.rates.colCrop}</th>
+                      <th className="mm-col-hide-sm">{L.rates.colLow}</th>
+                      <th className="mm-col-hide-sm">{L.rates.colHigh}</th>
+                      <th>{L.rates.colTyp}</th>
+                      <th className="mm-col-hide-sm">{L.rates.colChg}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -516,7 +851,7 @@ export function MandiWebApp({
 
               <div className="mm-table-foot">
                 <span className={`mm-dot ${isLive ? "live" : "snap"}`} />
-                <span>Source: {rateSource} · verify at mandi auction before selling</span>
+                <span>{L.rates.sourcePrefix} {rateSource} · {L.rates.verifyNote}</span>
               </div>
             </div>
           </section>
@@ -524,11 +859,11 @@ export function MandiWebApp({
 
         {/* TAB 2: MOISTURE CHECK */}
         {tab === "moisture" && (
-          <section className="mm-pane" aria-label="Moisture Check">
+          <section className="mm-pane" aria-label={L.moisture.title}>
             <div className="mm-head-row">
               <div>
-                <h1 className="mm-h1">Moisture Check</h1>
-                <p className="mm-date-line">Compare statutory 12%–17% norms &amp; Snap Test against 3–5 kg/bag cuts</p>
+                <h1 className="mm-h1">{L.moisture.title}</h1>
+                <p className="mm-date-line">{L.moisture.sub}</p>
               </div>
               {savedNotice && <span className="mm-toast">{savedNotice}</span>}
             </div>
@@ -536,7 +871,7 @@ export function MandiWebApp({
             <div className="mm-grid-2">
               <div className="mm-card">
                 <label className="mm-field">
-                  <span>Crop</span>
+                  <span>{L.moisture.crop}</span>
                   <select
                     value={mCropId}
                     onChange={(e) => {
@@ -547,13 +882,13 @@ export function MandiWebApp({
                     }}
                   >
                     {CROP_STANDARDS.map((c) => (
-                      <option key={c.id} value={c.id}>{c.name} (Baseline {c.statutoryMoisturePct}%)</option>
+                      <option key={c.id} value={c.id}>{c.name} ({c.statutoryMoisturePct}%)</option>
                     ))}
                   </select>
                 </label>
 
                 <div className="mm-field">
-                  <span>Quick Snap Test (no meter needed)</span>
+                  <span>{L.moisture.snap}</span>
                   <div className="mm-pill-row">
                     {(CROP_STANDARDS.find((c) => c.id === mCropId) || CROP_STANDARDS[0]).snapRules.map((rule) => (
                       <button
@@ -569,7 +904,7 @@ export function MandiWebApp({
                 </div>
 
                 <label className="mm-field">
-                  <span>Measured / Estimated Moisture: <strong>{mPct.toFixed(1)}%</strong></span>
+                  <span>{L.moisture.measured}: <strong>{mPct.toFixed(1)}%</strong></span>
                   <input
                     type="range"
                     min="8"
@@ -582,11 +917,11 @@ export function MandiWebApp({
 
                 <div className="mm-row-2">
                   <label className="mm-field">
-                    <span>Bags (50 kg each)</span>
+                    <span>{L.moisture.bags}</span>
                     <input type="number" min="1" max="500" value={mBags} onChange={(e) => setMBags(Number(e.target.value) || 1)} />
                   </label>
                   <label className="mm-field">
-                    <span>Rate (₹ / quintal)</span>
+                    <span>{L.moisture.rate}</span>
                     <input type="number" min="500" step="50" value={mPrice} onChange={(e) => setMPrice(Number(e.target.value) || 1000)} />
                   </label>
                 </div>
@@ -594,15 +929,15 @@ export function MandiWebApp({
 
               <div className="mm-card mm-result-card">
                 <div className="mm-res-row">
-                  <span>Statutory Baseline ({moistureRes.statutoryPct}%)</span>
-                  <strong className="mm-num">{moistureRes.statutoryCutKg} kg cut · {formatINR(moistureRes.statutoryNetCash)}</strong>
+                  <span>{L.moisture.statutory} ({moistureRes.statutoryPct}%)</span>
+                  <strong className="mm-num">{moistureRes.statutoryCutKg} kg {L.moisture.cutLabel} · {formatINR(moistureRes.statutoryNetCash)}</strong>
                 </div>
                 <div className="mm-res-row">
-                  <span>Typical Unverified Trader Cut (4 kg/bag)</span>
-                  <strong className="mm-num mm-neg">{moistureRes.traderCutKg} kg cut · {formatINR(moistureRes.traderNetCash)}</strong>
+                  <span>{L.moisture.trader}</span>
+                  <strong className="mm-num mm-neg">{moistureRes.traderCutKg} kg {L.moisture.cutLabel} · {formatINR(moistureRes.traderNetCash)}</strong>
                 </div>
                 <div className="mm-res-hero">
-                  <span>Protected Value</span>
+                  <span>{L.moisture.protectedVal}</span>
                   <strong className="mm-num">{formatINR(moistureRes.savedCash)}</strong>
                 </div>
                 <p className="mm-advice">{moistureRes.advice}</p>
@@ -622,11 +957,11 @@ export function MandiWebApp({
                       })
                     }
                   >
-                    Save to History
+                    {L.moisture.save}
                   </button>
                   {setup.voiceAloud && (
                     <button type="button" className="mm-ghost-btn" onClick={() => speakSummary(moistureRes.advice)}>
-                      Read Aloud
+                      {L.moisture.readAloud}
                     </button>
                   )}
                 </div>
@@ -637,18 +972,18 @@ export function MandiWebApp({
 
         {/* TAB 3: COMPARE EARNINGS */}
         {tab === "compare" && (
-          <section className="mm-pane" aria-label="Compare Earnings">
+          <section className="mm-pane" aria-label={L.compare.title}>
             <div className="mm-head-row">
               <div>
-                <h1 className="mm-h1">Compare Earnings</h1>
-                <p className="mm-date-line">Net take-home cash after freight, ₹25/bag hamali &amp; APMC fees</p>
+                <h1 className="mm-h1">{L.compare.title}</h1>
+                <p className="mm-date-line">{L.compare.sub}</p>
               </div>
               {savedNotice && <span className="mm-toast">{savedNotice}</span>}
             </div>
 
             <div className="mm-filter-card">
               <label className="mm-filter-col">
-                <span>CROP</span>
+                <span>{L.compare.crop}</span>
                 <select
                   value={cCropId}
                   onChange={(e) => {
@@ -663,15 +998,15 @@ export function MandiWebApp({
                 </select>
               </label>
               <label className="mm-filter-col">
-                <span>BAGS (50 KG)</span>
+                <span>{L.compare.bags}</span>
                 <input type="number" min="1" max="500" value={cBags} onChange={(e) => setCBags(Number(e.target.value) || 1)} />
               </label>
               <label className="mm-filter-col">
-                <span>DISTANCE (KM)</span>
+                <span>{L.compare.dist}</span>
                 <input type="number" min="1" max="300" value={cKm} onChange={(e) => setCKm(Number(e.target.value) || 5)} />
               </label>
               <label className="mm-filter-col">
-                <span>BASE RATE (₹/QTL)</span>
+                <span>{L.compare.rate}</span>
                 <input type="number" min="500" step="50" value={cPrice} onChange={(e) => setCPrice(Number(e.target.value) || 1000)} />
               </label>
             </div>
@@ -681,14 +1016,14 @@ export function MandiWebApp({
                 <article key={v.venue} className={`mm-card ${v.recommended ? "mm-best" : ""}`}>
                   <div className="mm-cmp-head">
                     <strong>{v.venue}</strong>
-                    {v.recommended && <span className="mm-price-pill">Best Net</span>}
+                    {v.recommended && <span className="mm-price-pill">{L.compare.bestNet}</span>}
                   </div>
-                  <div className="mm-res-row"><span>Gross ({formatINR(v.ratePerQtl)}/qtl)</span><strong className="mm-num">{formatINR(v.grossCash)}</strong></div>
-                  <div className="mm-res-row"><span>Tractor Freight ({v.distanceKm} km)</span><strong className="mm-num">-{formatINR(v.freight)}</strong></div>
-                  <div className="mm-res-row"><span>Hamali &amp; Weighing</span><strong className="mm-num">-{formatINR(v.hamaliAndWeighing)}</strong></div>
-                  <div className="mm-res-row"><span>Market / Commission Fee</span><strong className="mm-num">-{formatINR(v.marketAndCommission)}</strong></div>
+                  <div className="mm-res-row"><span>{L.compare.gross} ({formatINR(v.ratePerQtl)}/qtl)</span><strong className="mm-num">{formatINR(v.grossCash)}</strong></div>
+                  <div className="mm-res-row"><span>{L.compare.freight} ({v.distanceKm} km)</span><strong className="mm-num">-{formatINR(v.freight)}</strong></div>
+                  <div className="mm-res-row"><span>{L.compare.hamali}</span><strong className="mm-num">-{formatINR(v.hamaliAndWeighing)}</strong></div>
+                  <div className="mm-res-row"><span>{L.compare.fees}</span><strong className="mm-num">-{formatINR(v.marketAndCommission)}</strong></div>
                   <div className="mm-res-hero">
-                    <span>Net Take-Home</span>
+                    <span>{L.compare.netCash}</span>
                     <strong className="mm-num">{formatINR(v.netCash)}</strong>
                   </div>
                 </article>
@@ -711,10 +1046,10 @@ export function MandiWebApp({
                   });
                 }}
               >
-                Save Best Option
+                {L.compare.saveBest}
               </button>
               <button type="button" className="mm-ghost-btn" onClick={() => window.print()}>
-                Print Slip
+                {L.compare.print}
               </button>
             </div>
           </section>
@@ -722,21 +1057,21 @@ export function MandiWebApp({
 
         {/* TAB 4: MANDIS & HISTORY */}
         {tab === "history" && (
-          <section className="mm-pane" aria-label="Mandis and History">
+          <section className="mm-pane" aria-label={L.history.title}>
             <div className="mm-head-row">
               <div>
-                <h1 className="mm-h1">Mandis &amp; History</h1>
-                <p className="mm-date-line">Offline Telangana APMC directory &amp; your local IndexedDB checks</p>
+                <h1 className="mm-h1">{L.history.title}</h1>
+                <p className="mm-date-line">{L.history.sub}</p>
               </div>
             </div>
 
             <div className="mm-grid-2">
               <div className="mm-card">
                 <div className="mm-card-head">
-                  <h2>Saved Calculations ({history.length})</h2>
+                  <h2>{L.history.savedTitle} ({history.length})</h2>
                 </div>
                 {history.length === 0 ? (
-                  <p className="mm-muted">No saved checks yet. Save a Moisture Check or Compare Earnings result.</p>
+                  <p className="mm-muted">{L.history.empty}</p>
                 ) : (
                   <div className="mm-list">
                     {history.map((item) => (
@@ -755,7 +1090,7 @@ export function MandiWebApp({
                               setHistory(await getCalculations());
                             }}
                           >
-                            Remove
+                            {L.history.remove}
                           </button>
                         </div>
                       </div>
@@ -766,12 +1101,12 @@ export function MandiWebApp({
 
               <div className="mm-card">
                 <div className="mm-card-head">
-                  <h2>Telangana APMC Directory</h2>
+                  <h2>{L.history.dirTitle}</h2>
                 </div>
                 <input
                   type="search"
                   className="mm-search"
-                  placeholder="Search district or mandi (e.g. Nizamabad, Armoor)…"
+                  placeholder={L.history.searchPlaceholder}
                   value={mandiQuery}
                   onChange={(e) => setMandiQuery(e.target.value)}
                 />
@@ -793,11 +1128,11 @@ export function MandiWebApp({
 
         {/* SETTINGS & ABOUT */}
         {tab === "settings" && (
-          <section className="mm-pane" aria-label="Settings and About">
+          <section className="mm-pane" aria-label={L.settings.title}>
             <div className="mm-head-row">
               <div>
-                <h1 className="mm-h1">Settings &amp; About</h1>
-                <p className="mm-date-line">Simple preferences and plain-language guide</p>
+                <h1 className="mm-h1">{L.settings.title}</h1>
+                <p className="mm-date-line">{L.settings.sub}</p>
               </div>
               <div className="mm-pill-row">
                 <button
@@ -805,14 +1140,14 @@ export function MandiWebApp({
                   className={`mm-snap-btn ${settingsSub === "prefs" ? "active" : ""}`}
                   onClick={() => setSettingsSub("prefs")}
                 >
-                  Preferences
+                  {L.settings.prefsTab}
                 </button>
                 <button
                   type="button"
                   className={`mm-snap-btn ${settingsSub === "about" ? "active" : ""}`}
                   onClick={() => setSettingsSub("about")}
                 >
-                  About the 4 Tabs
+                  {L.settings.aboutTab}
                 </button>
               </div>
             </div>
@@ -820,28 +1155,26 @@ export function MandiWebApp({
             {settingsSub === "prefs" ? (
               <div className="mm-card mm-settings-card">
                 <div className="mm-res-row">
-                  <span>Appearance</span>
+                  <span>{L.settings.appearance}</span>
                   <button type="button" className="mm-ghost-btn" onClick={onToggleTheme}>
-                    Switch to {theme === "dark" ? "Light" : "Dark"} Mode
+                    {theme === "dark" ? L.settings.toLight : L.settings.toDark}
                   </button>
                 </div>
                 <div className="mm-res-row">
-                  <span>Language</span>
-                  <div className="mm-pill-row">
-                    {(["en", "te", "hi"] as const).map((l) => (
-                      <button
-                        key={l}
-                        type="button"
-                        className={`mm-snap-btn ${lang === l ? "active" : ""}`}
-                        onClick={() => setLang(l)}
-                      >
-                        {l === "en" ? "English" : l === "te" ? "తెలుగు" : "हिन्दी"}
-                      </button>
-                    ))}
-                  </div>
+                  <span>{L.settings.language}</span>
+                  <select
+                    aria-label={L.settings.language}
+                    value={lang}
+                    onChange={(e) => setLang(e.target.value as LangCode)}
+                    style={{ width: "auto", minWidth: "170px", minHeight: "42px", padding: "8px 12px", borderRadius: "10px", border: "1px solid var(--line)", background: "var(--bg)", color: "var(--ink)" }}
+                  >
+                    <option value="en">English</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                    <option value="hi">हिन्दी (Hindi)</option>
+                  </select>
                 </div>
                 <div className="mm-res-row">
-                  <span>Default Location &amp; Crop</span>
+                  <span>{L.settings.setupLabel}</span>
                   <button
                     type="button"
                     className="mm-ghost-btn"
@@ -851,11 +1184,11 @@ export function MandiWebApp({
                       setOnboardStep(1);
                     }}
                   >
-                    Re-run 2-Question Setup
+                    {L.settings.rerunSetup}
                   </button>
                 </div>
                 <div className="mm-res-row">
-                  <span>Local IndexedDB History</span>
+                  <span>{L.settings.localHistory}</span>
                   <button
                     type="button"
                     className="mm-ghost-btn"
@@ -864,70 +1197,36 @@ export function MandiWebApp({
                       setHistory([]);
                     }}
                   >
-                    Clear Saved History
+                    {L.settings.clearHistory}
                   </button>
                 </div>
               </div>
             ) : (
               <div className="mm-grid-2">
-                <div className="mm-card">
-                  <h3>1. Market Rates</h3>
-                  <p className="mm-muted">Shows today&apos;s lowest, highest, and typical mandi prices from AGMARKNET (data.gov.in) or our checked offline snapshot when you have no signal.</p>
-                </div>
-                <div className="mm-card">
-                  <h3>2. Moisture Check</h3>
-                  <p className="mm-muted">Helps you check if your turmeric or paddy is dry enough (12% for turmeric, 17% for paddy) using the simple Snap Test, so traders cannot take unfair extra kg cuts.</p>
-                </div>
-                <div className="mm-card">
-                  <h3>3. Compare Earnings</h3>
-                  <p className="mm-muted">Subtracts tractor rent, ₹25/bag hamali, and market fees so you see your real cash in hand before loading the tractor.</p>
-                </div>
-                <div className="mm-card">
-                  <h3>4. Mandis &amp; History</h3>
-                  <p className="mm-muted">Lets you search Telangana market yards offline and keeps a private record of your past checks right inside your phone.</p>
-                </div>
+                {L.settings.aboutCards.map((c: { title: string; body: string }) => (
+                  <div key={c.title} className="mm-card">
+                    <h3>{c.title}</h3>
+                    <p className="mm-muted">{c.body}</p>
+                  </div>
+                ))}
               </div>
             )}
           </section>
         )}
       </main>
 
-      {/* Mobile Bottom Tab Bar — ICONS ONLY (per Soham's explicit rule) */}
+      {/* Mobile Bottom Tab Bar — ICONS ONLY */}
       <nav className="mm-bottom-tabs" aria-label="Mobile navigation">
-        <button
-          type="button"
-          className={tab === "rates" ? "active" : ""}
-          onClick={() => switchTab("rates")}
-          aria-label="Market Rates"
-          title="Market Rates"
-        >
+        <button type="button" className={tab === "rates" ? "active" : ""} onClick={() => switchTab("rates")} aria-label={L.tabs.rates} title={L.tabs.rates}>
           <RupeeIcon />
         </button>
-        <button
-          type="button"
-          className={tab === "moisture" ? "active" : ""}
-          onClick={() => switchTab("moisture")}
-          aria-label="Moisture Check"
-          title="Moisture Check"
-        >
+        <button type="button" className={tab === "moisture" ? "active" : ""} onClick={() => switchTab("moisture")} aria-label={L.tabs.moisture} title={L.tabs.moisture}>
           <DropletIcon />
         </button>
-        <button
-          type="button"
-          className={tab === "compare" ? "active" : ""}
-          onClick={() => switchTab("compare")}
-          aria-label="Compare Earnings"
-          title="Compare Earnings"
-        >
+        <button type="button" className={tab === "compare" ? "active" : ""} onClick={() => switchTab("compare")} aria-label={L.tabs.compare} title={L.tabs.compare}>
           <CalcIcon />
         </button>
-        <button
-          type="button"
-          className={tab === "history" ? "active" : ""}
-          onClick={() => switchTab("history")}
-          aria-label="Mandis and History"
-          title="Mandis & History"
-        >
+        <button type="button" className={tab === "history" ? "active" : ""} onClick={() => switchTab("history")} aria-label={L.tabs.history} title={L.tabs.history}>
           <PinIcon />
         </button>
       </nav>
