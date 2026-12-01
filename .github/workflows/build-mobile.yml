@@ -28,7 +28,7 @@ jobs:
           java-version: "21"
       - name: Build web & sync Capacitor
         run: |
-          npm ci
+          npm install
           npm run build
           npx cap sync android
       - name: Build Android APK v1
@@ -51,7 +51,7 @@ jobs:
           node-version: "22"
       - name: Build web & sync Capacitor iOS
         run: |
-          npm ci
+          npm install
           npm run build
           npx cap sync ios
       - name: Build unsigned iOS IPA v1
