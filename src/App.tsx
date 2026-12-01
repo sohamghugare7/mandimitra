@@ -15,6 +15,7 @@
    ============================================================================= */
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Lenis from "lenis";
 
 import imgHero from "./assets/hero.jpg";
 import imgHeroMobile from "./assets/hero-mobile.jpg";
@@ -1740,7 +1741,7 @@ function LegalSheet({ doc, onClose, t }) {
 
   return (
     <div className="legal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-title" onClick={onClose}>
-      <article className="legal-sheet" onClick={(e) => e.stopPropagation()}>
+      <article className="legal-sheet" data-lenis-prevent onClick={(e) => e.stopPropagation()}>
         <div className="legal-top">
           <span className="eyebrow">{isPrivacy ? "Field Data Charter · Privacy" : "Open Source Terms · Usage"}</span>
           <button type="button" className="icon-btn" onClick={onClose} aria-label={t.nav.close}>✕</button>
@@ -1839,13 +1840,13 @@ export default function App() {
     try { localStorage.setItem("mm-lang", l); } catch (e) {}
   }, []);
 
-  /* theme — persisted choice, otherwise the OS preference */
+  /* theme — persisted choice, otherwise light mode default */
   const [theme, setTheme] = useState(() => {
     try {
       const s = localStorage.getItem("mm-theme");
       if (s === "light" || s === "dark") return s;
     } catch (e) {}
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return "light";
   });
   const toggleTheme = useCallback(() => {
     const root = document.documentElement;
@@ -1931,52 +1932,29 @@ export default function App() {
     };
   }, [menuOpen]);
 
-  /* smooth wheel scroll-driven glide (desktop fine-pointer, reduced-motion safe) */
+  /* smooth scroll-driven inertia via Lenis (desktop/touch, reduced-motion safe) */
+  const lenisRef = useRef(null);
   useEffect(() => {
-    if (typeof window === "undefined" || !window.matchMedia("(pointer: fine)").matches || prefersReduced()) return undefined;
-    let target = window.scrollY;
-    let current = window.scrollY;
-    let raf = 0;
-    let activeGlide = false;
-    const step = () => {
-      current += (target - current) * 0.11;
-      if (Math.abs(target - current) < 0.5) {
-        window.scrollTo(0, target);
-        activeGlide = false;
-        raf = 0;
-        return;
-      }
-      window.scrollTo(0, current);
-      raf = requestAnimationFrame(step);
-    };
-    const onWheel = (e) => {
-      if (e.ctrlKey || document.body.style.overflow === "hidden") return;
-      const inScrollBox = e.target && e.target.closest && e.target.closest("textarea,select,[data-native-scroll]");
-      if (inScrollBox) return;
-      e.preventDefault();
-      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      if (!activeGlide) {
-        current = window.scrollY;
-        target = window.scrollY;
-        activeGlide = true;
-      }
-      target = Math.max(0, Math.min(max, target + e.deltaY));
-      if (!raf) raf = requestAnimationFrame(step);
-    };
-    const syncNative = () => {
-      if (!activeGlide) {
-        current = window.scrollY;
-        target = window.scrollY;
-      }
-    };
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("scroll", syncNative, { passive: true });
+    if (typeof window === "undefined" || prefersReduced()) return undefined;
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      autoRaf: true,
+    });
+    lenisRef.current = lenis;
     return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("scroll", syncNative);
+      lenisRef.current = null;
+      lenis.destroy();
     };
   }, []);
+
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (menuOpen || legal) lenis.stop();
+    else lenis.start();
+  }, [menuOpen, legal]);
 
   /* scroll engine — active section & top progress bar */
   const [active, setActive] = useState("home");
@@ -2090,6 +2068,8 @@ html[lang="hi"]{--f-serif:"Noto Serif Devanagari","Instrument Serif",Georgia,ser
 
 /* ===== Base ===== */
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:var(--fs-base);line-height:1.65;font-weight:500;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 html[lang="te"] body{line-height:1.85}
 html[lang="hi"] body{line-height:1.72}

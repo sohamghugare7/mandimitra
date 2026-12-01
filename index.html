@@ -57,7 +57,7 @@
       (function () {
         try {
           var t = localStorage.getItem("mm-theme");
-          if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          if (t !== "light" && t !== "dark") t = "light";
           var l = localStorage.getItem("mm-lang");
           var d = document.documentElement;
           d.setAttribute("data-theme", t);
