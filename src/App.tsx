@@ -16,6 +16,7 @@
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Lenis from "lenis";
+import { MandiWebApp } from "./components/MandiWebApp";
 
 import imgHero from "./assets/hero.jpg";
 import imgHeroMobile from "./assets/hero-mobile.jpg";
@@ -1708,7 +1709,7 @@ function Faq({ t }) {
   );
 }
 
-function FinalCta({ t }) {
+function FinalCta({ t, onOpenApp }) {
   const c = t.cta;
   return (
     <section id="start" className="cta" aria-labelledby="cta-title">
@@ -1719,8 +1720,8 @@ function FinalCta({ t }) {
         <Headline id="cta-title" text={c.title} className="cta-title" />
         <Reveal as="p" className="cta-p" delay={120}>{c.p}</Reveal>
         <Reveal className="cta-actions" delay={220}>
-          <Btn href={REPO} variant="light" external size="lg">{c.btn}</Btn>
-          <a className="tlink tlink-light" href={APP_URL} target="_blank" rel="noopener noreferrer">{c.app}<ExtIcon /></a>
+          <Btn href="/app" variant="light" size="lg" onClick={(e) => { e.preventDefault(); onOpenApp(); }}>{c.app}</Btn>
+          <a className="tlink tlink-light" href={REPO} target="_blank" rel="noopener noreferrer">{c.btn}<ExtIcon /></a>
           <a className="tlink tlink-light" href={RELEASE} target="_blank" rel="noopener noreferrer">{c.apk}<ExtIcon /></a>
         </Reveal>
       </div>
@@ -1989,29 +1990,91 @@ export default function App() {
     };
   }, []);
 
+  const [route, setRoute] = useState(() =>
+    typeof window !== "undefined" && window.location.pathname.startsWith("/app") ? "app" : "landing"
+  );
+
+  const openWebApp = useCallback(() => {
+    setMenuOpen(false);
+    setRoute("app");
+    window.history.pushState(null, "", "/app");
+    window.scrollTo(0, 0);
+  }, []);
+
+  const backToLanding = useCallback(() => {
+    setRoute("landing");
+    window.history.pushState(null, "", "/");
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    const onPop = () => {
+      setRoute(window.location.pathname.startsWith("/app") ? "app" : "landing");
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  /* clean URL navigation: smooth scroll without #hash in Chrome URL bar */
+  useEffect(() => {
+    if (route !== "landing") return undefined;
+    const onClick = (e) => {
+      const a = e.target && e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const hash = a.getAttribute("href");
+      if (!hash || hash.length < 2) return;
+      e.preventDefault();
+      if (hash === "#start") {
+        openWebApp();
+        return;
+      }
+      const target = document.getElementById(hash.slice(1));
+      if (!target) return;
+      if (lenisRef.current) lenisRef.current.scrollTo(target);
+      else target.scrollIntoView({ behavior: "smooth" });
+      if (window.location.hash) {
+        window.history.replaceState(null, "", "/");
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [route, openWebApp]);
+
   return (
     <div className={`app ${ready ? "ready" : ""}`}>
       <style>{CSS}</style>
-      <a className="skip" href="#main">{t.nav.skip}</a>
       <Splash phase={splash} t={t} />
-      <div className="topbar" ref={topRef} aria-hidden="true"><i /></div>
-      <Nav t={t} lang={lang} setLang={setLang} theme={theme} onTheme={toggleTheme} active={active} scrolled={scrolled} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
-      <main id="main">
-        <Hero t={t} ready={ready} />
-        <Trust t={t} />
-        <Problem t={t} />
-        <Solution t={t} />
-        <Workflow t={t} />
-        <Needs t={t} />
-        <Offline t={t} />
-        <Vision t={t} />
-        <About t={t} />
-        <Faq t={t} />
-        <FinalCta t={t} />
-      </main>
-      <Footer t={t} lang={lang} setLang={setLang} onOpenLegal={setLegalDoc} />
-      <LegalSheet doc={legalDoc} onClose={() => setLegalDoc(null)} t={t} />
-      <Cursor />
+      {route === "app" ? (
+        <MandiWebApp
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          lang={lang}
+          setLang={setLang}
+          onBackToLanding={backToLanding}
+        />
+      ) : (
+        <>
+          <a className="skip" href="#main">{t.nav.skip}</a>
+          <div className="topbar" ref={topRef} aria-hidden="true"><i /></div>
+          <Nav t={t} lang={lang} setLang={setLang} theme={theme} onTheme={toggleTheme} active={active} scrolled={scrolled} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+          <main id="main">
+            <Hero t={t} ready={ready} />
+            <Trust t={t} />
+            <Problem t={t} />
+            <Solution t={t} />
+            <Workflow t={t} />
+            <Needs t={t} />
+            <Offline t={t} />
+            <Vision t={t} />
+            <About t={t} />
+            <Faq t={t} />
+            <FinalCta t={t} onOpenApp={openWebApp} />
+          </main>
+          <Footer t={t} lang={lang} setLang={setLang} onOpenLegal={setLegalDoc} />
+          <LegalSheet doc={legalDoc} onClose={() => setLegalDoc(null)} t={t} />
+          <Cursor />
+        </>
+      )}
     </div>
   );
 }
@@ -2613,6 +2676,115 @@ html[lang="te"] .foot-tag,html[lang="hi"] .foot-tag{font-size:clamp(1.3rem,1rem 
   .wf-step{opacity:1 !important}
   .og-ring{animation:none !important}
   .splash{display:none}
+}
+
+/* ===== MandiMitra Web App (/app) ===== */
+.mm-app-shell{min-height:100dvh;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.mm-app-top{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,40px);padding-top:max(12px,env(safe-area-inset-top));background:var(--surface);border-bottom:1px solid var(--line)}
+.mm-brand-btn{display:inline-flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--ink);font-family:var(--display);font-size:1.35rem;font-weight:700;cursor:pointer;padding:4px 0}
+.mm-top-tabs{display:flex;align-items:center;gap:6px}
+.mm-top-tabs button,.mm-settings-btn,.mm-icon-btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 14px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--ink-2);font-size:.9rem;font-weight:600;cursor:pointer;transition:background .18s ease,color .18s ease}
+.mm-top-tabs button:hover,.mm-settings-btn:hover,.mm-icon-btn:hover{background:var(--surface-2)}
+.mm-top-tabs button.active,.mm-settings-btn.active{background:#173F2F;color:#F6F5EF}
+[data-theme="dark"] .mm-top-tabs button.active,[data-theme="dark"] .mm-settings-btn.active{background:#8CCBA8;color:#0B1612}
+.mm-top-right{display:flex;align-items:center;gap:8px}
+.mm-icon-btn{border-color:var(--line)}
+
+.mm-app-main{flex:1;width:100%;max-width:1160px;margin:0 auto;padding:clamp(20px,3.5vw,36px) clamp(16px,4vw,32px)}
+.mm-head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.mm-h1{font-family:var(--display);font-size:clamp(1.75rem,3.4vw,2.4rem);line-height:1.12;margin:0;color:var(--ink)}
+.mm-date-line,.mm-sub{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.mm-kicker{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+
+.mm-filter-card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:20px;box-shadow:0 4px 18px rgba(17,40,30,.04)}
+.mm-filter-col{display:flex;flex-direction:column;gap:6px}
+.mm-filter-col span{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mm-filter-col select,.mm-filter-col input,.mm-field select,.mm-field input,.mm-search{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.94rem;font-weight:500}
+
+.mm-table-card,.mm-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(17,40,30,.04)}
+.mm-card{padding:20px}
+.mm-card h2,.mm-card h3{margin:0 0 10px;font-size:1.15rem}
+.mm-table-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:rgba(140,203,168,.16);border-bottom:1px solid var(--line);font-weight:700;font-size:.95rem}
+.mm-unit{font-weight:500;font-size:.86rem;color:var(--muted)}
+.mm-table-wrap{overflow-x:auto}
+.mm-table{width:100%;border-collapse:collapse;text-align:left}
+.mm-table th{padding:12px 18px;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+.mm-table td{padding:14px 18px;border-bottom:1px solid var(--line);font-size:.96rem;vertical-align:middle}
+.mm-table tr:last-child td{border-bottom:0}
+.mm-sub-cell{display:block;font-size:.78rem;color:var(--muted);font-weight:400;margin-top:2px}
+.mm-num{font-variant-numeric:tabular-nums}
+.mm-price-pill{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(140,203,168,.26);color:#173F2F;font-weight:700}
+[data-theme="dark"] .mm-price-pill{background:rgba(140,203,168,.2);color:#8CCBA8}
+.mm-pos{color:#15803d;font-weight:700}
+.mm-neg{color:#c8524a;font-weight:700}
+[data-theme="dark"] .mm-pos{color:#6ee7b7}
+[data-theme="dark"] .mm-neg{color:#fca5a5}
+.mm-table-foot{display:flex;align-items:center;gap:8px;padding:12px 18px;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line)}
+.mm-dot{width:8px;height:8px;border-radius:999px;flex-shrink:0}
+.mm-dot.live{background:#16a34a}
+.mm-dot.snap{background:#e8a817}
+
+.mm-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mm-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mm-row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mm-field{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.mm-field span{font-size:.84rem;font-weight:600;color:var(--ink-2)}
+.mm-pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.mm-snap-btn{min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink-2);font-size:.84rem;font-weight:600;cursor:pointer}
+.mm-snap-btn.active{background:#173F2F;color:#F6F5EF;border-color:#173F2F}
+[data-theme="dark"] .mm-snap-btn.active{background:#8CCBA8;color:#0B1612;border-color:#8CCBA8}
+
+.mm-res-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.mm-res-hero{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 8px;font-size:1rem;font-weight:700}
+.mm-res-hero strong{font-size:1.6rem;color:#173F2F}
+[data-theme="dark"] .mm-res-hero strong{color:#8CCBA8}
+.mm-advice{margin:8px 0 16px;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:.92rem;line-height:1.5;color:var(--ink-2)}
+.mm-best{border-color:#173F2F;box-shadow:0 0 0 1px #173F2F}
+[data-theme="dark"] .mm-best{border-color:#8CCBA8;box-shadow:0 0 0 1px #8CCBA8}
+.mm-cmp-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+
+.mm-primary-btn,.mm-ghost-btn{min-height:44px;padding:10px 20px;border-radius:999px;font-size:.94rem;font-weight:700;cursor:pointer;border:1px solid transparent}
+.mm-primary-btn{background:#173F2F;color:#F6F5EF}
+[data-theme="dark"] .mm-primary-btn{background:#8CCBA8;color:#0B1612}
+.mm-ghost-btn{background:transparent;border-color:var(--line);color:var(--ink)}
+.mm-btn-pair{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mm-toast{padding:6px 12px;border-radius:999px;background:rgba(22,163,74,.14);color:#15803d;font-size:.84rem;font-weight:700}
+
+.mm-onboard-wrap{flex:1;display:grid;place-items:center;padding:24px 16px}
+.mm-onboard-card{width:100%;max-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,32px);box-shadow:0 12px 36px rgba(17,40,30,.08)}
+.mm-q-group{margin:20px 0}
+.mm-check-row{display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer}
+.mm-check-row input{width:20px;height:20px;margin-top:2px;accent-color:#173F2F}
+.mm-check-row strong{display:block;font-size:.95rem}
+.mm-check-row small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
+
+.mm-search{margin-bottom:12px}
+.mm-list{display:grid;gap:10px;max-height:360px;overflow-y:auto}
+.mm-list-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.mm-list-item small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.mm-list-right{display:flex;align-items:center;gap:8px}
+.mm-del-btn{border:0;background:transparent;color:#c8524a;font-size:.82rem;font-weight:600;cursor:pointer;min-height:36px}
+.mm-settings-card{max-width:680px}
+
+.mm-bottom-tabs{display:none}
+
+@media (max-width: 820px){
+  .mm-top-tabs,.mm-hide-sm,.mm-col-hide-sm{display:none}
+  .mm-filter-card,.mm-grid-2,.mm-grid-3,.mm-row-2{grid-template-columns:1fr}
+  .mm-app-main{padding-bottom:92px}
+  .mm-bottom-tabs{
+    position:fixed;left:0;right:0;bottom:0;z-index:70;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+    padding:8px 12px max(8px,env(safe-area-inset-bottom));
+    background:var(--surface);border-top:1px solid var(--line);
+  }
+  .mm-bottom-tabs button{
+    min-height:48px;border:0;border-radius:12px;
+    background:transparent;color:var(--muted);
+    display:grid;place-items:center;cursor:pointer;
+  }
+  .mm-bottom-tabs button.active{background:#173F2F;color:#F6F5EF}
+  [data-theme="dark"] .mm-bottom-tabs button.active{background:#8CCBA8;color:#0B1612}
 }
 `;
 
